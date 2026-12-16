@@ -11,6 +11,7 @@
 #include <chrono>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "anim/animator_component.h"
@@ -20,6 +21,7 @@
 #include "collision/collision_world.h"
 #include "core/asset_paths.h"
 #include "core/log.h"
+#include "core/parse.h"
 #include "autopilot.h"
 #include "director.h"
 #include "economy.h"
@@ -47,6 +49,8 @@ namespace {
 
 constexpr float kAutosaveSeconds = 20.f;
 constexpr float kAutoplayStep = 1.f / 30.f;
+// A portrait screen sees far less ground across: pull the camera back so the village still reads.
+constexpr float kPortraitCameraPullback = 1.6f;
 
 double nowSeconds() {
     return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
@@ -54,6 +58,15 @@ double nowSeconds() {
 
 bool hasFlag(const bm::AppArgs& args, const char* flag) {
     return std::find(args.extra.begin(), args.extra.end(), flag) != args.extra.end();
+}
+
+// The text after "--name=" for the last such argument, or empty.
+std::string_view flagValue(const bm::AppArgs& args, std::string_view prefix) {
+    std::string_view out;
+    for (const std::string& a : args.extra) {
+        if (a.starts_with(prefix)) out = std::string_view(a).substr(prefix.size());
+    }
+    return out;
 }
 
 std::string readText(const std::string& rel) {
@@ -68,6 +81,34 @@ public:
         desc.title = "Hearthvale";
         desc.width = 1280;
         desc.height = 720;
+        // --window=1080x1920: e.g. a portrait phone, to check the mobile layout on PC.
+        if (const std::string_view w = flagValue(args(), "--window="); !w.empty()) {
+            const size_t x = w.find('x');
+            float fw = 0, fh = 0;
+            if (x != std::string_view::npos && bm::parseFloat(w.substr(0, x), fw) && bm::parseFloat(w.substr(x + 1), fh) &&
+                fw >= 64 && fh >= 64) {
+                desc.width = static_cast<uint32_t>(fw);
+                desc.height = static_cast<uint32_t>(fh);
+            } else {
+                BM_LOG_WARN("hv: ignoring --window=%.*s (want WxH)", static_cast<int>(w.size()), w.data());
+            }
+        }
+        // --dp=2.6: the HUD's dp scale, to match a phone's display density (default: the window's).
+        if (const std::string_view d = flagValue(args(), "--dp="); !d.empty() && !(bm::parseFloat(d, m_dpOverride) && m_dpOverride > 0.f)) {
+            BM_LOG_WARN("hv: ignoring --dp=%.*s", static_cast<int>(d.size()), d.data());
+            m_dpOverride = 0.f;
+        }
+    }
+
+    void onEvent(const bm::Event& e) override {
+        // Mobile: the OS may kill a backgrounded app without a Quit, so save now; catch up when it comes back.
+        if (e.type == bm::EventType::EnterBackground && m_econ) {
+            save();
+        } else if (e.type == bm::EventType::EnterForeground && m_econ) {
+            catchUp();
+            if (m_hud && !m_awayText.empty()) m_hud->showAway(m_awayText);
+            m_awayText.clear();
+        }
     }
 
     bool onInit() override {
@@ -144,6 +185,7 @@ public:
         input().setKeyboardBlocked(m_ui->wantsKeyboard());
         input().setPointerBlocked(m_ui->wantsPointer() || (m_hud && m_hud->wantsPointer()));
         if (m_autopilot) m_autopilot->update(dt);
+        fitCameraToScreen();
         m_director->update(dt);
         m_world->update(dt);
         m_vfx->update(*m_world, dt);
@@ -178,7 +220,7 @@ public:
             if (m_hud) {
                 const bm::Mat4 vp = viewProj(px);
                 m_hud->frame(*m_director, *m_econ, vp, static_cast<int>(px.width), static_cast<int>(px.height),
-                             window().displayScale(), input().pointer(), m_ui->wantsPointer(), input().wasPressed(m_confirm),
+                             m_dpOverride > 0.f ? m_dpOverride : window().displayScale(), input().pointer(), m_ui->wantsPointer(), input().wasPressed(m_confirm),
                              deltaTime());
             }
             m_ui->render(*m_renderer);
@@ -232,6 +274,15 @@ private:
         m_econ = std::make_unique<hv::Economy>(*m_content, m_save.state);
         if (m_hasSavePos) catchUp();
         return true;
+    }
+
+    void fitCameraToScreen() {
+        bm::GameObject* o = m_world->get(m_world->findObject("camera"));
+        auto* follow = o ? o->getComponent<bm::FollowCameraComponent>() : nullptr;
+        if (!follow) return;
+        if (m_baseCameraDistance <= 0.f) m_baseCameraDistance = follow->distance;
+        const bm::Extent px = window().pixelSize();
+        follow->distance = m_baseCameraDistance * (px.width < px.height ? kPortraitCameraPullback : 1.f);
     }
 
     // Runs the economy for the time the game was closed and describes what piled up.
@@ -291,6 +342,8 @@ private:
     std::filesystem::path m_savePath;
     bool m_hasSavePos = false;
     std::string m_awayText;
+    float m_dpOverride = 0.f;  // --dp
+    float m_baseCameraDistance = 0.f;  // the scene's FollowCamera distance (landscape)
     bm::ComponentRegistry m_registry;
     std::unique_ptr<bm::World> m_world;
     std::unique_ptr<bm::SceneRenderer> m_sceneRenderer;

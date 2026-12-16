@@ -82,8 +82,8 @@ body {
     background-color: #15202be0;
     border-radius: 12dp;
 }
-#panel_title { font-size: 18dp; font-weight: bold; color: #ffd84a; }
-#panel_sub { font-size: 13dp; color: #c8d0d8; margin-bottom: 4dp; }
+#panel_title { display: block; font-size: 18dp; font-weight: bold; color: #ffd84a; }
+#panel_sub { display: block; font-size: 13dp; color: #c8d0d8; margin-bottom: 4dp; }
 .row { display: none; height: 38dp; margin-top: 4dp; }
 .rl { display: inline-block; width: 150dp; padding-top: 8dp; }
 .rv { display: inline-block; width: 110dp; padding-top: 8dp; color: #c8d0d8; font-size: 14dp; }
@@ -147,3 +147,16 @@ body {
 #away_title { font-size: 22dp; font-weight: bold; color: #ffd84a; }
 #away_text { display: block; margin: 10dp 0; font-size: 15dp; }
 .btn.big { width: 160dp; height: 36dp; font-size: 18dp; }
+
+/* Portrait phones (about 360 to 430dp wide): the goal spans the top, the wallet sits under it, wide boxes fit the width. */
+@media (orientation: portrait) {
+    #quest { left: 12dp; right: 12dp; width: auto; margin-left: 0; }
+    #quest_bar { width: 70%; }
+    #wallet { top: 112dp; width: 170dp; }
+    .stat { display: inline-block; margin-right: 16dp; }
+    .stat.bagrow { display: block; margin-right: 0; }
+    #bag_bar { width: 80dp; }
+    #panel { left: 8dp; right: 8dp; width: auto; margin-left: 0; }
+    #banner { left: 12dp; right: 12dp; width: auto; margin-left: 0; font-size: 22dp; }
+    #toast { bottom: 230dp; }
+}

@@ -38,10 +38,28 @@ build\dev\hearthvale.exe
 
 Flags: `--new` (ignore the save), `--autoplay` (a bot plays the quest chain with fixed 1/30 s steps; add
 `--no-vsync` to run fast), `--debug-ui`, plus the engine's `--frames=N --screenshot=x.png --hold-keys=a
---touch=stick:... --touch-overlay`. The save is `save.json` in the user data folder (`BM_USER_DATA_DIR` overrides).
+--touch=stick:... --touch-overlay`. `--window=1080x1920 --dp=2.625` runs a portrait phone window (pixel size and
+display density) to check the mobile layout on PC. The save is `save.json` in the user data folder (`BM_USER_DATA_DIR` overrides).
 
 Tests: `scripts\msvc.cmd ctest --preset dev` runs the economy unit tests (`hv_tests`) and GPU smokes (boot,
 keyboard gather, touch-stick gather, autoplay through goal 6).
+
+## Android
+
+Portrait (`sensorPortrait`), Vulkan, debug APK. Needs the Android toolchain from the bm-engine AGENTS.md Android
+section (NDK r27c, SDK 35, JDK 17, Gradle 8.7; defaults under `C:\Android`).
+
+```powershell
+scripts\build_apk.cmd android-arm64
+```
+```powershell
+adb install -r build\android-arm64\apk\hearthvale.apk
+```
+
+Use `android-x64` for the emulator. Assets ship packed in the APK; the save is in the app's private folder. In
+portrait the HUD stacks (goal across the top, wallet under it, full-width shop panel) and the camera pulls back 1.6x
+so the village still reads. The game saves when it goes to the background (Android may kill it there) and runs the
+offline catch-up when it comes back. Back quits (after saving).
 
 ## Layout
 
@@ -73,8 +91,7 @@ camera unchanged.
 
 - **Shader:** the scene's `light.look` block turns on bm-engine's stylized look: wrapped two-tone sun with a cool tinted
   shade (never black), hemisphere ambient, rim light, backlit foliage, light height fog, ACES tone map and a warm grade.
-  It needs the engine at branch `stylized-look` (until that is merged; an engine without it draws stock PBR). The
-  values are `LOOK` near the top of `tools/gen_world.py`, tuned for this top-down camera (exposure 0.5, contrast 1.2,
+  The values are `LOOK` near the top of `tools/gen_world.py`, tuned for this top-down camera (exposure 0.5, contrast 1.2,
   warm gain).
 - **Palette:** yellow-lime grass with darker dapples, ochre paths, warm olive rock, teal water, and the KayKit forest
   pack recoloured by `tools/forest_tex.py` (light and deeper-green atlases, olive bark) into
@@ -89,6 +106,7 @@ camera unchanged.
 - Balance: the bot (which never upgrades its bag) finishes the chain in about 62 game minutes; the windmill and
   Town Hall goals are the slowest. No tuning pass yet.
 - No combat or dungeon (deferred, paper ch. 22); sounds are synthesized placeholders; no music.
+- Android: tested on the x86_64 emulator only; no phone run yet. No release signing.
 - Sites pay automatically while you stand in them; rare spends (gems) have no confirm step.
 
 KayKit assets by Kay Lousberg (CC0), see the `License*.txt` files under `assets/models/kaykit/`.
