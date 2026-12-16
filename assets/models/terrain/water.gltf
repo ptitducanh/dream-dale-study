@@ -41,10 +41,10 @@
    "alphaMode": "BLEND",
    "pbrMetallicRoughness": {
     "baseColorFactor": [
-     0.22,
-     0.55,
-     0.78,
-     0.72
+     0.16,
+     0.62,
+     0.66,
+     0.7
     ],
     "metallicFactor": 0.0,
     "roughnessFactor": 0.15

@@ -18,9 +18,11 @@ import math
 import os
 import struct
 import sys
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gltfio  # noqa: E402
+import forest_tex  # noqa: E402
 import pngio  # noqa: E402
 from noisegen import Rand, fbm, fbm01, smoothstep  # noqa: E402
 
@@ -64,6 +66,12 @@ PATHS = [
 
 def kay(path):
     return "models/kaykit/" + path
+
+
+def forest(model, name=""):
+    """BotW-recoloured forest pack (tools/forest_tex.py); about 40% of named props use the deeper green atlas."""
+    dark = name and zlib.crc32(name.encode()) % 10 < 4
+    return "models/kaykit_botw/%s/%s.gltf" % ("forest_dark" if dark else "forest", model)
 
 
 def load_bounds():
@@ -165,22 +173,40 @@ def path_dist(x, z):
     return best
 
 
+# BotW stylized look (legend-of-zelda-study notes/look-spec.md, final_forest values), tuned for a close top-down
+# camera: light haze only past ~25 m. Engines without the botw-look branch ignore this block.
+LOOK = {
+    "mode": "stylized", "sunWrap": 0.25, "toonThreshold": 0.05, "toonSoftness": 0.2, "sunForm": 0.5,
+    "shadowTint": [0.5, 0.62, 0.8], "skyAmbient": [0.5, 0.6, 0.72], "groundAmbient": [0.28, 0.32, 0.18],
+    "rimColor": [1.0, 1.0, 0.9], "rimPower": 4.0, "rimStrength": 0.25, "foliageTranslucency": 0.25,
+    "fogColor": [0.45, 0.68, 0.8], "fogSunColor": [1.0, 0.92, 0.72], "fogDesaturate": 0.15,
+    "fogDensity": 0.004, "fogStart": 25, "fogHeightFalloff": 0.03, "fogBaseHeight": 0, "fogMax": 0.6,
+    "skyZenith": [0.2, 0.5, 0.85], "skyHorizon": [0.78, 0.9, 0.92], "skyDistance": 1500, "cloudAmount": 0.45,
+    "bloomStrength": 0.2, "bloomThreshold": 0.75, "bloomRadius": 1.5,
+    "exposure": 0.75, "saturation": 1.15, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1, 1, 1],
+}
+
+
 def mix(a, b, t):
     return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
 
 
-GRASS = (0.36, 0.56, 0.24)
-GRASS_DARK = (0.26, 0.45, 0.2)
-DIRT = (0.60, 0.47, 0.32)
-SAND = (0.78, 0.70, 0.50)
-WATER_BED = (0.22, 0.40, 0.48)
-ROCK = (0.52, 0.50, 0.46)
-RUIN = (0.56, 0.54, 0.46)
+# BotW palette (legend-of-zelda-study notes/research.md): sunlit yellow-lime grass, mid-green shade patches,
+# ochre dirt, warm grey-olive rock, teal water. sRGB.
+GRASS = (0.55, 0.73, 0.24)       # #8CBA3D
+GRASS_DARK = (0.38, 0.58, 0.16)  # #61942A
+GRASS_DAPPLE = (0.31, 0.50, 0.14)  # #4F7F24
+DIRT = (0.71, 0.60, 0.38)        # #B59A62
+SAND = (0.84, 0.77, 0.55)
+WATER_BED = (0.24, 0.50, 0.50)
+ROCK = (0.52, 0.50, 0.41)        # #857F68
+RUIN = (0.58, 0.56, 0.43)
 
 
 def colour(x, z):
     n = fbm01(x * 0.08, z * 0.08, 4, SEED + 7)
-    c = mix(GRASS_DARK, GRASS, n)
+    c = mix(GRASS_DARK, GRASS, smoothstep(0.3, 0.7, n))
+    c = mix(c, GRASS_DAPPLE, 0.55 * smoothstep(0.6, 0.75, fbm01(x * 0.35, z * 0.35, 3, SEED + 13)))
     d = border_dist(x, z)
     if d > BORDER:
         c = mix(c, ROCK, smoothstep(BORDER + 4, BORDER + 16, d) * (0.2 + 0.5 * fbm01(x * 0.2, z * 0.2, 3, SEED + 3)))
@@ -250,7 +276,7 @@ def build_water(out_dir):
     with open(path, encoding="utf-8") as f:
         doc = json.load(f)
     doc["materials"][0] = {"name": "water", "alphaMode": "BLEND",
-                           "pbrMetallicRoughness": {"baseColorFactor": [0.22, 0.55, 0.78, 0.72],
+                           "pbrMetallicRoughness": {"baseColorFactor": [0.16, 0.62, 0.66, 0.7],
                                                     "metallicFactor": 0.0, "roughnessFactor": 0.15}}
     for k in ("textures", "images", "samplers"):
         doc.pop(k, None)
@@ -268,7 +294,7 @@ def tree(name, x, z, rnd, node=True):
     comps = {}
     if node:
         comps["ResourceNode"] = {"kind": "tree"}
-    return obj(name, (x, 0, z), kay("forest/%s.gltf" % m), s, rnd.uniform(0, 360),
+    return obj(name, (x, 0, z), forest(m, name), s, rnd.uniform(0, 360),
                {"shape": "capsule", "radius": round(0.35 / s, 3), "height": round(3.0 / s, 3),
                 "offset": [0, round(1.5 / s, 3), 0]} if node else None, **comps)
 
@@ -276,7 +302,7 @@ def tree(name, x, z, rnd, node=True):
 def rock(name, x, z, rnd, kind="rock", model="Rock_1_E", scale=(1.3, 1.6)):
     s = rnd.uniform(*scale)
     key = "forest/%s.gltf" % model
-    return obj(name, (x, 0, z), kay(key), s, rnd.uniform(0, 360), box_collider(key, 0.75), ResourceNode={"kind": kind})
+    return obj(name, (x, 0, z), forest(model), s, rnd.uniform(0, 360), box_collider(key, 0.75), ResourceNode={"kind": kind})
 
 
 def scatter(rnd, count, x0, x1, z0, z1, min_gap, taken, avoid=None):
@@ -387,7 +413,7 @@ def build_scene():
         else:
             m = rnd.choice(["Grass_1_A", "Grass_2_A"])
             s = rnd.uniform(1.3, 2.0)
-        objs.append(obj("deco_%d" % k, (x, 0, z), kay("forest/%s.gltf" % m), s, rnd.uniform(0, 360), shadows=False))
+        objs.append(obj("deco_%d" % k, (x, 0, z), forest(m, "deco_%d" % k), s, rnd.uniform(0, 360), shadows=False))
     hill = []
     for k in range(140):
         a = rnd.uniform(0, 2 * math.pi)
@@ -400,7 +426,7 @@ def build_scene():
         hill.append((x, z))
     for k, (x, z) in enumerate(hill):
         if k % 4 == 0:
-            o = obj("hill_rock_%d" % k, (x, height(x, z) - 0.2, z), kay("forest/Rock_2_D.gltf"), rnd.uniform(1.0, 1.8), rnd.uniform(0, 360))
+            o = obj("hill_rock_%d" % k, (x, height(x, z) - 0.2, z), forest("Rock_2_D"), rnd.uniform(1.0, 1.8), rnd.uniform(0, 360))
         else:
             o = tree("hill_tree_%d" % k, x, z, rnd, node=False)
             o["position"][1] = round(height(x, z) - 0.2, 3)
@@ -420,9 +446,11 @@ def build_scene():
     objs.append({"name": "player_axe", "parent": "player", "components": {
         "MeshRenderer": {"model": kay("tools/axe_1handed.gltf")}, "BoneAttachment": {"target": "player", "bone": "handslot.r"}}})
     scene = {"objects": objs,
-             "light": {"direction": [-0.5, -0.8, 0.4], "color": [1, 0.92, 0.78], "intensity": 3.4,
-                       "environment": {"map": "env/kloofendal_48d_partly_cloudy_puresky_1k.hdr", "intensity": 0.45},
-                       "shadow": {"enabled": True, "size": 2048, "extent": 22}}}
+             "light": {"direction": [-0.5, -0.8, 0.4], "color": [1.0, 0.94, 0.82], "intensity": 3.0,
+                       # Strong sky light keeps shade bright and cool (BotW never goes black).
+                       "environment": {"map": "env/kloofendal_48d_partly_cloudy_puresky_1k.hdr", "intensity": 0.75},
+                       "shadow": {"enabled": True, "size": 2048, "extent": 22},
+                       "look": LOOK}}
     return scene
 
 
@@ -512,6 +540,9 @@ def main():
     terrain_dir = os.path.join(ASSETS, "models", "terrain")
     os.makedirs(terrain_dir, exist_ok=True)
     os.makedirs(os.path.join(ASSETS, "scenes"), exist_ok=True)
+    engine_assets = os.path.join(ENGINE_KAYKIT, "..", "..")
+    for sub, bands in (("forest", forest_tex.BANDS), ("forest_dark", forest_tex.BANDS_DARK)):
+        forest_tex.build(engine_assets, os.path.join(ASSETS, "models", "kaykit_botw", sub), bands)
     build_terrain(terrain_dir)
     build_water(terrain_dir)
     scene = build_scene()

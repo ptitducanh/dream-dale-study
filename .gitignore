@@ -7,3 +7,4 @@ CMakeUserPresets.json
 .cache/
 build_*.log
 ctest.log
+__pycache__/
