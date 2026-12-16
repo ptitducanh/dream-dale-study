@@ -889,7 +889,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_B.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1177,7 +1177,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_B.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1213,7 +1213,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1249,7 +1249,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1357,7 +1357,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1645,7 +1645,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_B.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1825,7 +1825,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_B.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1933,7 +1933,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -1969,7 +1969,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -2149,7 +2149,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_B.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -2221,7 +2221,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_B.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -2293,7 +2293,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -2905,7 +2905,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_3_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_3_A.gltf"
     },
     "Collider": {
      "shape": "capsule",
@@ -5554,7 +5554,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Bush_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Bush_1_A.gltf",
      "castShadows": false
     }
    }
@@ -5698,7 +5698,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -5770,7 +5770,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Bush_4_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Bush_4_A.gltf",
      "castShadows": false
     }
    }
@@ -5842,7 +5842,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Bush_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Bush_2_A.gltf",
      "castShadows": false
     }
    }
@@ -5914,7 +5914,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_1_A.gltf",
      "castShadows": false
     }
    }
@@ -6010,7 +6010,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_1_A.gltf",
      "castShadows": false
     }
    }
@@ -6490,7 +6490,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -6562,7 +6562,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -6634,7 +6634,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Bush_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Bush_2_A.gltf",
      "castShadows": false
     }
    }
@@ -6898,7 +6898,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_1_A.gltf",
      "castShadows": false
     }
    }
@@ -7114,7 +7114,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Bush_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Bush_1_A.gltf",
      "castShadows": false
     }
    }
@@ -7138,7 +7138,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -7162,7 +7162,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -7258,7 +7258,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -7330,7 +7330,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -7378,7 +7378,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_2_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_2_A.gltf",
      "castShadows": false
     }
    }
@@ -7474,7 +7474,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Bush_4_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Bush_4_A.gltf",
      "castShadows": false
     }
    }
@@ -7546,7 +7546,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_1_A.gltf",
      "castShadows": false
     }
    }
@@ -7570,7 +7570,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Grass_1_A.gltf",
+     "model": "models/kaykit_botw/forest_dark/Grass_1_A.gltf",
      "castShadows": false
     }
    }
@@ -7687,7 +7687,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     }
    }
   },
@@ -7825,7 +7825,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_B.gltf"
     }
    }
   },
@@ -8032,7 +8032,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_B.gltf"
     }
    }
   },
@@ -8101,7 +8101,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     }
    }
   },
@@ -8193,7 +8193,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_A.gltf"
     }
    }
   },
@@ -8423,7 +8423,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_A.gltf"
     }
    }
   },
@@ -8607,7 +8607,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_B.gltf"
     }
    }
   },
@@ -8699,7 +8699,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_3_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_3_A.gltf"
     }
    }
   },
@@ -8860,7 +8860,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     }
    }
   },
@@ -8929,7 +8929,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     }
    }
   },
@@ -8952,7 +8952,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     }
    }
   },
@@ -9067,7 +9067,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_B.gltf"
     }
    }
   },
@@ -9205,7 +9205,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_B.gltf"
     }
    }
   },
@@ -9297,7 +9297,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_B.gltf"
     }
    }
   },
@@ -9435,7 +9435,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_B.gltf"
     }
    }
   },
@@ -9481,7 +9481,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_A.gltf"
     }
    }
   },
@@ -9757,7 +9757,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     }
    }
   },
@@ -9780,7 +9780,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_B.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_B.gltf"
     }
    }
   },
@@ -9849,7 +9849,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_4_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_4_A.gltf"
     }
    }
   },
@@ -9895,7 +9895,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     }
    }
   },
@@ -10125,7 +10125,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_2_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_2_A.gltf"
     }
    }
   },
@@ -10309,7 +10309,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_3_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_3_A.gltf"
     }
    }
   },
@@ -10355,7 +10355,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_3_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_3_A.gltf"
     }
    }
   },
@@ -10401,7 +10401,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_1_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_1_A.gltf"
     }
    }
   },
@@ -10539,7 +10539,7 @@
    ],
    "components": {
     "MeshRenderer": {
-     "model": "models/kaykit_botw/forest/Tree_3_A.gltf"
+     "model": "models/kaykit_botw/forest_dark/Tree_3_A.gltf"
     }
    }
   },
@@ -10864,22 +10864,22 @@
    "mode": "stylized",
    "sunWrap": 0.25,
    "toonThreshold": 0.05,
-   "toonSoftness": 0.2,
+   "toonSoftness": 0.15,
    "sunForm": 0.5,
    "shadowTint": [
+    0.4,
     0.5,
-    0.62,
-    0.8
+    0.78
    ],
    "skyAmbient": [
-    0.5,
-    0.6,
-    0.72
+    0.38,
+    0.48,
+    0.68
    ],
    "groundAmbient": [
-    0.28,
-    0.32,
-    0.18
+    0.2,
+    0.22,
+    0.12
    ],
    "rimColor": [
     1.0,
@@ -10920,18 +10920,18 @@
    "bloomStrength": 0.2,
    "bloomThreshold": 0.75,
    "bloomRadius": 1.5,
-   "exposure": 0.75,
-   "saturation": 1.15,
-   "contrast": 1.0,
+   "exposure": 0.5,
+   "saturation": 1.0,
+   "contrast": 1.2,
    "lift": [
     0,
     0,
     0
    ],
    "gain": [
-    1,
-    1,
-    1
+    1.04,
+    1.0,
+    0.9
    ]
   }
  }

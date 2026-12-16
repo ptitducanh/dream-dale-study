@@ -69,8 +69,9 @@ def kay(path):
 
 
 def forest(model, name=""):
-    """BotW-recoloured forest pack (tools/forest_tex.py); about 40% of named props use the deeper green atlas."""
-    dark = name and zlib.crc32(name.encode()) % 10 < 4
+    """BotW-recoloured forest pack (tools/forest_tex.py); about 60% of named props use the deeper green atlas, so
+    crowns read darker than the sunlit grass."""
+    dark = name and zlib.crc32(name.encode()) % 10 < 6
     return "models/kaykit_botw/%s/%s.gltf" % ("forest_dark" if dark else "forest", model)
 
 
@@ -174,16 +175,16 @@ def path_dist(x, z):
 
 
 # BotW stylized look (legend-of-zelda-study notes/look-spec.md, final_forest values), tuned for a close top-down
-# camera: light haze only past ~25 m. Engines without the botw-look branch ignore this block.
+# camera: light haze only past ~25 m. Needs the engine stylized look (bm-engine branch stylized-look).
 LOOK = {
-    "mode": "stylized", "sunWrap": 0.25, "toonThreshold": 0.05, "toonSoftness": 0.2, "sunForm": 0.5,
-    "shadowTint": [0.5, 0.62, 0.8], "skyAmbient": [0.5, 0.6, 0.72], "groundAmbient": [0.28, 0.32, 0.18],
+    "mode": "stylized", "sunWrap": 0.25, "toonThreshold": 0.05, "toonSoftness": 0.15, "sunForm": 0.5,
+    "shadowTint": [0.4, 0.5, 0.78], "skyAmbient": [0.38, 0.48, 0.68], "groundAmbient": [0.2, 0.22, 0.12],
     "rimColor": [1.0, 1.0, 0.9], "rimPower": 4.0, "rimStrength": 0.25, "foliageTranslucency": 0.25,
     "fogColor": [0.45, 0.68, 0.8], "fogSunColor": [1.0, 0.92, 0.72], "fogDesaturate": 0.15,
     "fogDensity": 0.004, "fogStart": 25, "fogHeightFalloff": 0.03, "fogBaseHeight": 0, "fogMax": 0.6,
     "skyZenith": [0.2, 0.5, 0.85], "skyHorizon": [0.78, 0.9, 0.92], "skyDistance": 1500, "cloudAmount": 0.45,
     "bloomStrength": 0.2, "bloomThreshold": 0.75, "bloomRadius": 1.5,
-    "exposure": 0.75, "saturation": 1.15, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1, 1, 1],
+    "exposure": 0.5, "saturation": 1.0, "contrast": 1.2, "lift": [0, 0, 0], "gain": [1.04, 1.0, 0.9],
 }
 
 
@@ -193,8 +194,8 @@ def mix(a, b, t):
 
 # BotW palette (legend-of-zelda-study notes/research.md): sunlit yellow-lime grass, mid-green shade patches,
 # ochre dirt, warm grey-olive rock, teal water. sRGB.
-GRASS = (0.55, 0.73, 0.24)       # #8CBA3D
-GRASS_DARK = (0.38, 0.58, 0.16)  # #61942A
+GRASS = (0.50, 0.68, 0.21)       # #80AD36
+GRASS_DARK = (0.35, 0.54, 0.14)  # #598A24
 GRASS_DAPPLE = (0.31, 0.50, 0.14)  # #4F7F24
 DIRT = (0.71, 0.60, 0.38)        # #B59A62
 SAND = (0.84, 0.77, 0.55)

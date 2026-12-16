@@ -69,12 +69,20 @@ keyboard gather, touch-stick gather, autoplay through goal 6).
 ## Art style
 
 Colour and mood follow the BotW look study in `../legend-of-zelda-study` (REPORT.md, notes/look-spec.md), with the
-camera unchanged: yellow-lime grass with darker dapples, ochre paths, warm olive rock, teal water, and the KayKit
-forest pack recoloured by `tools/forest_tex.py` (light and deeper-green atlases, olive bark) into
-`assets/models/kaykit_botw/`. The sun is warm and the sky light strong so shade stays bright and cool. The scene also
-carries the study's `light.look` block (two-tone shading, cool shade tint, rim, haze, bloom, grade); it only takes
-effect once the engine has the `botw-look` branch merged, and is ignored until then. Before/after:
-`docs/botw_palette_before_after.png`. Palette constants: top of `tools/gen_world.py`.
+camera unchanged.
+
+- **Shader:** the scene's `light.look` block turns on bm-engine's stylized look: wrapped two-tone sun with a cool tinted
+  shade (never black), hemisphere ambient, rim light, backlit foliage, light height fog, ACES tone map and a warm grade.
+  It needs the engine at branch `stylized-look` (until that is merged; an engine without it draws stock PBR). The
+  values are `LOOK` near the top of `tools/gen_world.py`, tuned for this top-down camera (exposure 0.5, contrast 1.2,
+  warm gain).
+- **Palette:** yellow-lime grass with darker dapples, ochre paths, warm olive rock, teal water, and the KayKit forest
+  pack recoloured by `tools/forest_tex.py` (light and deeper-green atlases, olive bark) into
+  `assets/models/kaykit_botw/`; about 60% of trees use the deeper green so crowns read darker than the grass.
+- **Comparisons:** `docs/botw_palette_before_after.png` (stock PBR before and after the palette) and
+  `docs/botw_shader_before_after.png` (palette only, left; with the shader, right).
+- **Not yet:** bloom and the procedural sky (parsed, not drawn by the engine yet; the top-down camera never sees the
+  sky anyway).
 
 ## Known limits
 
