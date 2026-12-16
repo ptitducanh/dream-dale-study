@@ -106,7 +106,7 @@ camera unchanged.
 - Balance: the bot (which never upgrades its bag) finishes the chain in about 62 game minutes; the windmill and
   Town Hall goals are the slowest. No tuning pass yet.
 - No combat or dungeon (deferred, paper ch. 22); sounds are synthesized placeholders; no music.
-- Android: tested on the x86_64 emulator only; no phone run yet. No release signing.
+- Android: runs on a Galaxy A23 (arm64, Android 14) and the x86_64 emulator; frame rate on phones not measured. No release signing.
 - Sites pay automatically while you stand in them; rare spends (gems) have no confirm step.
 
 KayKit assets by Kay Lousberg (CC0), see the `License*.txt` files under `assets/models/kaykit/`.
