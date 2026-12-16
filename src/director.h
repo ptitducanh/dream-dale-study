@@ -116,7 +116,6 @@ private:
     ZoneKind m_zoneKind = ZoneKind::None;
     std::string m_zone;
     float m_transferTimer = 0.f;
-    float m_soundThrottle = 0.f;
 
     bm::ObjectHandle m_strikeTarget;
     float m_strikeTimer = 0.f;

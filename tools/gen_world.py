@@ -174,17 +174,18 @@ def path_dist(x, z):
     return best
 
 
-# BotW stylized look (legend-of-zelda-study notes/look-spec.md, final_forest values), tuned for a close top-down
-# camera: light haze only past ~25 m. Needs the engine stylized look (bm-engine branch stylized-look).
+# BotW stylized look: the legend-of-zelda-study final_forest values (notes/look-spec.md), unchanged except fogStart
+# 25 (light haze only past ~25 m for the close top-down camera). Needs bm-engine main at or after the botw-look merge
+# (soft tonemap, bloom); the earlier ACES-based look on main wanted exposure 0.5 / contrast 1.2 instead.
 LOOK = {
-    "mode": "stylized", "sunWrap": 0.25, "toonThreshold": 0.05, "toonSoftness": 0.15, "sunForm": 0.5,
-    "shadowTint": [0.4, 0.5, 0.78], "skyAmbient": [0.38, 0.48, 0.68], "groundAmbient": [0.2, 0.22, 0.12],
+    "mode": "stylized", "sunWrap": 0.25, "toonThreshold": 0.05, "toonSoftness": 0.2, "sunForm": 0.5,
+    "shadowTint": [0.5, 0.62, 0.8], "skyAmbient": [0.5, 0.6, 0.72], "groundAmbient": [0.28, 0.32, 0.18],
     "rimColor": [1.0, 1.0, 0.9], "rimPower": 4.0, "rimStrength": 0.25, "foliageTranslucency": 0.25,
     "fogColor": [0.45, 0.68, 0.8], "fogSunColor": [1.0, 0.92, 0.72], "fogDesaturate": 0.15,
     "fogDensity": 0.004, "fogStart": 25, "fogHeightFalloff": 0.03, "fogBaseHeight": 0, "fogMax": 0.6,
     "skyZenith": [0.2, 0.5, 0.85], "skyHorizon": [0.78, 0.9, 0.92], "skyDistance": 1500, "cloudAmount": 0.45,
-    "bloomStrength": 0.2, "bloomThreshold": 0.75, "bloomRadius": 1.5,
-    "exposure": 0.5, "saturation": 1.0, "contrast": 1.2, "lift": [0, 0, 0], "gain": [1.04, 1.0, 0.9],
+    "bloomStrength": 0.25, "bloomThreshold": 0.7, "bloomRadius": 1.5,
+    "exposure": 0.7, "saturation": 1.15, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 1.0, 1.0],
 }
 
 
@@ -194,9 +195,10 @@ def mix(a, b, t):
 
 # BotW palette (legend-of-zelda-study notes/research.md): sunlit yellow-lime grass, mid-green shade patches,
 # ochre dirt, warm grey-olive rock, teal water. sRGB.
-GRASS = (0.50, 0.68, 0.21)       # #80AD36
-GRASS_DARK = (0.35, 0.54, 0.14)  # #598A24
+GRASS = (0.525, 0.722, 0.227)    # #86B83A
+GRASS_DARK = (0.424, 0.620, 0.173)  # #6C9E2C
 GRASS_DAPPLE = (0.31, 0.50, 0.14)  # #4F7F24
+GRASS_LIGHT = (0.659, 0.800, 0.290)  # #A8CC4A
 DIRT = (0.71, 0.60, 0.38)        # #B59A62
 SAND = (0.84, 0.77, 0.55)
 WATER_BED = (0.24, 0.50, 0.50)
@@ -207,6 +209,7 @@ RUIN = (0.58, 0.56, 0.43)
 def colour(x, z):
     n = fbm01(x * 0.08, z * 0.08, 4, SEED + 7)
     c = mix(GRASS_DARK, GRASS, smoothstep(0.3, 0.7, n))
+    c = mix(c, GRASS_LIGHT, 0.6 * smoothstep(0.62, 0.8, fbm01(x * 0.12, z * 0.12, 3, SEED + 17)))
     c = mix(c, GRASS_DAPPLE, 0.55 * smoothstep(0.6, 0.75, fbm01(x * 0.35, z * 0.35, 3, SEED + 13)))
     d = border_dist(x, z)
     if d > BORDER:

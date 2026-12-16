@@ -90,16 +90,17 @@ Colour and mood follow the BotW look study in `../legend-of-zelda-study` (REPORT
 camera unchanged.
 
 - **Shader:** the scene's `light.look` block turns on bm-engine's stylized look: wrapped two-tone sun with a cool tinted
-  shade (never black), hemisphere ambient, rim light, backlit foliage, light height fog, ACES tone map and a warm grade.
-  The values are `LOOK` near the top of `tools/gen_world.py`, tuned for this top-down camera (exposure 0.5, contrast 1.2,
-  warm gain).
-- **Palette:** yellow-lime grass with darker dapples, ochre paths, warm olive rock, teal water, and the KayKit forest
-  pack recoloured by `tools/forest_tex.py` (light and deeper-green atlases, olive bark) into
+  shade (never black), hemisphere ambient, rim light, backlit foliage, light height fog, soft tone map, grade and a
+  soft bloom. `LOOK` near the top of `tools/gen_world.py` is the study's final forest look unchanged (exposure 0.7,
+  saturation 1.15, bloom 0.25) except `fogStart` 25 for the top-down camera. Needs bm-engine `main` at or after the
+  botw-look merge, which renders the look exactly like the study (its `final_forest.json` renders pixel-identical).
+- **Palette:** the study's grass colours (`#86B83A` sunlit, `#A8CC4A` lime highlights, `#6C9E2C` and `#4F7F24`
+  shade and dapples), ochre paths, warm olive rock, teal water, and the KayKit forest pack recoloured by
+  `tools/forest_tex.py` (the study's script, light and deeper-green atlases, olive bark) into
   `assets/models/kaykit_botw/`; about 60% of trees use the deeper green so crowns read darker than the grass.
-- **Comparisons:** `docs/botw_palette_before_after.png` (stock PBR before and after the palette) and
-  `docs/botw_shader_before_after.png` (palette only, left; with the shader, right).
-- **Not yet:** bloom and the procedural sky (parsed, not drawn by the engine yet; the top-down camera never sees the
-  sky anyway).
+- **Comparisons:** `docs/botw_zelda_match.png` (before the study palette and renderer | now | the study's forest),
+  `docs/botw_palette_before_after.png` and `docs/botw_shader_before_after.png` (earlier rounds).
+- **Not visible:** the procedural sky is drawn by the engine, but the top-down camera never sees it.
 
 ## Known limits
 

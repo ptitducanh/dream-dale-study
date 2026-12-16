@@ -10864,22 +10864,22 @@
    "mode": "stylized",
    "sunWrap": 0.25,
    "toonThreshold": 0.05,
-   "toonSoftness": 0.15,
+   "toonSoftness": 0.2,
    "sunForm": 0.5,
    "shadowTint": [
-    0.4,
     0.5,
-    0.78
+    0.62,
+    0.8
    ],
    "skyAmbient": [
-    0.38,
-    0.48,
-    0.68
+    0.5,
+    0.6,
+    0.72
    ],
    "groundAmbient": [
-    0.2,
-    0.22,
-    0.12
+    0.28,
+    0.32,
+    0.18
    ],
    "rimColor": [
     1.0,
@@ -10917,21 +10917,21 @@
    ],
    "skyDistance": 1500,
    "cloudAmount": 0.45,
-   "bloomStrength": 0.2,
-   "bloomThreshold": 0.75,
+   "bloomStrength": 0.25,
+   "bloomThreshold": 0.7,
    "bloomRadius": 1.5,
-   "exposure": 0.5,
-   "saturation": 1.0,
-   "contrast": 1.2,
+   "exposure": 0.7,
+   "saturation": 1.15,
+   "contrast": 1.0,
    "lift": [
     0,
     0,
     0
    ],
    "gain": [
-    1.04,
     1.0,
-    0.9
+    1.0,
+    1.0
    ]
   }
  }
