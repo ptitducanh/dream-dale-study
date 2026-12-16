@@ -1,0 +1,93 @@
+{
+ "chop": {
+  "files": [
+   "chop.wav"
+  ],
+  "volume": 0.7,
+  "pitch": [
+   0.9,
+   1.1
+  ],
+  "range": 25,
+  "max": 3
+ },
+ "mine": {
+  "files": [
+   "mine.wav"
+  ],
+  "volume": 0.6,
+  "pitch": [
+   0.9,
+   1.1
+  ],
+  "range": 25,
+  "max": 3
+ },
+ "pick": {
+  "files": [
+   "pick.wav"
+  ],
+  "volume": 0.5,
+  "pitch": [
+   0.95,
+   1.1
+  ],
+  "range": 25,
+  "max": 3
+ },
+ "drop": {
+  "files": [
+   "drop.wav"
+  ],
+  "volume": 0.45,
+  "pitch": [
+   0.9,
+   1.2
+  ],
+  "range": 25,
+  "max": 3
+ },
+ "coin": {
+  "files": [
+   "coin.wav"
+  ],
+  "volume": 0.6,
+  "max": 3
+ },
+ "gem": {
+  "files": [
+   "gem.wav"
+  ],
+  "volume": 0.6,
+  "max": 2
+ },
+ "upgrade": {
+  "files": [
+   "upgrade.wav"
+  ],
+  "volume": 0.6,
+  "max": 1
+ },
+ "quest": {
+  "files": [
+   "quest.wav"
+  ],
+  "volume": 0.6,
+  "max": 1
+ },
+ "build": {
+  "files": [
+   "build.wav"
+  ],
+  "volume": 0.8,
+  "range": 60,
+  "max": 1
+ },
+ "error": {
+  "files": [
+   "error.wav"
+  ],
+  "volume": 0.4,
+  "max": 1
+ }
+}

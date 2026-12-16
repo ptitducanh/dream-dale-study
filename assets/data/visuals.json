@@ -1,0 +1,1055 @@
+{
+ "scaffold": [
+  {
+   "name": "pile",
+   "position": [
+    -1.0,
+    0.0,
+    0.4
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/box_large.gltf"
+    }
+   }
+  },
+  {
+   "name": "crates",
+   "position": [
+    1.1,
+    0.0,
+    -0.3
+   ],
+   "rotation": [
+    0,
+    -10,
+    0
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/crates_stacked.gltf"
+    }
+   }
+  },
+  {
+   "name": "logs",
+   "position": [
+    0.1,
+    0.0,
+    1.3
+   ],
+   "rotation": [
+    0,
+    80,
+    0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "flag",
+   "position": [
+    0.0,
+    -0.3,
+    -1.4
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/banner_blue.gltf"
+    }
+   }
+  }
+ ],
+ "buildings": {
+  "market": {
+   "radius": 4.6,
+   "parts": [
+    {
+     "name": "stall",
+     "position": [
+      0,
+      0.0,
+      0
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ],
+     "scale": [
+      4.0,
+      4.0,
+      4.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/market.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.249,
+        0.823,
+        1.423
+       ],
+       "offset": [
+        -0.015,
+        0.411,
+        0.066
+       ]
+      }
+     }
+    },
+    {
+     "name": "barrel",
+     "position": [
+      2.8,
+      0.0,
+      -1.8
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/barrel_small.gltf"
+      }
+     }
+    },
+    {
+     "name": "coins",
+     "position": [
+      -2.6,
+      0.0,
+      -2.2
+     ],
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/coin_stack_small.gltf"
+      }
+     }
+    }
+   ]
+  },
+  "bridge": {
+   "radius": 3.2,
+   "parts": [
+    {
+     "name": "deck",
+     "position": [
+      3.8,
+      -0.85,
+      0
+     ],
+     "scale": [
+      3.4,
+      3.4,
+      3.4
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/bridge.glb"
+      }
+     }
+    }
+   ],
+   "removes": [
+    "block_bridge",
+    "block_bridge_post_a",
+    "block_bridge_post_b"
+   ]
+  },
+  "lumbermill": {
+   "radius": 4.8,
+   "parts": [
+    {
+     "name": "mill",
+     "position": [
+      0,
+      0.0,
+      0.4
+     ],
+     "rotation": [
+      0,
+      200,
+      0
+     ],
+     "scale": [
+      4.0,
+      4.0,
+      4.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/lumbermill.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.55,
+        1.454,
+        1.409
+       ],
+       "offset": [
+        -0.005,
+        0.727,
+        0.022
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "workshop": {
+   "radius": 4.4,
+   "parts": [
+    {
+     "name": "hall",
+     "position": [
+      0,
+      0.0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ],
+     "scale": [
+      3.6,
+      3.6,
+      3.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/barracks.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.691,
+        1.291,
+        1.369
+       ],
+       "offset": [
+        -0.01,
+        0.646,
+        -0.241
+       ]
+      }
+     }
+    },
+    {
+     "name": "anvil",
+     "position": [
+      2.8,
+      0.0,
+      -1.6
+     ],
+     "scale": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/keg.gltf"
+      }
+     }
+    }
+   ]
+  },
+  "hut": {
+   "radius": 4.2,
+   "parts": [
+    {
+     "name": "house",
+     "position": [
+      0,
+      0.0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      150,
+      0
+     ],
+     "scale": [
+      3.6,
+      3.6,
+      3.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/house.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.434,
+        0.905,
+        1.408
+       ],
+       "offset": [
+        0.0,
+        0.452,
+        0.009
+       ]
+      }
+     }
+    },
+    {
+     "name": "woodpile",
+     "position": [
+      2.6,
+      0.0,
+      -1.4
+     ],
+     "rotation": [
+      0,
+      30,
+      0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_large_A.gltf"
+      }
+     }
+    },
+    {
+     "name": "worker",
+     "position": [
+      -2.6,
+      0,
+      -1.0
+     ],
+     "scale": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/chars/Rogue_Hooded.glb"
+      },
+      "Animator": {
+       "sources": [
+        "models/kaykit/anim/Rig_Medium_General.glb",
+        "models/kaykit/anim/Rig_Medium_MovementBasic.glb",
+        "models/kaykit/anim/Rig_Medium_CombatMelee.glb"
+       ],
+       "initial": "idle",
+       "states": [
+        {
+         "name": "idle",
+         "clip": "Idle_B"
+        },
+        {
+         "name": "walk",
+         "clip": "Walking_A"
+        },
+        {
+         "name": "work",
+         "clip": "Melee_1H_Attack_Chop",
+         "loop": true
+        }
+       ],
+       "transitions": [
+        {
+         "from": "*",
+         "to": "work",
+         "param": "work",
+         "op": ">",
+         "value": 0.5,
+         "fade": 0.1
+        },
+        {
+         "from": "work",
+         "to": "idle",
+         "param": "work",
+         "op": "<",
+         "value": 0.5,
+         "fade": 0.1
+        },
+        {
+         "from": "idle",
+         "to": "walk",
+         "param": "speed",
+         "op": ">",
+         "value": 0.1
+        },
+        {
+         "from": "walk",
+         "to": "idle",
+         "param": "speed",
+         "op": "<",
+         "value": 0.1
+        }
+       ]
+      },
+      "WorkerNpc": {
+       "work": [
+        -6.5,
+        0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "board": {
+   "radius": 3.4,
+   "parts": [
+    {
+     "name": "well",
+     "position": [
+      0,
+      0.0,
+      0.6
+     ],
+     "scale": [
+      2.6,
+      2.6,
+      2.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/well.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        0.865,
+        0.735,
+        0.865
+       ],
+       "offset": [
+        0.0,
+        0.367,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "name": "banner",
+     "position": [
+      0,
+      -0.4,
+      -0.4
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/banner_red.gltf"
+      }
+     }
+    }
+   ]
+  },
+  "farm": {
+   "radius": 2.0,
+   "parts": [
+    {
+     "name": "plot_0",
+     "position": [
+      -3.2,
+      0.0,
+      -2.4
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_1",
+     "position": [
+      0,
+      0.0,
+      -2.4
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_2",
+     "position": [
+      3.2,
+      0.0,
+      -2.4
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_3",
+     "position": [
+      -3.2,
+      0.0,
+      0.4
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_4",
+     "position": [
+      0,
+      0.0,
+      0.4
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_5",
+     "position": [
+      3.2,
+      0.0,
+      0.4
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_6",
+     "position": [
+      -1.6,
+      0.0,
+      3.2
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    },
+    {
+     "name": "plot_7",
+     "position": [
+      1.6,
+      0.0,
+      3.2
+     ],
+     "scale": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/farm_plot.glb",
+       "castShadows": false
+      },
+      "ResourceNode": {
+       "kind": "wheat",
+       "depletedScale": [
+        1,
+        0.25,
+        1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "mill": {
+   "radius": 4.6,
+   "parts": [
+    {
+     "name": "windmill",
+     "position": [
+      0,
+      0.0,
+      0.5
+     ],
+     "rotation": [
+      0,
+      190,
+      0
+     ],
+     "scale": [
+      3.8,
+      3.8,
+      3.8
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/mill.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.434,
+        1.956,
+        1.418
+       ],
+       "offset": [
+        0.0,
+        0.978,
+        0.026
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "gate": {
+   "radius": 3.6,
+   "parts": [
+    {
+     "name": "banner_l",
+     "position": [
+      -3.4,
+      0.0,
+      -1.9
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/banner_blue.gltf"
+      }
+     }
+    },
+    {
+     "name": "banner_r",
+     "position": [
+      3.4,
+      0.0,
+      -1.9
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/banner_blue.gltf"
+      }
+     }
+    }
+   ],
+   "removes": [
+    "block_gate",
+    "block_gate_pile_0",
+    "block_gate_pile_1",
+    "block_gate_pile_2"
+   ]
+  },
+  "mine": {
+   "radius": 4.4,
+   "parts": [
+    {
+     "name": "camp",
+     "position": [
+      0,
+      0.0,
+      0.8
+     ],
+     "rotation": [
+      0,
+      170,
+      0
+     ],
+     "scale": [
+      3.4,
+      3.4,
+      3.4
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/mine.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.372,
+        0.819,
+        1.6
+       ],
+       "offset": [
+        -0.051,
+        0.41,
+        0.037
+       ]
+      }
+     }
+    },
+    {
+     "name": "worker",
+     "position": [
+      -2.4,
+      0,
+      -1.4
+     ],
+     "scale": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/chars/Knight.glb"
+      },
+      "Animator": {
+       "sources": [
+        "models/kaykit/anim/Rig_Medium_General.glb",
+        "models/kaykit/anim/Rig_Medium_MovementBasic.glb",
+        "models/kaykit/anim/Rig_Medium_CombatMelee.glb"
+       ],
+       "initial": "idle",
+       "states": [
+        {
+         "name": "idle",
+         "clip": "Idle_B"
+        },
+        {
+         "name": "walk",
+         "clip": "Walking_A"
+        },
+        {
+         "name": "work",
+         "clip": "Melee_1H_Attack_Chop",
+         "loop": true
+        }
+       ],
+       "transitions": [
+        {
+         "from": "*",
+         "to": "work",
+         "param": "work",
+         "op": ">",
+         "value": 0.5,
+         "fade": 0.1
+        },
+        {
+         "from": "work",
+         "to": "idle",
+         "param": "work",
+         "op": "<",
+         "value": 0.5,
+         "fade": 0.1
+        },
+        {
+         "from": "idle",
+         "to": "walk",
+         "param": "speed",
+         "op": ">",
+         "value": 0.1
+        },
+        {
+         "from": "walk",
+         "to": "idle",
+         "param": "speed",
+         "op": "<",
+         "value": 0.1
+        }
+       ]
+      },
+      "WorkerNpc": {
+       "work": [
+        3.5,
+        0,
+        -4.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "castle": {
+   "radius": 5.2,
+   "parts": [
+    {
+     "name": "hall",
+     "position": [
+      0,
+      0.0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ],
+     "scale": [
+      3.6,
+      3.6,
+      3.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/castle.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        1.534,
+        2.507,
+        1.574
+       ],
+       "offset": [
+        0.0,
+        1.254,
+        -0.024
+       ]
+      }
+     }
+    },
+    {
+     "name": "tower_l",
+     "position": [
+      -6.0,
+      0.0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ],
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/watchtower.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        0.825,
+        1.953,
+        1.456
+       ],
+       "offset": [
+        0.008,
+        0.976,
+        -0.023
+       ]
+      }
+     }
+    },
+    {
+     "name": "tower_r",
+     "position": [
+      6.0,
+      0.0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      180,
+      0
+     ],
+     "scale": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/medieval/watchtower.glb"
+      },
+      "Collider": {
+       "shape": "box",
+       "size": [
+        0.825,
+        1.953,
+        1.456
+       ],
+       "offset": [
+        0.008,
+        0.976,
+        -0.023
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ "barriers": [
+  {
+   "line": [
+    17.0,
+    -37.0,
+    17.0,
+    37.0
+   ],
+   "gap": [
+    17.0,
+    2.0
+   ]
+  },
+  {
+   "line": [
+    -37.0,
+    -16.0,
+    15.0,
+    -16.0
+   ],
+   "gap": [
+    0.0,
+    -16.0
+   ]
+  }
+ ]
+}

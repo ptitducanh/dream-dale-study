@@ -1,0 +1,149 @@
+body {
+    font-family: LatoLatin;
+    font-size: 16dp;
+    color: white;
+    width: 100%;
+    height: 100%;
+}
+
+/* Top-left: wallet and bag. */
+#wallet {
+    position: absolute;
+    left: 12dp;
+    top: 12dp;
+    width: 210dp;
+    padding: 8dp 10dp;
+    background-color: #15202bc8;
+    border-radius: 10dp;
+}
+.stat { display: block; height: 26dp; }
+.icon { display: inline-block; width: 16dp; height: 16dp; margin-right: 8dp; margin-top: 3dp; border-radius: 8dp; }
+.icon.gold { background-color: #ffcc33; border: 2dp #b8860b; }
+.icon.gem { background-color: #b46cff; border: 2dp #6a2bb3; transform: rotate(45deg); border-radius: 2dp; }
+.num { font-size: 20dp; font-weight: bold; }
+#gold { color: #ffd84a; }
+#gems { color: #d6a8ff; }
+.label { display: inline-block; width: 36dp; color: #c8d0d8; }
+.small { font-size: 13dp; color: #dfe6ec; }
+.bagrow { height: 22dp; }
+#bag_bar { display: inline-block; width: 110dp; height: 12dp; margin-top: 4dp; background-color: #00000080; border-radius: 4dp; }
+#bag_bar fill { background-color: #7cc85a; border-radius: 4dp; }
+#bag_bar.full fill { background-color: #e05040; }
+#bag_text { margin-left: 6dp; }
+#bag_items { display: block; margin-top: 2dp; }
+
+/* Top-centre: the one tracked goal. */
+#quest {
+    position: absolute;
+    left: 50%;
+    top: 12dp;
+    width: 320dp;
+    margin-left: -160dp;
+    padding: 8dp 12dp;
+    background-color: #15202bc8;
+    border-radius: 10dp;
+    text-align: center;
+}
+#quest_title { display: block; font-size: 12dp; color: #ffd84a; letter-spacing: 1dp; }
+#quest_text { font-size: 18dp; font-weight: bold; }
+.qrow { display: block; margin-top: 4dp; height: 18dp; }
+#quest_bar { display: inline-block; width: 220dp; height: 10dp; margin-top: 4dp; background-color: #00000080; border-radius: 4dp; }
+#quest_bar fill { background-color: #ffcc33; border-radius: 4dp; }
+#quest_count { margin-left: 8dp; font-size: 14dp; }
+#guide_hint { display: block; font-size: 13dp; color: #ffb070; }
+
+#guide_arrow { display: none; position: absolute; width: 34dp; height: 34dp; }
+
+/* World popups: placed in pixels by the game. */
+.pop {
+    display: none;
+    position: absolute;
+    width: 160dp;
+    margin-left: -80dp;
+    text-align: center;
+    font-size: 18dp;
+    font-weight: bold;
+    color: #ffffff;
+    font-effect: outline(2dp #000000c0);
+}
+.pop.good { color: #fff2a8; }
+.pop.gem { color: #e0b8ff; }
+.pop.spend { color: #ffb0a0; font-size: 15dp; }
+
+/* Context panel: bottom centre, buttons sized for a thumb. */
+#panel {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 16dp;
+    width: 380dp;
+    margin-left: -190dp;
+    padding: 10dp 12dp;
+    background-color: #15202be0;
+    border-radius: 12dp;
+}
+#panel_title { font-size: 18dp; font-weight: bold; color: #ffd84a; }
+#panel_sub { font-size: 13dp; color: #c8d0d8; margin-bottom: 4dp; }
+.row { display: none; height: 38dp; margin-top: 4dp; }
+.rl { display: inline-block; width: 150dp; padding-top: 8dp; }
+.rv { display: inline-block; width: 110dp; padding-top: 8dp; color: #c8d0d8; font-size: 14dp; }
+.row.done .rv { color: #8fe070; }
+.btn {
+    display: inline-block;
+    width: 90dp;
+    height: 30dp;
+    padding-top: 6dp;
+    text-align: center;
+    background-color: #3f8f3a;
+    border-radius: 8dp;
+    font-weight: bold;
+}
+.btn:hover { background-color: #4fae48; }
+.btn.off { background-color: #4a5560; color: #a0a8b0; }
+.btn.hide { display: none; }
+
+#toast {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 190dp;
+    width: 340dp;
+    margin-left: -170dp;
+    padding: 6dp;
+    text-align: center;
+    background-color: #15202bd0;
+    border-radius: 8dp;
+}
+
+#banner {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    width: 440dp;
+    margin-left: -220dp;
+    padding: 12dp;
+    text-align: center;
+    font-size: 26dp;
+    font-weight: bold;
+    color: #ffe070;
+    background-color: #15202bc0;
+    border-radius: 12dp;
+    font-effect: outline(2dp #000000a0);
+}
+
+#away {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 25%;
+    width: 340dp;
+    margin-left: -170dp;
+    padding: 16dp;
+    text-align: center;
+    background-color: #15202bf0;
+    border-radius: 14dp;
+}
+#away_title { font-size: 22dp; font-weight: bold; color: #ffd84a; }
+#away_text { display: block; margin: 10dp 0; font-size: 15dp; }
+.btn.big { width: 160dp; height: 36dp; font-size: 18dp; }

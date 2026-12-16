@@ -1,0 +1,10864 @@
+{
+ "objects": [
+  {
+   "name": "camera",
+   "components": {
+    "Camera": {
+     "fov": 50,
+     "near": 0.1,
+     "far": 260
+    },
+    "FollowCamera": {
+     "target": "player",
+     "pitch": 58,
+     "yaw": 0,
+     "distance": 15,
+     "sharpness": 6
+    }
+   }
+  },
+  {
+   "name": "terrain",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/terrain/terrain.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "water",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/terrain/water.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "ground",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      80.0,
+      1,
+      80.0
+     ],
+     "offset": [
+      0,
+      -0.5,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_n",
+   "position": [
+    0,
+    0,
+    37.5
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      76.0,
+      6,
+      1
+     ],
+     "offset": [
+      0,
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_s",
+   "position": [
+    0,
+    0,
+    -37.5
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      76.0,
+      6,
+      1
+     ],
+     "offset": [
+      0,
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_e",
+   "position": [
+    37.5,
+    0,
+    0
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      6,
+      76.0
+     ],
+     "offset": [
+      0,
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "wall_w",
+   "position": [
+    -37.5,
+    0,
+    0
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1,
+      6,
+      76.0
+     ],
+     "offset": [
+      0,
+      3,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "river_s",
+   "position": [
+    17.0,
+    0,
+    -18.4
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      4.0,
+      4,
+      37.2
+     ],
+     "offset": [
+      0,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "river_n",
+   "position": [
+    17.0,
+    0,
+    20.4
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      4.0,
+      4,
+      33.2
+     ],
+     "offset": [
+      0,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "block_bridge",
+   "position": [
+    17.0,
+    0,
+    2.0
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      4.0,
+      4,
+      3.6
+     ],
+     "offset": [
+      0,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "block_bridge_post_a",
+   "position": [
+    14.6,
+    0,
+    0.6
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "block_bridge_post_b",
+   "position": [
+    19.5,
+    0,
+    3.2
+   ],
+   "rotation": [
+    0,
+    70,
+    0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_0",
+   "position": [
+    -34.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_1",
+   "position": [
+    -28.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_2",
+   "position": [
+    -22.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_3",
+   "position": [
+    -16.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_4",
+   "position": [
+    -10.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_5",
+   "position": [
+    -4.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_gate",
+   "position": [
+    0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_gate.glb"
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_7",
+   "position": [
+    8.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_wall_8",
+   "position": [
+    14.0,
+    0,
+    -16.0
+   ],
+   "scale": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/medieval/wall_straight.glb"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      2.0,
+      1.15,
+      0.5
+     ],
+     "offset": [
+      0,
+      0.575,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "block_gate",
+   "position": [
+    0,
+    0,
+    -16.0
+   ],
+   "components": {
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.2,
+      4,
+      1.4
+     ],
+     "offset": [
+      0,
+      2,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "block_gate_pile_0",
+   "position": [
+    -1.2,
+    0,
+    -15.1
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/box_large.gltf"
+    }
+   }
+  },
+  {
+   "name": "block_gate_pile_1",
+   "position": [
+    0.6,
+    0,
+    -15.1
+   ],
+   "rotation": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/crates_stacked.gltf"
+    }
+   }
+  },
+  {
+   "name": "block_gate_pile_2",
+   "position": [
+    1.8,
+    0,
+    -15.1
+   ],
+   "rotation": [
+    0,
+    30,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/barrel_small.gltf"
+    }
+   }
+  },
+  {
+   "name": "tree_0",
+   "position": [
+    -10.866,
+    0,
+    -4.975
+   ],
+   "rotation": [
+    0,
+    120.9,
+    0
+   ],
+   "scale": [
+    0.694,
+    0.694,
+    0.694
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.505,
+     "height": 4.325,
+     "offset": [
+      0,
+      2.163,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_1",
+   "position": [
+    -6.537,
+    0,
+    -5.12
+   ],
+   "rotation": [
+    0,
+    197.1,
+    0
+   ],
+   "scale": [
+    0.642,
+    0.642,
+    0.642
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.545,
+     "height": 4.675,
+     "offset": [
+      0,
+      2.338,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_2",
+   "position": [
+    -10.243,
+    0,
+    -1.763
+   ],
+   "rotation": [
+    0,
+    158.7,
+    0
+   ],
+   "scale": [
+    0.645,
+    0.645,
+    0.645
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.542,
+     "height": 4.649,
+     "offset": [
+      0,
+      2.324,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_3",
+   "position": [
+    -20.511,
+    0,
+    -2.623
+   ],
+   "rotation": [
+    0,
+    212.7,
+    0
+   ],
+   "scale": [
+    0.686,
+    0.686,
+    0.686
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.511,
+     "height": 4.376,
+     "offset": [
+      0,
+      2.188,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_4",
+   "position": [
+    -25.732,
+    0,
+    27.386
+   ],
+   "rotation": [
+    0,
+    264.3,
+    0
+   ],
+   "scale": [
+    0.665,
+    0.665,
+    0.665
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.527,
+     "height": 4.514,
+     "offset": [
+      0,
+      2.257,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_5",
+   "position": [
+    -31.421,
+    0,
+    -11.287
+   ],
+   "rotation": [
+    0,
+    348.8,
+    0
+   ],
+   "scale": [
+    0.606,
+    0.606,
+    0.606
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.577,
+     "height": 4.948,
+     "offset": [
+      0,
+      2.474,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_6",
+   "position": [
+    -27.261,
+    0,
+    33.35
+   ],
+   "rotation": [
+    0,
+    300.4,
+    0
+   ],
+   "scale": [
+    0.574,
+    0.574,
+    0.574
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.609,
+     "height": 5.223,
+     "offset": [
+      0,
+      2.611,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_7",
+   "position": [
+    -33.366,
+    0,
+    26.286
+   ],
+   "rotation": [
+    0,
+    257.8,
+    0
+   ],
+   "scale": [
+    0.649,
+    0.649,
+    0.649
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.54,
+     "height": 4.625,
+     "offset": [
+      0,
+      2.313,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_8",
+   "position": [
+    -34.243,
+    0,
+    7.23
+   ],
+   "rotation": [
+    0,
+    178.6,
+    0
+   ],
+   "scale": [
+    0.562,
+    0.562,
+    0.562
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.623,
+     "height": 5.34,
+     "offset": [
+      0,
+      2.67,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_9",
+   "position": [
+    -16.017,
+    0,
+    -8.943
+   ],
+   "rotation": [
+    0,
+    294.5,
+    0
+   ],
+   "scale": [
+    0.551,
+    0.551,
+    0.551
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.635,
+     "height": 5.443,
+     "offset": [
+      0,
+      2.722,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_10",
+   "position": [
+    -24.567,
+    0,
+    -12.242
+   ],
+   "rotation": [
+    0,
+    177.8,
+    0
+   ],
+   "scale": [
+    0.589,
+    0.589,
+    0.589
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.595,
+     "height": 5.096,
+     "offset": [
+      0,
+      2.548,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_11",
+   "position": [
+    -13.78,
+    0,
+    28.918
+   ],
+   "rotation": [
+    0,
+    152.4,
+    0
+   ],
+   "scale": [
+    0.654,
+    0.654,
+    0.654
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.535,
+     "height": 4.585,
+     "offset": [
+      0,
+      2.292,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_12",
+   "position": [
+    -17.543,
+    0,
+    26.707
+   ],
+   "rotation": [
+    0,
+    44.7,
+    0
+   ],
+   "scale": [
+    0.556,
+    0.556,
+    0.556
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.63,
+     "height": 5.397,
+     "offset": [
+      0,
+      2.699,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_13",
+   "position": [
+    -33.402,
+    0,
+    34.368
+   ],
+   "rotation": [
+    0,
+    223.2,
+    0
+   ],
+   "scale": [
+    0.685,
+    0.685,
+    0.685
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.511,
+     "height": 4.382,
+     "offset": [
+      0,
+      2.191,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_14",
+   "position": [
+    -24.278,
+    0,
+    22.935
+   ],
+   "rotation": [
+    0,
+    118.9,
+    0
+   ],
+   "scale": [
+    0.673,
+    0.673,
+    0.673
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.52,
+     "height": 4.457,
+     "offset": [
+      0,
+      2.229,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_15",
+   "position": [
+    -34.242,
+    0,
+    16.605
+   ],
+   "rotation": [
+    0,
+    192.3,
+    0
+   ],
+   "scale": [
+    0.667,
+    0.667,
+    0.667
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.525,
+     "height": 4.496,
+     "offset": [
+      0,
+      2.248,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_16",
+   "position": [
+    -31.287,
+    0,
+    29.726
+   ],
+   "rotation": [
+    0,
+    278.7,
+    0
+   ],
+   "scale": [
+    0.565,
+    0.565,
+    0.565
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.619,
+     "height": 5.309,
+     "offset": [
+      0,
+      2.654,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_17",
+   "position": [
+    -25.486,
+    0,
+    4.8
+   ],
+   "rotation": [
+    0,
+    205.2,
+    0
+   ],
+   "scale": [
+    0.622,
+    0.622,
+    0.622
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.563,
+     "height": 4.825,
+     "offset": [
+      0,
+      2.413,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_18",
+   "position": [
+    -28.297,
+    0,
+    -4.641
+   ],
+   "rotation": [
+    0,
+    238.0,
+    0
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.625,
+     "height": 5.36,
+     "offset": [
+      0,
+      2.68,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_19",
+   "position": [
+    -19.631,
+    0,
+    -8.593
+   ],
+   "rotation": [
+    0,
+    281.9,
+    0
+   ],
+   "scale": [
+    0.606,
+    0.606,
+    0.606
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.577,
+     "height": 4.949,
+     "offset": [
+      0,
+      2.475,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_20",
+   "position": [
+    -21.975,
+    0,
+    6.929
+   ],
+   "rotation": [
+    0,
+    223.1,
+    0
+   ],
+   "scale": [
+    0.69,
+    0.69,
+    0.69
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.508,
+     "height": 4.35,
+     "offset": [
+      0,
+      2.175,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_21",
+   "position": [
+    -24.96,
+    0,
+    10.99
+   ],
+   "rotation": [
+    0,
+    243.2,
+    0
+   ],
+   "scale": [
+    0.572,
+    0.572,
+    0.572
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.612,
+     "height": 5.248,
+     "offset": [
+      0,
+      2.624,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_22",
+   "position": [
+    -14.11,
+    0,
+    4.911
+   ],
+   "rotation": [
+    0,
+    209.3,
+    0
+   ],
+   "scale": [
+    0.638,
+    0.638,
+    0.638
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.548,
+     "height": 4.7,
+     "offset": [
+      0,
+      2.35,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_23",
+   "position": [
+    -28.538,
+    0,
+    13.392
+   ],
+   "rotation": [
+    0,
+    174.7,
+    0
+   ],
+   "scale": [
+    0.661,
+    0.661,
+    0.661
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.529,
+     "height": 4.538,
+     "offset": [
+      0,
+      2.269,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_24",
+   "position": [
+    -25.509,
+    0,
+    -0.651
+   ],
+   "rotation": [
+    0,
+    320.5,
+    0
+   ],
+   "scale": [
+    0.59,
+    0.59,
+    0.59
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.593,
+     "height": 5.087,
+     "offset": [
+      0,
+      2.544,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_25",
+   "position": [
+    -13.936,
+    0,
+    -0.332
+   ],
+   "rotation": [
+    0,
+    26.4,
+    0
+   ],
+   "scale": [
+    0.58,
+    0.58,
+    0.58
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.603,
+     "height": 5.17,
+     "offset": [
+      0,
+      2.585,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_26",
+   "position": [
+    -22.271,
+    0,
+    13.986
+   ],
+   "rotation": [
+    0,
+    339.4,
+    0
+   ],
+   "scale": [
+    0.61,
+    0.61,
+    0.61
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.574,
+     "height": 4.918,
+     "offset": [
+      0,
+      2.459,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_27",
+   "position": [
+    -20.028,
+    0,
+    30.13
+   ],
+   "rotation": [
+    0,
+    55.4,
+    0
+   ],
+   "scale": [
+    0.587,
+    0.587,
+    0.587
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.596,
+     "height": 5.112,
+     "offset": [
+      0,
+      2.556,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_28",
+   "position": [
+    -30.598,
+    0,
+    4.267
+   ],
+   "rotation": [
+    0,
+    356.2,
+    0
+   ],
+   "scale": [
+    0.602,
+    0.602,
+    0.602
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.582,
+     "height": 4.984,
+     "offset": [
+      0,
+      2.492,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_29",
+   "position": [
+    -30.156,
+    0,
+    8.004
+   ],
+   "rotation": [
+    0,
+    227.2,
+    0
+   ],
+   "scale": [
+    0.576,
+    0.576,
+    0.576
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.607,
+     "height": 5.206,
+     "offset": [
+      0,
+      2.603,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_30",
+   "position": [
+    -34.187,
+    0,
+    -6.263
+   ],
+   "rotation": [
+    0,
+    168.0,
+    0
+   ],
+   "scale": [
+    0.595,
+    0.595,
+    0.595
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.589,
+     "height": 5.044,
+     "offset": [
+      0,
+      2.522,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_31",
+   "position": [
+    -17.343,
+    0,
+    -12.754
+   ],
+   "rotation": [
+    0,
+    198.9,
+    0
+   ],
+   "scale": [
+    0.589,
+    0.589,
+    0.589
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.594,
+     "height": 5.091,
+     "offset": [
+      0,
+      2.546,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_32",
+   "position": [
+    -19.787,
+    0,
+    18.093
+   ],
+   "rotation": [
+    0,
+    311.3,
+    0
+   ],
+   "scale": [
+    0.671,
+    0.671,
+    0.671
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.522,
+     "height": 4.471,
+     "offset": [
+      0,
+      2.236,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_33",
+   "position": [
+    -17.251,
+    0,
+    34.177
+   ],
+   "rotation": [
+    0,
+    160.9,
+    0
+   ],
+   "scale": [
+    0.631,
+    0.631,
+    0.631
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.555,
+     "height": 4.754,
+     "offset": [
+      0,
+      2.377,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_34",
+   "position": [
+    -28.385,
+    0,
+    20.678
+   ],
+   "rotation": [
+    0,
+    283.5,
+    0
+   ],
+   "scale": [
+    0.639,
+    0.639,
+    0.639
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.548,
+     "height": 4.695,
+     "offset": [
+      0,
+      2.347,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_35",
+   "position": [
+    -18.891,
+    0,
+    0.954
+   ],
+   "rotation": [
+    0,
+    330.0,
+    0
+   ],
+   "scale": [
+    0.603,
+    0.603,
+    0.603
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.581,
+     "height": 4.976,
+     "offset": [
+      0,
+      2.488,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_36",
+   "position": [
+    -33.112,
+    0,
+    11.004
+   ],
+   "rotation": [
+    0,
+    17.9,
+    0
+   ],
+   "scale": [
+    0.565,
+    0.565,
+    0.565
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.619,
+     "height": 5.308,
+     "offset": [
+      0,
+      2.654,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_37",
+   "position": [
+    -31.889,
+    0,
+    -0.212
+   ],
+   "rotation": [
+    0,
+    36.1,
+    0
+   ],
+   "scale": [
+    0.575,
+    0.575,
+    0.575
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.609,
+     "height": 5.221,
+     "offset": [
+      0,
+      2.61,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_38",
+   "position": [
+    -24.501,
+    0,
+    16.962
+   ],
+   "rotation": [
+    0,
+    170.9,
+    0
+   ],
+   "scale": [
+    0.611,
+    0.611,
+    0.611
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.573,
+     "height": 4.909,
+     "offset": [
+      0,
+      2.454,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_39",
+   "position": [
+    -17.443,
+    0,
+    7.044
+   ],
+   "rotation": [
+    0,
+    117.8,
+    0
+   ],
+   "scale": [
+    0.65,
+    0.65,
+    0.65
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.538,
+     "height": 4.614,
+     "offset": [
+      0,
+      2.307,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_40",
+   "position": [
+    -16.79,
+    0,
+    19.775
+   ],
+   "rotation": [
+    0,
+    18.1,
+    0
+   ],
+   "scale": [
+    0.678,
+    0.678,
+    0.678
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.516,
+     "height": 4.425,
+     "offset": [
+      0,
+      2.213,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_41",
+   "position": [
+    -34.742,
+    0,
+    29.435
+   ],
+   "rotation": [
+    0,
+    277.6,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.636,
+     "height": 5.453,
+     "offset": [
+      0,
+      2.727,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_42",
+   "position": [
+    -22.3,
+    0,
+    2.833
+   ],
+   "rotation": [
+    0,
+    117.9,
+    0
+   ],
+   "scale": [
+    0.554,
+    0.554,
+    0.554
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.631,
+     "height": 5.412,
+     "offset": [
+      0,
+      2.706,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_43",
+   "position": [
+    -18.578,
+    0,
+    10.758
+   ],
+   "rotation": [
+    0,
+    170.6,
+    0
+   ],
+   "scale": [
+    0.657,
+    0.657,
+    0.657
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.533,
+     "height": 4.569,
+     "offset": [
+      0,
+      2.284,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_44",
+   "position": [
+    -23.317,
+    0,
+    31.087
+   ],
+   "rotation": [
+    0,
+    359.8,
+    0
+   ],
+   "scale": [
+    0.658,
+    0.658,
+    0.658
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.532,
+     "height": 4.562,
+     "offset": [
+      0,
+      2.281,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_45",
+   "position": [
+    -30.238,
+    0,
+    23.811
+   ],
+   "rotation": [
+    0,
+    208.4,
+    0
+   ],
+   "scale": [
+    0.677,
+    0.677,
+    0.677
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.517,
+     "height": 4.429,
+     "offset": [
+      0,
+      2.215,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_46",
+   "position": [
+    -27.927,
+    0,
+    16.989
+   ],
+   "rotation": [
+    0,
+    177.2,
+    0
+   ],
+   "scale": [
+    0.559,
+    0.559,
+    0.559
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.626,
+     "height": 5.364,
+     "offset": [
+      0,
+      2.682,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_47",
+   "position": [
+    -22.28,
+    0,
+    26.269
+   ],
+   "rotation": [
+    0,
+    103.6,
+    0
+   ],
+   "scale": [
+    0.685,
+    0.685,
+    0.685
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.511,
+     "height": 4.378,
+     "offset": [
+      0,
+      2.189,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_48",
+   "position": [
+    -26.083,
+    0,
+    -7.249
+   ],
+   "rotation": [
+    0,
+    269.2,
+    0
+   ],
+   "scale": [
+    0.644,
+    0.644,
+    0.644
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.543,
+     "height": 4.657,
+     "offset": [
+      0,
+      2.329,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_49",
+   "position": [
+    -17.319,
+    0,
+    -5.212
+   ],
+   "rotation": [
+    0,
+    272.5,
+    0
+   ],
+   "scale": [
+    0.581,
+    0.581,
+    0.581
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.602,
+     "height": 5.163,
+     "offset": [
+      0,
+      2.581,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_50",
+   "position": [
+    -18.626,
+    0,
+    14.609
+   ],
+   "rotation": [
+    0,
+    70.9,
+    0
+   ],
+   "scale": [
+    0.604,
+    0.604,
+    0.604
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.579,
+     "height": 4.967,
+     "offset": [
+      0,
+      2.483,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_51",
+   "position": [
+    -27.911,
+    0,
+    -10.288
+   ],
+   "rotation": [
+    0,
+    66.2,
+    0
+   ],
+   "scale": [
+    0.642,
+    0.642,
+    0.642
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.545,
+     "height": 4.67,
+     "offset": [
+      0,
+      2.335,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_52",
+   "position": [
+    -24.462,
+    0,
+    -4.045
+   ],
+   "rotation": [
+    0,
+    294.0,
+    0
+   ],
+   "scale": [
+    0.629,
+    0.629,
+    0.629
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.556,
+     "height": 4.766,
+     "offset": [
+      0,
+      2.383,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_53",
+   "position": [
+    -33.725,
+    0,
+    2.783
+   ],
+   "rotation": [
+    0,
+    187.1,
+    0
+   ],
+   "scale": [
+    0.63,
+    0.63,
+    0.63
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.556,
+     "height": 4.763,
+     "offset": [
+      0,
+      2.382,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_54",
+   "position": [
+    -33.807,
+    0,
+    22.905
+   ],
+   "rotation": [
+    0,
+    54.8,
+    0
+   ],
+   "scale": [
+    0.695,
+    0.695,
+    0.695
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.504,
+     "height": 4.318,
+     "offset": [
+      0,
+      2.159,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_55",
+   "position": [
+    -20.589,
+    0,
+    22.965
+   ],
+   "rotation": [
+    0,
+    320.8,
+    0
+   ],
+   "scale": [
+    0.641,
+    0.641,
+    0.641
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.546,
+     "height": 4.678,
+     "offset": [
+      0,
+      2.339,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_56",
+   "position": [
+    -34.38,
+    0,
+    -2.679
+   ],
+   "rotation": [
+    0,
+    317.8,
+    0
+   ],
+   "scale": [
+    0.694,
+    0.694,
+    0.694
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.504,
+     "height": 4.321,
+     "offset": [
+      0,
+      2.16,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_57",
+   "position": [
+    -13.111,
+    0,
+    34.978
+   ],
+   "rotation": [
+    0,
+    262.3,
+    0
+   ],
+   "scale": [
+    0.616,
+    0.616,
+    0.616
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.568,
+     "height": 4.871,
+     "offset": [
+      0,
+      2.436,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_58",
+   "position": [
+    -13.429,
+    0,
+    -12.523
+   ],
+   "rotation": [
+    0,
+    328.6,
+    0
+   ],
+   "scale": [
+    0.632,
+    0.632,
+    0.632
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.554,
+     "height": 4.749,
+     "offset": [
+      0,
+      2.374,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_59",
+   "position": [
+    -23.292,
+    0,
+    34.676
+   ],
+   "rotation": [
+    0,
+    39.4,
+    0
+   ],
+   "scale": [
+    0.551,
+    0.551,
+    0.551
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.635,
+     "height": 5.445,
+     "offset": [
+      0,
+      2.722,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_60",
+   "position": [
+    -30.422,
+    0,
+    -7.792
+   ],
+   "rotation": [
+    0,
+    258.1,
+    0
+   ],
+   "scale": [
+    0.565,
+    0.565,
+    0.565
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.619,
+     "height": 5.306,
+     "offset": [
+      0,
+      2.653,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_61",
+   "position": [
+    -28.097,
+    0,
+    1.862
+   ],
+   "rotation": [
+    0,
+    260.1,
+    0
+   ],
+   "scale": [
+    0.648,
+    0.648,
+    0.648
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.54,
+     "height": 4.632,
+     "offset": [
+      0,
+      2.316,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_62",
+   "position": [
+    -16.486,
+    0,
+    23.258
+   ],
+   "rotation": [
+    0,
+    269.2,
+    0
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.625,
+     "height": 5.356,
+     "offset": [
+      0,
+      2.678,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_63",
+   "position": [
+    -21.025,
+    0,
+    -12.243
+   ],
+   "rotation": [
+    0,
+    171.7,
+    0
+   ],
+   "scale": [
+    0.592,
+    0.592,
+    0.592
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.591,
+     "height": 5.064,
+     "offset": [
+      0,
+      2.532,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_64",
+   "position": [
+    -34.93,
+    0,
+    -11.987
+   ],
+   "rotation": [
+    0,
+    269.2,
+    0
+   ],
+   "scale": [
+    0.568,
+    0.568,
+    0.568
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.616,
+     "height": 5.28,
+     "offset": [
+      0,
+      2.64,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "tree_65",
+   "position": [
+    -31.848,
+    0,
+    19.921
+   ],
+   "rotation": [
+    0,
+    330.3,
+    0
+   ],
+   "scale": [
+    0.66,
+    0.66,
+    0.66
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    },
+    "Collider": {
+     "shape": "capsule",
+     "radius": 0.531,
+     "height": 4.548,
+     "offset": [
+      0,
+      2.274,
+      0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "tree"
+    }
+   }
+  },
+  {
+   "name": "rock_0",
+   "position": [
+    26.012,
+    0,
+    12.427
+   ],
+   "rotation": [
+    0,
+    322.4,
+    0
+   ],
+   "scale": [
+    0.814,
+    0.814,
+    0.814
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_1",
+   "position": [
+    33.693,
+    0,
+    5.35
+   ],
+   "rotation": [
+    0,
+    3.8,
+    0
+   ],
+   "scale": [
+    1.492,
+    1.492,
+    1.492
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_2",
+   "position": [
+    24.579,
+    0,
+    31.849
+   ],
+   "rotation": [
+    0,
+    351.3,
+    0
+   ],
+   "scale": [
+    1.265,
+    1.265,
+    1.265
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_3",
+   "position": [
+    31.105,
+    0,
+    25.987
+   ],
+   "rotation": [
+    0,
+    57.1,
+    0
+   ],
+   "scale": [
+    0.878,
+    0.878,
+    0.878
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_4",
+   "position": [
+    33.908,
+    0,
+    -31.621
+   ],
+   "rotation": [
+    0,
+    152.1,
+    0
+   ],
+   "scale": [
+    0.786,
+    0.786,
+    0.786
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_5",
+   "position": [
+    28.717,
+    0,
+    33.039
+   ],
+   "rotation": [
+    0,
+    311.3,
+    0
+   ],
+   "scale": [
+    0.871,
+    0.871,
+    0.871
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_6",
+   "position": [
+    32.636,
+    0,
+    -19.242
+   ],
+   "rotation": [
+    0,
+    187.4,
+    0
+   ],
+   "scale": [
+    0.758,
+    0.758,
+    0.758
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_7",
+   "position": [
+    29.42,
+    0,
+    -29.139
+   ],
+   "rotation": [
+    0,
+    11.5,
+    0
+   ],
+   "scale": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_8",
+   "position": [
+    23.128,
+    0,
+    23.93
+   ],
+   "rotation": [
+    0,
+    93.9,
+    0
+   ],
+   "scale": [
+    1.366,
+    1.366,
+    1.366
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_9",
+   "position": [
+    34.625,
+    0,
+    -9.141
+   ],
+   "rotation": [
+    0,
+    221.4,
+    0
+   ],
+   "scale": [
+    1.255,
+    1.255,
+    1.255
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_10",
+   "position": [
+    29.513,
+    0,
+    3.431
+   ],
+   "rotation": [
+    0,
+    21.7,
+    0
+   ],
+   "scale": [
+    1.239,
+    1.239,
+    1.239
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_11",
+   "position": [
+    29.425,
+    0,
+    22.739
+   ],
+   "rotation": [
+    0,
+    194.8,
+    0
+   ],
+   "scale": [
+    1.226,
+    1.226,
+    1.226
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_12",
+   "position": [
+    33.083,
+    0,
+    -26.882
+   ],
+   "rotation": [
+    0,
+    181.4,
+    0
+   ],
+   "scale": [
+    0.796,
+    0.796,
+    0.796
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_13",
+   "position": [
+    23.368,
+    0,
+    -31.675
+   ],
+   "rotation": [
+    0,
+    182.0,
+    0
+   ],
+   "scale": [
+    1.399,
+    1.399,
+    1.399
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_14",
+   "position": [
+    33.403,
+    0,
+    15.86
+   ],
+   "rotation": [
+    0,
+    263.3,
+    0
+   ],
+   "scale": [
+    1.37,
+    1.37,
+    1.37
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_15",
+   "position": [
+    33.008,
+    0,
+    21.649
+   ],
+   "rotation": [
+    0,
+    178.2,
+    0
+   ],
+   "scale": [
+    1.241,
+    1.241,
+    1.241
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_16",
+   "position": [
+    23.719,
+    0,
+    17.736
+   ],
+   "rotation": [
+    0,
+    78.1,
+    0
+   ],
+   "scale": [
+    0.887,
+    0.887,
+    0.887
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_17",
+   "position": [
+    27.706,
+    0,
+    -32.551
+   ],
+   "rotation": [
+    0,
+    61.6,
+    0
+   ],
+   "scale": [
+    0.795,
+    0.795,
+    0.795
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_18",
+   "position": [
+    31.879,
+    0,
+    32.913
+   ],
+   "rotation": [
+    0,
+    179.0,
+    0
+   ],
+   "scale": [
+    0.833,
+    0.833,
+    0.833
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_19",
+   "position": [
+    28.112,
+    0,
+    -24.65
+   ],
+   "rotation": [
+    0,
+    281.8,
+    0
+   ],
+   "scale": [
+    1.24,
+    1.24,
+    1.24
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_20",
+   "position": [
+    30.944,
+    0,
+    -33.928
+   ],
+   "rotation": [
+    0,
+    340.5,
+    0
+   ],
+   "scale": [
+    0.889,
+    0.889,
+    0.889
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_21",
+   "position": [
+    29.151,
+    0,
+    14.385
+   ],
+   "rotation": [
+    0,
+    148.3,
+    0
+   ],
+   "scale": [
+    1.406,
+    1.406,
+    1.406
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_22",
+   "position": [
+    25.844,
+    0,
+    -22.425
+   ],
+   "rotation": [
+    0,
+    197.8,
+    0
+   ],
+   "scale": [
+    1.249,
+    1.249,
+    1.249
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_23",
+   "position": [
+    23.84,
+    0,
+    -25.74
+   ],
+   "rotation": [
+    0,
+    317.7,
+    0
+   ],
+   "scale": [
+    1.353,
+    1.353,
+    1.353
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_24",
+   "position": [
+    24.179,
+    0,
+    -19.705
+   ],
+   "rotation": [
+    0,
+    310.3,
+    0
+   ],
+   "scale": [
+    1.383,
+    1.383,
+    1.383
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_25",
+   "position": [
+    25.888,
+    0,
+    4.629
+   ],
+   "rotation": [
+    0,
+    324.5,
+    0
+   ],
+   "scale": [
+    0.777,
+    0.777,
+    0.777
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.282,
+      1.74,
+      1.282
+     ],
+     "offset": [
+      0.0,
+      0.87,
+      0.0
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_26",
+   "position": [
+    31.073,
+    0,
+    0.49
+   ],
+   "rotation": [
+    0,
+    164.2,
+    0
+   ],
+   "scale": [
+    1.248,
+    1.248,
+    1.248
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_27",
+   "position": [
+    27.744,
+    0,
+    27.914
+   ],
+   "rotation": [
+    0,
+    275.5,
+    0
+   ],
+   "scale": [
+    1.383,
+    1.383,
+    1.383
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_28",
+   "position": [
+    31.336,
+    0,
+    -22.531
+   ],
+   "rotation": [
+    0,
+    121.7,
+    0
+   ],
+   "scale": [
+    1.291,
+    1.291,
+    1.291
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "rock_29",
+   "position": [
+    34.428,
+    0,
+    -2.078
+   ],
+   "rotation": [
+    0,
+    202.9,
+    0
+   ],
+   "scale": [
+    1.453,
+    1.453,
+    1.453
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_1_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.75,
+      1.13,
+      0.814
+     ],
+     "offset": [
+      0.0,
+      0.565,
+      -0.11
+     ]
+    },
+    "ResourceNode": {
+     "kind": "rock"
+    }
+   }
+  },
+  {
+   "name": "oldstone_30",
+   "position": [
+    1.447,
+    0,
+    -22.424
+   ],
+   "rotation": [
+    0,
+    337.2,
+    0
+   ],
+   "scale": [
+    1.574,
+    1.574,
+    1.574
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_31",
+   "position": [
+    -12.05,
+    0,
+    -22.565
+   ],
+   "rotation": [
+    0,
+    307.9,
+    0
+   ],
+   "scale": [
+    1.367,
+    1.367,
+    1.367
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_32",
+   "position": [
+    -5.543,
+    0,
+    -33.23
+   ],
+   "rotation": [
+    0,
+    251.4,
+    0
+   ],
+   "scale": [
+    1.485,
+    1.485,
+    1.485
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_33",
+   "position": [
+    -26.375,
+    0,
+    -21.877
+   ],
+   "rotation": [
+    0,
+    17.9,
+    0
+   ],
+   "scale": [
+    1.443,
+    1.443,
+    1.443
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_34",
+   "position": [
+    10.94,
+    0,
+    -27.904
+   ],
+   "rotation": [
+    0,
+    214.0,
+    0
+   ],
+   "scale": [
+    1.477,
+    1.477,
+    1.477
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_35",
+   "position": [
+    -28.097,
+    0,
+    -25.533
+   ],
+   "rotation": [
+    0,
+    176.6,
+    0
+   ],
+   "scale": [
+    1.462,
+    1.462,
+    1.462
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_36",
+   "position": [
+    4.139,
+    0,
+    -30.81
+   ],
+   "rotation": [
+    0,
+    326.4,
+    0
+   ],
+   "scale": [
+    1.407,
+    1.407,
+    1.407
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_37",
+   "position": [
+    -17.285,
+    0,
+    -26.291
+   ],
+   "rotation": [
+    0,
+    10.7,
+    0
+   ],
+   "scale": [
+    1.494,
+    1.494,
+    1.494
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_38",
+   "position": [
+    -9.316,
+    0,
+    -27.987
+   ],
+   "rotation": [
+    0,
+    216.7,
+    0
+   ],
+   "scale": [
+    1.391,
+    1.391,
+    1.391
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_39",
+   "position": [
+    -22.986,
+    0,
+    -27.434
+   ],
+   "rotation": [
+    0,
+    99.8,
+    0
+   ],
+   "scale": [
+    1.387,
+    1.387,
+    1.387
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_40",
+   "position": [
+    -21.15,
+    0,
+    -23.902
+   ],
+   "rotation": [
+    0,
+    198.2,
+    0
+   ],
+   "scale": [
+    1.432,
+    1.432,
+    1.432
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "oldstone_41",
+   "position": [
+    7.409,
+    0,
+    -25.611
+   ],
+   "rotation": [
+    0,
+    22.1,
+    0
+   ],
+   "scale": [
+    1.528,
+    1.528,
+    1.528
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_3_E.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.859,
+      0.696,
+      0.886
+     ],
+     "offset": [
+      0.016,
+      0.348,
+      0.007
+     ]
+    },
+    "ResourceNode": {
+     "kind": "oldstone"
+    }
+   }
+  },
+  {
+   "name": "chest_0",
+   "position": [
+    -8,
+    0,
+    -24
+   ],
+   "rotation": [
+    0,
+    20.3,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/chest_anim.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.6,
+      1.3,
+      1.4
+     ],
+     "offset": [
+      0,
+      0.65,
+      0
+     ]
+    },
+    "Chest": {},
+    "Animator": {
+     "initial": "closed",
+     "states": [
+      {
+       "name": "closed",
+       "clip": "Closed"
+      },
+      {
+       "name": "open",
+       "clip": "Open",
+       "loop": false
+      }
+     ],
+     "transitions": [
+      {
+       "from": "closed",
+       "to": "open",
+       "op": "trigger",
+       "param": "open"
+      },
+      {
+       "from": "open",
+       "to": "closed",
+       "op": "trigger",
+       "param": "close",
+       "fade": 0.3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "chest_1",
+   "position": [
+    5,
+    0,
+    -27
+   ],
+   "rotation": [
+    0,
+    -0.1,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/chest_anim.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.6,
+      1.3,
+      1.4
+     ],
+     "offset": [
+      0,
+      0.65,
+      0
+     ]
+    },
+    "Chest": {},
+    "Animator": {
+     "initial": "closed",
+     "states": [
+      {
+       "name": "closed",
+       "clip": "Closed"
+      },
+      {
+       "name": "open",
+       "clip": "Open",
+       "loop": false
+      }
+     ],
+     "transitions": [
+      {
+       "from": "closed",
+       "to": "open",
+       "op": "trigger",
+       "param": "open"
+      },
+      {
+       "from": "open",
+       "to": "closed",
+       "op": "trigger",
+       "param": "close",
+       "fade": 0.3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "chest_2",
+   "position": [
+    -20,
+    0,
+    -30
+   ],
+   "rotation": [
+    0,
+    -29.1,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/chest_anim.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.6,
+      1.3,
+      1.4
+     ],
+     "offset": [
+      0,
+      0.65,
+      0
+     ]
+    },
+    "Chest": {},
+    "Animator": {
+     "initial": "closed",
+     "states": [
+      {
+       "name": "closed",
+       "clip": "Closed"
+      },
+      {
+       "name": "open",
+       "clip": "Open",
+       "loop": false
+      }
+     ],
+     "transitions": [
+      {
+       "from": "closed",
+       "to": "open",
+       "op": "trigger",
+       "param": "open"
+      },
+      {
+       "from": "open",
+       "to": "closed",
+       "op": "trigger",
+       "param": "close",
+       "fade": 0.3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "chest_3",
+   "position": [
+    9,
+    0,
+    -21
+   ],
+   "rotation": [
+    0,
+    -2.2,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/chest_anim.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.6,
+      1.3,
+      1.4
+     ],
+     "offset": [
+      0,
+      0.65,
+      0
+     ]
+    },
+    "Chest": {},
+    "Animator": {
+     "initial": "closed",
+     "states": [
+      {
+       "name": "closed",
+       "clip": "Closed"
+      },
+      {
+       "name": "open",
+       "clip": "Open",
+       "loop": false
+      }
+     ],
+     "transitions": [
+      {
+       "from": "closed",
+       "to": "open",
+       "op": "trigger",
+       "param": "open"
+      },
+      {
+       "from": "open",
+       "to": "closed",
+       "op": "trigger",
+       "param": "close",
+       "fade": 0.3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_42",
+   "position": [
+    -32.171,
+    0,
+    -31.007
+   ],
+   "rotation": [
+    0,
+    1.5,
+    0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/trunk_large_A.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      1.2,
+      1.0,
+      1.04
+     ],
+     "offset": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_43",
+   "position": [
+    -0.268,
+    0,
+    -34.911
+   ],
+   "rotation": [
+    0,
+    308.1,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/rubble_large.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.503,
+      3.496,
+      2.547
+     ],
+     "offset": [
+      -0.004,
+      1.748,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_44",
+   "position": [
+    -10.467,
+    0,
+    -34.036
+   ],
+   "rotation": [
+    0,
+    25.3,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_45",
+   "position": [
+    -33.516,
+    0,
+    -24.987
+   ],
+   "rotation": [
+    0,
+    166.5,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/rubble_large.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.503,
+      3.496,
+      2.547
+     ],
+     "offset": [
+      -0.004,
+      1.748,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_46",
+   "position": [
+    10.994,
+    0,
+    -33.66
+   ],
+   "rotation": [
+    0,
+    153.5,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/rubble_large.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.503,
+      3.496,
+      2.547
+     ],
+     "offset": [
+      -0.004,
+      1.748,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_47",
+   "position": [
+    -14.628,
+    0,
+    -31.627
+   ],
+   "rotation": [
+    0,
+    206.6,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/rubble_large.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.503,
+      3.496,
+      2.547
+     ],
+     "offset": [
+      -0.004,
+      1.748,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_48",
+   "position": [
+    -8.491,
+    0,
+    -20.414
+   ],
+   "rotation": [
+    0,
+    138.1,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_49",
+   "position": [
+    -33.029,
+    0,
+    -21.103
+   ],
+   "rotation": [
+    0,
+    74.4,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_50",
+   "position": [
+    4.946,
+    0,
+    -21.246
+   ],
+   "rotation": [
+    0,
+    340.6,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/rubble_large.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.503,
+      3.496,
+      2.547
+     ],
+     "offset": [
+      -0.004,
+      1.748,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_51",
+   "position": [
+    -5.507,
+    0,
+    -21.754
+   ],
+   "rotation": [
+    0,
+    99.7,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_52",
+   "position": [
+    -4.077,
+    0,
+    -29.131
+   ],
+   "rotation": [
+    0,
+    69.3,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_53",
+   "position": [
+    -34.212,
+    0,
+    -34.626
+   ],
+   "rotation": [
+    0,
+    105.5,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_54",
+   "position": [
+    -1.837,
+    0,
+    -25.507
+   ],
+   "rotation": [
+    0,
+    129.4,
+    0
+   ],
+   "scale": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/rubble_large.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      6.503,
+      3.496,
+      2.547
+     ],
+     "offset": [
+      -0.004,
+      1.748,
+      0.006
+     ]
+    }
+   }
+  },
+  {
+   "name": "ruin_55",
+   "position": [
+    6.196,
+    0,
+    -34.683
+   ],
+   "rotation": [
+    0,
+    251.5,
+    0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/column.gltf"
+    },
+    "Collider": {
+     "shape": "box",
+     "size": [
+      0.56,
+      1.4,
+      0.56
+     ],
+     "offset": [
+      0.0,
+      0.7,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "name": "gate_torch_0",
+   "position": [
+    -3.5,
+    1.2,
+    -17.2
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/torch_lit.gltf"
+    },
+    "PointLight": {
+     "color": [
+      1,
+      0.6,
+      0.3
+     ],
+     "intensity": 6,
+     "range": 5
+    }
+   }
+  },
+  {
+   "name": "gate_torch_1",
+   "position": [
+    3.5,
+    1.2,
+    -17.2
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/dungeon/torch_lit.gltf"
+    },
+    "PointLight": {
+     "color": [
+      1,
+      0.6,
+      0.3
+     ],
+     "intensity": 6,
+     "range": 5
+    }
+   }
+  },
+  {
+   "name": "deco_0",
+   "position": [
+    8.569,
+    0,
+    -9.781
+   ],
+   "rotation": [
+    0,
+    258.4,
+    0
+   ],
+   "scale": [
+    1.708,
+    1.708,
+    1.708
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_1",
+   "position": [
+    11.657,
+    0,
+    35.796
+   ],
+   "rotation": [
+    0,
+    237.9,
+    0
+   ],
+   "scale": [
+    1.244,
+    1.244,
+    1.244
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_2",
+   "position": [
+    -8.027,
+    0,
+    -12.193
+   ],
+   "rotation": [
+    0,
+    300.4,
+    0
+   ],
+   "scale": [
+    1.702,
+    1.702,
+    1.702
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_3",
+   "position": [
+    -17.41,
+    0,
+    -20.721
+   ],
+   "rotation": [
+    0,
+    217.7,
+    0
+   ],
+   "scale": [
+    1.412,
+    1.412,
+    1.412
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_4",
+   "position": [
+    34.16,
+    0,
+    9.886
+   ],
+   "rotation": [
+    0,
+    219.7,
+    0
+   ],
+   "scale": [
+    2.165,
+    2.165,
+    2.165
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_5",
+   "position": [
+    -22.701,
+    0,
+    -20.263
+   ],
+   "rotation": [
+    0,
+    137.8,
+    0
+   ],
+   "scale": [
+    1.172,
+    1.172,
+    1.172
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_6",
+   "position": [
+    -6.529,
+    0,
+    -9.057
+   ],
+   "rotation": [
+    0,
+    256.5,
+    0
+   ],
+   "scale": [
+    1.487,
+    1.487,
+    1.487
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_7",
+   "position": [
+    22.66,
+    0,
+    -13.479
+   ],
+   "rotation": [
+    0,
+    32.7,
+    0
+   ],
+   "scale": [
+    1.307,
+    1.307,
+    1.307
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_8",
+   "position": [
+    -8.734,
+    0,
+    34.58
+   ],
+   "rotation": [
+    0,
+    289.6,
+    0
+   ],
+   "scale": [
+    1.881,
+    1.881,
+    1.881
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_9",
+   "position": [
+    11.249,
+    0,
+    -10.448
+   ],
+   "rotation": [
+    0,
+    184.4,
+    0
+   ],
+   "scale": [
+    1.886,
+    1.886,
+    1.886
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_10",
+   "position": [
+    4.33,
+    0,
+    35.536
+   ],
+   "rotation": [
+    0,
+    137.3,
+    0
+   ],
+   "scale": [
+    1.747,
+    1.747,
+    1.747
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_11",
+   "position": [
+    35.78,
+    0,
+    27.441
+   ],
+   "rotation": [
+    0,
+    40.0,
+    0
+   ],
+   "scale": [
+    1.567,
+    1.567,
+    1.567
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_12",
+   "position": [
+    12.072,
+    0,
+    -20.83
+   ],
+   "rotation": [
+    0,
+    152.0,
+    0
+   ],
+   "scale": [
+    1.7,
+    1.7,
+    1.7
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_13",
+   "position": [
+    22.657,
+    0,
+    5.09
+   ],
+   "rotation": [
+    0,
+    302.4,
+    0
+   ],
+   "scale": [
+    1.179,
+    1.179,
+    1.179
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_14",
+   "position": [
+    -18.578,
+    0,
+    -35.274
+   ],
+   "rotation": [
+    0,
+    306.6,
+    0
+   ],
+   "scale": [
+    1.459,
+    1.459,
+    1.459
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_15",
+   "position": [
+    -22.655,
+    0,
+    -33.782
+   ],
+   "rotation": [
+    0,
+    273.3,
+    0
+   ],
+   "scale": [
+    1.446,
+    1.446,
+    1.446
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_16",
+   "position": [
+    24.827,
+    0,
+    1.304
+   ],
+   "rotation": [
+    0,
+    293.8,
+    0
+   ],
+   "scale": [
+    1.52,
+    1.52,
+    1.52
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_17",
+   "position": [
+    -17.926,
+    0,
+    -32.301
+   ],
+   "rotation": [
+    0,
+    168.1,
+    0
+   ],
+   "scale": [
+    1.93,
+    1.93,
+    1.93
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_18",
+   "position": [
+    12.068,
+    0,
+    16.703
+   ],
+   "rotation": [
+    0,
+    277.8,
+    0
+   ],
+   "scale": [
+    1.544,
+    1.544,
+    1.544
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_19",
+   "position": [
+    23.671,
+    0,
+    35.363
+   ],
+   "rotation": [
+    0,
+    124.2,
+    0
+   ],
+   "scale": [
+    1.362,
+    1.362,
+    1.362
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_20",
+   "position": [
+    -24.444,
+    0,
+    -35.134
+   ],
+   "rotation": [
+    0,
+    138.1,
+    0
+   ],
+   "scale": [
+    1.917,
+    1.917,
+    1.917
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_21",
+   "position": [
+    11.013,
+    0,
+    32.496
+   ],
+   "rotation": [
+    0,
+    221.3,
+    0
+   ],
+   "scale": [
+    1.549,
+    1.549,
+    1.549
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_22",
+   "position": [
+    22.235,
+    0,
+    12.018
+   ],
+   "rotation": [
+    0,
+    86.5,
+    0
+   ],
+   "scale": [
+    1.846,
+    1.846,
+    1.846
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_23",
+   "position": [
+    10.849,
+    0,
+    28.359
+   ],
+   "rotation": [
+    0,
+    74.3,
+    0
+   ],
+   "scale": [
+    1.646,
+    1.646,
+    1.646
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_24",
+   "position": [
+    10.48,
+    0,
+    30.124
+   ],
+   "rotation": [
+    0,
+    136.0,
+    0
+   ],
+   "scale": [
+    1.299,
+    1.299,
+    1.299
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_25",
+   "position": [
+    -6.492,
+    0,
+    35.851
+   ],
+   "rotation": [
+    0,
+    158.7,
+    0
+   ],
+   "scale": [
+    1.438,
+    1.438,
+    1.438
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_26",
+   "position": [
+    -10.228,
+    0,
+    -11.116
+   ],
+   "rotation": [
+    0,
+    222.6,
+    0
+   ],
+   "scale": [
+    1.439,
+    1.439,
+    1.439
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_27",
+   "position": [
+    -13.854,
+    0,
+    -5.454
+   ],
+   "rotation": [
+    0,
+    188.2,
+    0
+   ],
+   "scale": [
+    1.402,
+    1.402,
+    1.402
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_28",
+   "position": [
+    35.25,
+    0,
+    29.894
+   ],
+   "rotation": [
+    0,
+    259.5,
+    0
+   ],
+   "scale": [
+    1.566,
+    1.566,
+    1.566
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_29",
+   "position": [
+    35.117,
+    0,
+    35.727
+   ],
+   "rotation": [
+    0,
+    305.5,
+    0
+   ],
+   "scale": [
+    1.542,
+    1.542,
+    1.542
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_30",
+   "position": [
+    -4.725,
+    0,
+    -7.69
+   ],
+   "rotation": [
+    0,
+    123.5,
+    0
+   ],
+   "scale": [
+    1.337,
+    1.337,
+    1.337
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_31",
+   "position": [
+    22.14,
+    0,
+    2.945
+   ],
+   "rotation": [
+    0,
+    45.3,
+    0
+   ],
+   "scale": [
+    1.325,
+    1.325,
+    1.325
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_32",
+   "position": [
+    -26.057,
+    0,
+    -34.694
+   ],
+   "rotation": [
+    0,
+    294.1,
+    0
+   ],
+   "scale": [
+    1.024,
+    1.024,
+    1.024
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_33",
+   "position": [
+    21.702,
+    0,
+    -23.048
+   ],
+   "rotation": [
+    0,
+    108.9,
+    0
+   ],
+   "scale": [
+    1.459,
+    1.459,
+    1.459
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_34",
+   "position": [
+    26.626,
+    0,
+    8.108
+   ],
+   "rotation": [
+    0,
+    265.6,
+    0
+   ],
+   "scale": [
+    2.84,
+    2.84,
+    2.84
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_35",
+   "position": [
+    21.569,
+    0,
+    -28.756
+   ],
+   "rotation": [
+    0,
+    113.0,
+    0
+   ],
+   "scale": [
+    1.844,
+    1.844,
+    1.844
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_36",
+   "position": [
+    31.194,
+    0,
+    8.827
+   ],
+   "rotation": [
+    0,
+    130.8,
+    0
+   ],
+   "scale": [
+    3.072,
+    3.072,
+    3.072
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_37",
+   "position": [
+    -5.226,
+    0,
+    16.914
+   ],
+   "rotation": [
+    0,
+    229.5,
+    0
+   ],
+   "scale": [
+    1.475,
+    1.475,
+    1.475
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_38",
+   "position": [
+    35.402,
+    0,
+    8.345
+   ],
+   "rotation": [
+    0,
+    297.8,
+    0
+   ],
+   "scale": [
+    1.566,
+    1.566,
+    1.566
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_39",
+   "position": [
+    -16.288,
+    0,
+    -34.294
+   ],
+   "rotation": [
+    0,
+    238.7,
+    0
+   ],
+   "scale": [
+    1.543,
+    1.543,
+    1.543
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_40",
+   "position": [
+    -8.616,
+    0,
+    -9.586
+   ],
+   "rotation": [
+    0,
+    59.2,
+    0
+   ],
+   "scale": [
+    1.197,
+    1.197,
+    1.197
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_41",
+   "position": [
+    23.737,
+    0,
+    9.648
+   ],
+   "rotation": [
+    0,
+    314.6,
+    0
+   ],
+   "scale": [
+    2.063,
+    2.063,
+    2.063
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_42",
+   "position": [
+    28.986,
+    0,
+    18.673
+   ],
+   "rotation": [
+    0,
+    53.5,
+    0
+   ],
+   "scale": [
+    1.225,
+    1.225,
+    1.225
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_43",
+   "position": [
+    -19.164,
+    0,
+    -19.626
+   ],
+   "rotation": [
+    0,
+    302.7,
+    0
+   ],
+   "scale": [
+    1.529,
+    1.529,
+    1.529
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_44",
+   "position": [
+    32.445,
+    0,
+    29.682
+   ],
+   "rotation": [
+    0,
+    339.6,
+    0
+   ],
+   "scale": [
+    1.458,
+    1.458,
+    1.458
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_45",
+   "position": [
+    32.323,
+    0,
+    11.526
+   ],
+   "rotation": [
+    0,
+    10.6,
+    0
+   ],
+   "scale": [
+    1.528,
+    1.528,
+    1.528
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_46",
+   "position": [
+    11.89,
+    0,
+    13.03
+   ],
+   "rotation": [
+    0,
+    203.1,
+    0
+   ],
+   "scale": [
+    1.663,
+    1.663,
+    1.663
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_47",
+   "position": [
+    3.027,
+    0,
+    -35.527
+   ],
+   "rotation": [
+    0,
+    150.4,
+    0
+   ],
+   "scale": [
+    1.93,
+    1.93,
+    1.93
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_48",
+   "position": [
+    22.859,
+    0,
+    -35.36
+   ],
+   "rotation": [
+    0,
+    55.6,
+    0
+   ],
+   "scale": [
+    1.798,
+    1.798,
+    1.798
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_49",
+   "position": [
+    -35.701,
+    0,
+    -19.19
+   ],
+   "rotation": [
+    0,
+    334.9,
+    0
+   ],
+   "scale": [
+    1.383,
+    1.383,
+    1.383
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_50",
+   "position": [
+    30.442,
+    0,
+    17.673
+   ],
+   "rotation": [
+    0,
+    26.5,
+    0
+   ],
+   "scale": [
+    1.838,
+    1.838,
+    1.838
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_51",
+   "position": [
+    8.379,
+    0,
+    -32.146
+   ],
+   "rotation": [
+    0,
+    244.8,
+    0
+   ],
+   "scale": [
+    2.604,
+    2.604,
+    2.604
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_52",
+   "position": [
+    26.494,
+    0,
+    1.246
+   ],
+   "rotation": [
+    0,
+    286.8,
+    0
+   ],
+   "scale": [
+    1.508,
+    1.508,
+    1.508
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_53",
+   "position": [
+    -11.734,
+    0,
+    -8.671
+   ],
+   "rotation": [
+    0,
+    9.3,
+    0
+   ],
+   "scale": [
+    1.461,
+    1.461,
+    1.461
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_54",
+   "position": [
+    -8.813,
+    0,
+    30.856
+   ],
+   "rotation": [
+    0,
+    225.8,
+    0
+   ],
+   "scale": [
+    1.492,
+    1.492,
+    1.492
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_55",
+   "position": [
+    9.384,
+    0,
+    14.085
+   ],
+   "rotation": [
+    0,
+    159.2,
+    0
+   ],
+   "scale": [
+    1.363,
+    1.363,
+    1.363
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_56",
+   "position": [
+    -11.267,
+    0,
+    32.087
+   ],
+   "rotation": [
+    0,
+    80.7,
+    0
+   ],
+   "scale": [
+    1.339,
+    1.339,
+    1.339
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_57",
+   "position": [
+    7.746,
+    0,
+    14.902
+   ],
+   "rotation": [
+    0,
+    71.9,
+    0
+   ],
+   "scale": [
+    1.424,
+    1.424,
+    1.424
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_58",
+   "position": [
+    35.482,
+    0,
+    32.325
+   ],
+   "rotation": [
+    0,
+    337.7,
+    0
+   ],
+   "scale": [
+    1.261,
+    1.261,
+    1.261
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_59",
+   "position": [
+    25.356,
+    0,
+    -34.923
+   ],
+   "rotation": [
+    0,
+    309.6,
+    0
+   ],
+   "scale": [
+    1.454,
+    1.454,
+    1.454
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_60",
+   "position": [
+    31.641,
+    0,
+    35.935
+   ],
+   "rotation": [
+    0,
+    346.2,
+    0
+   ],
+   "scale": [
+    1.661,
+    1.661,
+    1.661
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_61",
+   "position": [
+    26.536,
+    0,
+    24.667
+   ],
+   "rotation": [
+    0,
+    209.5,
+    0
+   ],
+   "scale": [
+    1.769,
+    1.769,
+    1.769
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_62",
+   "position": [
+    -15.473,
+    0,
+    -19.814
+   ],
+   "rotation": [
+    0,
+    105.7,
+    0
+   ],
+   "scale": [
+    1.974,
+    1.974,
+    1.974
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_63",
+   "position": [
+    -24.77,
+    0,
+    -31.957
+   ],
+   "rotation": [
+    0,
+    87.1,
+    0
+   ],
+   "scale": [
+    1.864,
+    1.864,
+    1.864
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_64",
+   "position": [
+    30.775,
+    0,
+    6.557
+   ],
+   "rotation": [
+    0,
+    185.0,
+    0
+   ],
+   "scale": [
+    1.82,
+    1.82,
+    1.82
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_65",
+   "position": [
+    -8.483,
+    0,
+    32.887
+   ],
+   "rotation": [
+    0,
+    130.8,
+    0
+   ],
+   "scale": [
+    1.744,
+    1.744,
+    1.744
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_66",
+   "position": [
+    10.91,
+    0,
+    -7.673
+   ],
+   "rotation": [
+    0,
+    133.3,
+    0
+   ],
+   "scale": [
+    1.963,
+    1.963,
+    1.963
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_67",
+   "position": [
+    12.253,
+    0,
+    34.284
+   ],
+   "rotation": [
+    0,
+    310.6,
+    0
+   ],
+   "scale": [
+    1.482,
+    1.482,
+    1.482
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_68",
+   "position": [
+    34.056,
+    0,
+    -5.512
+   ],
+   "rotation": [
+    0,
+    64.9,
+    0
+   ],
+   "scale": [
+    1.763,
+    1.763,
+    1.763
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_69",
+   "position": [
+    24.157,
+    0,
+    27.933
+   ],
+   "rotation": [
+    0,
+    218.0,
+    0
+   ],
+   "scale": [
+    2.952,
+    2.952,
+    2.952
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_70",
+   "position": [
+    -20.791,
+    0,
+    -35.821
+   ],
+   "rotation": [
+    0,
+    15.6,
+    0
+   ],
+   "scale": [
+    1.94,
+    1.94,
+    1.94
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_71",
+   "position": [
+    8.401,
+    0,
+    -12.045
+   ],
+   "rotation": [
+    0,
+    279.1,
+    0
+   ],
+   "scale": [
+    1.751,
+    1.751,
+    1.751
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_72",
+   "position": [
+    35.108,
+    0,
+    11.35
+   ],
+   "rotation": [
+    0,
+    312.0,
+    0
+   ],
+   "scale": [
+    1.768,
+    1.768,
+    1.768
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_73",
+   "position": [
+    28.886,
+    0,
+    -19.285
+   ],
+   "rotation": [
+    0,
+    20.0,
+    0
+   ],
+   "scale": [
+    1.813,
+    1.813,
+    1.813
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_74",
+   "position": [
+    -5.378,
+    0,
+    34.662
+   ],
+   "rotation": [
+    0,
+    72.7,
+    0
+   ],
+   "scale": [
+    3.071,
+    3.071,
+    3.071
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_75",
+   "position": [
+    -9.946,
+    0,
+    -8.658
+   ],
+   "rotation": [
+    0,
+    224.5,
+    0
+   ],
+   "scale": [
+    1.734,
+    1.734,
+    1.734
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_76",
+   "position": [
+    -27.461,
+    0,
+    -33.905
+   ],
+   "rotation": [
+    0,
+    323.1,
+    0
+   ],
+   "scale": [
+    1.782,
+    1.782,
+    1.782
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_77",
+   "position": [
+    -16.254,
+    0,
+    -21.988
+   ],
+   "rotation": [
+    0,
+    344.6,
+    0
+   ],
+   "scale": [
+    1.972,
+    1.972,
+    1.972
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_78",
+   "position": [
+    -35.964,
+    0,
+    -31.212
+   ],
+   "rotation": [
+    0,
+    201.5,
+    0
+   ],
+   "scale": [
+    1.632,
+    1.632,
+    1.632
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_79",
+   "position": [
+    28.055,
+    0,
+    6.967
+   ],
+   "rotation": [
+    0,
+    163.6,
+    0
+   ],
+   "scale": [
+    1.282,
+    1.282,
+    1.282
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_80",
+   "position": [
+    8.291,
+    0,
+    32.148
+   ],
+   "rotation": [
+    0,
+    298.5,
+    0
+   ],
+   "scale": [
+    1.471,
+    1.471,
+    1.471
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_81",
+   "position": [
+    33.768,
+    0,
+    27.763
+   ],
+   "rotation": [
+    0,
+    311.0,
+    0
+   ],
+   "scale": [
+    1.977,
+    1.977,
+    1.977
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_82",
+   "position": [
+    -5.043,
+    0,
+    -25.928
+   ],
+   "rotation": [
+    0,
+    168.5,
+    0
+   ],
+   "scale": [
+    1.913,
+    1.913,
+    1.913
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_2_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_83",
+   "position": [
+    -25.998,
+    0,
+    -29.461
+   ],
+   "rotation": [
+    0,
+    191.0,
+    0
+   ],
+   "scale": [
+    1.273,
+    1.273,
+    1.273
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_3_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_84",
+   "position": [
+    9.459,
+    0,
+    34.739
+   ],
+   "rotation": [
+    0,
+    94.1,
+    0
+   ],
+   "scale": [
+    1.309,
+    1.309,
+    1.309
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_85",
+   "position": [
+    6.162,
+    0,
+    14.613
+   ],
+   "rotation": [
+    0,
+    162.5,
+    0
+   ],
+   "scale": [
+    1.506,
+    1.506,
+    1.506
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_86",
+   "position": [
+    -22.761,
+    0,
+    -35.971
+   ],
+   "rotation": [
+    0,
+    262.4,
+    0
+   ],
+   "scale": [
+    1.303,
+    1.303,
+    1.303
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_87",
+   "position": [
+    24.613,
+    0,
+    -28.904
+   ],
+   "rotation": [
+    0,
+    51.8,
+    0
+   ],
+   "scale": [
+    1.589,
+    1.589,
+    1.589
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_88",
+   "position": [
+    -29.969,
+    0,
+    -35.394
+   ],
+   "rotation": [
+    0,
+    234.4,
+    0
+   ],
+   "scale": [
+    1.579,
+    1.579,
+    1.579
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Grass_1_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "deco_89",
+   "position": [
+    21.586,
+    0,
+    33.242
+   ],
+   "rotation": [
+    0,
+    118.5,
+    0
+   ],
+   "scale": [
+    1.356,
+    1.356,
+    1.356
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Bush_4_A.gltf",
+     "castShadows": false
+    }
+   }
+  },
+  {
+   "name": "hill_rock_0",
+   "position": [
+    4.406,
+    18.518,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    195.1,
+    0
+   ],
+   "scale": [
+    1.198,
+    1.198,
+    1.198
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_1",
+   "position": [
+    -52.0,
+    18.949,
+    -5.99
+   ],
+   "rotation": [
+    0,
+    221.2,
+    0
+   ],
+   "scale": [
+    1.028,
+    1.028,
+    1.028
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_2",
+   "position": [
+    -36.02,
+    19.116,
+    52.0
+   ],
+   "rotation": [
+    0,
+    250.4,
+    0
+   ],
+   "scale": [
+    1.138,
+    1.138,
+    1.138
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_3",
+   "position": [
+    25.375,
+    19.39,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    98.8,
+    0
+   ],
+   "scale": [
+    1.088,
+    1.088,
+    1.088
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_4",
+   "position": [
+    -2.947,
+    19.061,
+    52.0
+   ],
+   "rotation": [
+    0,
+    23.0,
+    0
+   ],
+   "scale": [
+    1.73,
+    1.73,
+    1.73
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_5",
+   "position": [
+    -47.291,
+    12.038,
+    -24.701
+   ],
+   "rotation": [
+    0,
+    313.9,
+    0
+   ],
+   "scale": [
+    1.211,
+    1.211,
+    1.211
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_6",
+   "position": [
+    -52.0,
+    18.268,
+    29.074
+   ],
+   "rotation": [
+    0,
+    304.9,
+    0
+   ],
+   "scale": [
+    1.222,
+    1.222,
+    1.222
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_7",
+   "position": [
+    -24.588,
+    18.347,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    129.3,
+    0
+   ],
+   "scale": [
+    1.126,
+    1.126,
+    1.126
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_8",
+   "position": [
+    21.844,
+    20.129,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    56.0,
+    0
+   ],
+   "scale": [
+    1.565,
+    1.565,
+    1.565
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_9",
+   "position": [
+    45.613,
+    9.783,
+    -41.638
+   ],
+   "rotation": [
+    0,
+    299.3,
+    0
+   ],
+   "scale": [
+    1.233,
+    1.233,
+    1.233
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_10",
+   "position": [
+    -52.0,
+    19.701,
+    8.837
+   ],
+   "rotation": [
+    0,
+    338.3,
+    0
+   ],
+   "scale": [
+    1.22,
+    1.22,
+    1.22
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_11",
+   "position": [
+    35.897,
+    2.493,
+    -40.31
+   ],
+   "rotation": [
+    0,
+    212.2,
+    0
+   ],
+   "scale": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_12",
+   "position": [
+    -52.0,
+    19.044,
+    -31.156
+   ],
+   "rotation": [
+    0,
+    123.3,
+    0
+   ],
+   "scale": [
+    1.361,
+    1.361,
+    1.361
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_13",
+   "position": [
+    -49.901,
+    16.803,
+    -25.377
+   ],
+   "rotation": [
+    0,
+    60.9,
+    0
+   ],
+   "scale": [
+    1.221,
+    1.221,
+    1.221
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_14",
+   "position": [
+    -50.344,
+    17.451,
+    -25.916
+   ],
+   "rotation": [
+    0,
+    249.2,
+    0
+   ],
+   "scale": [
+    0.949,
+    0.949,
+    0.949
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_15",
+   "position": [
+    -43.343,
+    17.555,
+    -50.707
+   ],
+   "rotation": [
+    0,
+    93.5,
+    0
+   ],
+   "scale": [
+    0.976,
+    0.976,
+    0.976
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_16",
+   "position": [
+    -18.655,
+    15.768,
+    -50.231
+   ],
+   "rotation": [
+    0,
+    315.1,
+    0
+   ],
+   "scale": [
+    1.095,
+    1.095,
+    1.095
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_17",
+   "position": [
+    -52.0,
+    19.818,
+    18.737
+   ],
+   "rotation": [
+    0,
+    324.2,
+    0
+   ],
+   "scale": [
+    1.034,
+    1.034,
+    1.034
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_18",
+   "position": [
+    -52.0,
+    19.113,
+    2.381
+   ],
+   "rotation": [
+    0,
+    212.1,
+    0
+   ],
+   "scale": [
+    0.981,
+    0.981,
+    0.981
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_19",
+   "position": [
+    -52.0,
+    19.124,
+    1.788
+   ],
+   "rotation": [
+    0,
+    311.4,
+    0
+   ],
+   "scale": [
+    0.963,
+    0.963,
+    0.963
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_20",
+   "position": [
+    36.387,
+    10.482,
+    -46.642
+   ],
+   "rotation": [
+    0,
+    180.5,
+    0
+   ],
+   "scale": [
+    1.469,
+    1.469,
+    1.469
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_21",
+   "position": [
+    23.882,
+    11.597,
+    -46.143
+   ],
+   "rotation": [
+    0,
+    236.1,
+    0
+   ],
+   "scale": [
+    1.089,
+    1.089,
+    1.089
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_22",
+   "position": [
+    52.0,
+    19.58,
+    -38.384
+   ],
+   "rotation": [
+    0,
+    42.3,
+    0
+   ],
+   "scale": [
+    1.177,
+    1.177,
+    1.177
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_23",
+   "position": [
+    -42.901,
+    6.81,
+    -36.844
+   ],
+   "rotation": [
+    0,
+    206.1,
+    0
+   ],
+   "scale": [
+    1.193,
+    1.193,
+    1.193
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_24",
+   "position": [
+    -52.0,
+    18.841,
+    0.069
+   ],
+   "rotation": [
+    0,
+    217.6,
+    0
+   ],
+   "scale": [
+    1.186,
+    1.186,
+    1.186
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_25",
+   "position": [
+    38.239,
+    16.705,
+    49.77
+   ],
+   "rotation": [
+    0,
+    73.1,
+    0
+   ],
+   "scale": [
+    1.196,
+    1.196,
+    1.196
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_26",
+   "position": [
+    -52.0,
+    18.979,
+    3.619
+   ],
+   "rotation": [
+    0,
+    305.9,
+    0
+   ],
+   "scale": [
+    1.27,
+    1.27,
+    1.27
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_27",
+   "position": [
+    32.495,
+    8.202,
+    44.376
+   ],
+   "rotation": [
+    0,
+    320.3,
+    0
+   ],
+   "scale": [
+    0.951,
+    0.951,
+    0.951
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_28",
+   "position": [
+    -6.282,
+    18.343,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    64.3,
+    0
+   ],
+   "scale": [
+    1.761,
+    1.761,
+    1.761
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_29",
+   "position": [
+    -52.0,
+    18.281,
+    -20.58
+   ],
+   "rotation": [
+    0,
+    264.5,
+    0
+   ],
+   "scale": [
+    1.283,
+    1.283,
+    1.283
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_30",
+   "position": [
+    40.81,
+    3.704,
+    -35.247
+   ],
+   "rotation": [
+    0,
+    60.2,
+    0
+   ],
+   "scale": [
+    1.289,
+    1.289,
+    1.289
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_31",
+   "position": [
+    -36.906,
+    14.168,
+    -48.194
+   ],
+   "rotation": [
+    0,
+    164.5,
+    0
+   ],
+   "scale": [
+    0.904,
+    0.904,
+    0.904
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_32",
+   "position": [
+    -24.491,
+    16.419,
+    50.026
+   ],
+   "rotation": [
+    0,
+    288.3,
+    0
+   ],
+   "scale": [
+    1.432,
+    1.432,
+    1.432
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_33",
+   "position": [
+    -35.053,
+    4.346,
+    40.275
+   ],
+   "rotation": [
+    0,
+    33.3,
+    0
+   ],
+   "scale": [
+    1.161,
+    1.161,
+    1.161
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_34",
+   "position": [
+    -52.0,
+    19.309,
+    -7.978
+   ],
+   "rotation": [
+    0,
+    220.7,
+    0
+   ],
+   "scale": [
+    1.14,
+    1.14,
+    1.14
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_35",
+   "position": [
+    -7.129,
+    18.359,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    303.0,
+    0
+   ],
+   "scale": [
+    1.044,
+    1.044,
+    1.044
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_36",
+   "position": [
+    40.885,
+    10.386,
+    46.358
+   ],
+   "rotation": [
+    0,
+    93.1,
+    0
+   ],
+   "scale": [
+    1.295,
+    1.295,
+    1.295
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_37",
+   "position": [
+    52.0,
+    18.058,
+    15.123
+   ],
+   "rotation": [
+    0,
+    242.0,
+    0
+   ],
+   "scale": [
+    1.224,
+    1.224,
+    1.224
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_38",
+   "position": [
+    -31.758,
+    18.403,
+    51.732
+   ],
+   "rotation": [
+    0,
+    108.6,
+    0
+   ],
+   "scale": [
+    1.233,
+    1.233,
+    1.233
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_39",
+   "position": [
+    -5.154,
+    18.997,
+    52.0
+   ],
+   "rotation": [
+    0,
+    290.8,
+    0
+   ],
+   "scale": [
+    1.189,
+    1.189,
+    1.189
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_40",
+   "position": [
+    21.015,
+    20.164,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    217.4,
+    0
+   ],
+   "scale": [
+    1.583,
+    1.583,
+    1.583
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_41",
+   "position": [
+    52.0,
+    18.094,
+    3.943
+   ],
+   "rotation": [
+    0,
+    100.0,
+    0
+   ],
+   "scale": [
+    1.279,
+    1.279,
+    1.279
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_42",
+   "position": [
+    -32.133,
+    10.973,
+    46.461
+   ],
+   "rotation": [
+    0,
+    221.7,
+    0
+   ],
+   "scale": [
+    1.153,
+    1.153,
+    1.153
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_43",
+   "position": [
+    3.552,
+    19.175,
+    52.0
+   ],
+   "rotation": [
+    0,
+    301.6,
+    0
+   ],
+   "scale": [
+    1.101,
+    1.101,
+    1.101
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_44",
+   "position": [
+    45.607,
+    9.254,
+    -34.774
+   ],
+   "rotation": [
+    0,
+    162.6,
+    0
+   ],
+   "scale": [
+    1.719,
+    1.719,
+    1.719
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_45",
+   "position": [
+    -2.965,
+    19.058,
+    52.0
+   ],
+   "rotation": [
+    0,
+    84.4,
+    0
+   ],
+   "scale": [
+    1.162,
+    1.162,
+    1.162
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_46",
+   "position": [
+    21.087,
+    20.162,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    36.8,
+    0
+   ],
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_47",
+   "position": [
+    -50.785,
+    16.129,
+    34.353
+   ],
+   "rotation": [
+    0,
+    94.7,
+    0
+   ],
+   "scale": [
+    0.904,
+    0.904,
+    0.904
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_48",
+   "position": [
+    -39.229,
+    15.899,
+    49.781
+   ],
+   "rotation": [
+    0,
+    44.9,
+    0
+   ],
+   "scale": [
+    1.712,
+    1.712,
+    1.712
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_49",
+   "position": [
+    -7.859,
+    18.576,
+    52.0
+   ],
+   "rotation": [
+    0,
+    255.9,
+    0
+   ],
+   "scale": [
+    1.104,
+    1.104,
+    1.104
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_50",
+   "position": [
+    52.0,
+    18.0,
+    17.841
+   ],
+   "rotation": [
+    0,
+    45.3,
+    0
+   ],
+   "scale": [
+    1.197,
+    1.197,
+    1.197
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_51",
+   "position": [
+    -44.279,
+    8.283,
+    -39.518
+   ],
+   "rotation": [
+    0,
+    99.1,
+    0
+   ],
+   "scale": [
+    1.047,
+    1.047,
+    1.047
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_52",
+   "position": [
+    -52.0,
+    19.961,
+    -24.82
+   ],
+   "rotation": [
+    0,
+    31.4,
+    0
+   ],
+   "scale": [
+    1.325,
+    1.325,
+    1.325
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_53",
+   "position": [
+    -50.784,
+    17.555,
+    -38.769
+   ],
+   "rotation": [
+    0,
+    353.1,
+    0
+   ],
+   "scale": [
+    1.261,
+    1.261,
+    1.261
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_54",
+   "position": [
+    52.0,
+    17.917,
+    -11.721
+   ],
+   "rotation": [
+    0,
+    9.4,
+    0
+   ],
+   "scale": [
+    1.064,
+    1.064,
+    1.064
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_55",
+   "position": [
+    10.206,
+    20.071,
+    52.0
+   ],
+   "rotation": [
+    0,
+    325.3,
+    0
+   ],
+   "scale": [
+    1.068,
+    1.068,
+    1.068
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_56",
+   "position": [
+    -44.011,
+    6.696,
+    30.034
+   ],
+   "rotation": [
+    0,
+    295.1,
+    0
+   ],
+   "scale": [
+    1.061,
+    1.061,
+    1.061
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_57",
+   "position": [
+    -44.519,
+    7.453,
+    29.738
+   ],
+   "rotation": [
+    0,
+    123.9,
+    0
+   ],
+   "scale": [
+    1.186,
+    1.186,
+    1.186
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_58",
+   "position": [
+    40.475,
+    8.38,
+    -44.632
+   ],
+   "rotation": [
+    0,
+    93.5,
+    0
+   ],
+   "scale": [
+    1.014,
+    1.014,
+    1.014
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_59",
+   "position": [
+    52.0,
+    17.359,
+    -5.437
+   ],
+   "rotation": [
+    0,
+    295.1,
+    0
+   ],
+   "scale": [
+    1.074,
+    1.074,
+    1.074
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_60",
+   "position": [
+    -52.0,
+    19.11,
+    -22.651
+   ],
+   "rotation": [
+    0,
+    61.9,
+    0
+   ],
+   "scale": [
+    1.708,
+    1.708,
+    1.708
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_61",
+   "position": [
+    -52.0,
+    19.271,
+    -29.664
+   ],
+   "rotation": [
+    0,
+    72.2,
+    0
+   ],
+   "scale": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_62",
+   "position": [
+    -14.704,
+    18.958,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    338.9,
+    0
+   ],
+   "scale": [
+    1.225,
+    1.225,
+    1.225
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_63",
+   "position": [
+    43.873,
+    5.931,
+    41.855
+   ],
+   "rotation": [
+    0,
+    44.4,
+    0
+   ],
+   "scale": [
+    1.156,
+    1.156,
+    1.156
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_64",
+   "position": [
+    1.284,
+    19.004,
+    52.0
+   ],
+   "rotation": [
+    0,
+    42.1,
+    0
+   ],
+   "scale": [
+    1.047,
+    1.047,
+    1.047
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_65",
+   "position": [
+    51.075,
+    15.876,
+    -18.491
+   ],
+   "rotation": [
+    0,
+    131.5,
+    0
+   ],
+   "scale": [
+    1.158,
+    1.158,
+    1.158
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_66",
+   "position": [
+    -15.804,
+    18.981,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    106.2,
+    0
+   ],
+   "scale": [
+    1.276,
+    1.276,
+    1.276
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_67",
+   "position": [
+    -52.0,
+    19.614,
+    11.852
+   ],
+   "rotation": [
+    0,
+    55.8,
+    0
+   ],
+   "scale": [
+    1.203,
+    1.203,
+    1.203
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_68",
+   "position": [
+    -3.161,
+    19.024,
+    52.0
+   ],
+   "rotation": [
+    0,
+    1.6,
+    0
+   ],
+   "scale": [
+    1.007,
+    1.007,
+    1.007
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_69",
+   "position": [
+    52.0,
+    17.066,
+    -17.581
+   ],
+   "rotation": [
+    0,
+    260.3,
+    0
+   ],
+   "scale": [
+    1.105,
+    1.105,
+    1.105
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_70",
+   "position": [
+    21.178,
+    17.466,
+    -50.326
+   ],
+   "rotation": [
+    0,
+    155.0,
+    0
+   ],
+   "scale": [
+    1.049,
+    1.049,
+    1.049
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_71",
+   "position": [
+    52.0,
+    17.707,
+    -10.075
+   ],
+   "rotation": [
+    0,
+    146.6,
+    0
+   ],
+   "scale": [
+    1.109,
+    1.109,
+    1.109
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_72",
+   "position": [
+    -52.0,
+    19.684,
+    13.449
+   ],
+   "rotation": [
+    0,
+    260.0,
+    0
+   ],
+   "scale": [
+    1.34,
+    1.34,
+    1.34
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_73",
+   "position": [
+    -52.0,
+    18.141,
+    29.993
+   ],
+   "rotation": [
+    0,
+    277.1,
+    0
+   ],
+   "scale": [
+    0.972,
+    0.972,
+    0.972
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_74",
+   "position": [
+    24.829,
+    13.997,
+    -47.868
+   ],
+   "rotation": [
+    0,
+    210.7,
+    0
+   ],
+   "scale": [
+    1.21,
+    1.21,
+    1.21
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_75",
+   "position": [
+    1.816,
+    18.909,
+    52.0
+   ],
+   "rotation": [
+    0,
+    305.8,
+    0
+   ],
+   "scale": [
+    1.248,
+    1.248,
+    1.248
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_76",
+   "position": [
+    52.0,
+    16.958,
+    -16.443
+   ],
+   "rotation": [
+    0,
+    324.0,
+    0
+   ],
+   "scale": [
+    1.524,
+    1.524,
+    1.524
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_77",
+   "position": [
+    -32.918,
+    18.802,
+    52.0
+   ],
+   "rotation": [
+    0,
+    32.5,
+    0
+   ],
+   "scale": [
+    1.104,
+    1.104,
+    1.104
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_78",
+   "position": [
+    52.0,
+    18.109,
+    4.55
+   ],
+   "rotation": [
+    0,
+    33.7,
+    0
+   ],
+   "scale": [
+    1.06,
+    1.06,
+    1.06
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_79",
+   "position": [
+    49.943,
+    15.538,
+    42.764
+   ],
+   "rotation": [
+    0,
+    1.0,
+    0
+   ],
+   "scale": [
+    0.98,
+    0.98,
+    0.98
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_80",
+   "position": [
+    -15.667,
+    18.982,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    97.1,
+    0
+   ],
+   "scale": [
+    1.276,
+    1.276,
+    1.276
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_81",
+   "position": [
+    7.609,
+    19.63,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    135.7,
+    0
+   ],
+   "scale": [
+    1.053,
+    1.053,
+    1.053
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_82",
+   "position": [
+    -22.422,
+    18.122,
+    51.402
+   ],
+   "rotation": [
+    0,
+    337.2,
+    0
+   ],
+   "scale": [
+    1.215,
+    1.215,
+    1.215
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_83",
+   "position": [
+    -20.336,
+    13.65,
+    48.703
+   ],
+   "rotation": [
+    0,
+    341.9,
+    0
+   ],
+   "scale": [
+    1.172,
+    1.172,
+    1.172
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_84",
+   "position": [
+    8.065,
+    19.8,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    293.3,
+    0
+   ],
+   "scale": [
+    1.309,
+    1.309,
+    1.309
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_85",
+   "position": [
+    37.738,
+    6.023,
+    42.809
+   ],
+   "rotation": [
+    0,
+    296.5,
+    0
+   ],
+   "scale": [
+    0.974,
+    0.974,
+    0.974
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_86",
+   "position": [
+    8.991,
+    19.323,
+    51.665
+   ],
+   "rotation": [
+    0,
+    121.4,
+    0
+   ],
+   "scale": [
+    1.153,
+    1.153,
+    1.153
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_87",
+   "position": [
+    -45.127,
+    8.187,
+    30.822
+   ],
+   "rotation": [
+    0,
+    257.0,
+    0
+   ],
+   "scale": [
+    1.036,
+    1.036,
+    1.036
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_88",
+   "position": [
+    -37.745,
+    12.979,
+    -47.358
+   ],
+   "rotation": [
+    0,
+    89.2,
+    0
+   ],
+   "scale": [
+    1.502,
+    1.502,
+    1.502
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_89",
+   "position": [
+    -52.0,
+    19.219,
+    -7.355
+   ],
+   "rotation": [
+    0,
+    236.3,
+    0
+   ],
+   "scale": [
+    1.246,
+    1.246,
+    1.246
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_90",
+   "position": [
+    -10.83,
+    18.386,
+    52.0
+   ],
+   "rotation": [
+    0,
+    199.5,
+    0
+   ],
+   "scale": [
+    1.053,
+    1.053,
+    1.053
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_91",
+   "position": [
+    -24.184,
+    18.28,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    58.3,
+    0
+   ],
+   "scale": [
+    1.087,
+    1.087,
+    1.087
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_92",
+   "position": [
+    -13.29,
+    18.141,
+    52.0
+   ],
+   "rotation": [
+    0,
+    332.5,
+    0
+   ],
+   "scale": [
+    1.092,
+    1.092,
+    1.092
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_93",
+   "position": [
+    -52.0,
+    19.741,
+    16.317
+   ],
+   "rotation": [
+    0,
+    276.7,
+    0
+   ],
+   "scale": [
+    0.956,
+    0.956,
+    0.956
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_94",
+   "position": [
+    -6.461,
+    17.606,
+    51.113
+   ],
+   "rotation": [
+    0,
+    138.1,
+    0
+   ],
+   "scale": [
+    1.003,
+    1.003,
+    1.003
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_95",
+   "position": [
+    9.802,
+    20.013,
+    52.0
+   ],
+   "rotation": [
+    0,
+    110.8,
+    0
+   ],
+   "scale": [
+    1.229,
+    1.229,
+    1.229
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_96",
+   "position": [
+    -36.77,
+    9.913,
+    -45.404
+   ],
+   "rotation": [
+    0,
+    130.9,
+    0
+   ],
+   "scale": [
+    1.745,
+    1.745,
+    1.745
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_97",
+   "position": [
+    46.118,
+    9.623,
+    -25.94
+   ],
+   "rotation": [
+    0,
+    347.0,
+    0
+   ],
+   "scale": [
+    0.92,
+    0.92,
+    0.92
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_98",
+   "position": [
+    -52.0,
+    19.219,
+    -8.933
+   ],
+   "rotation": [
+    0,
+    332.0,
+    0
+   ],
+   "scale": [
+    1.076,
+    1.076,
+    1.076
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_99",
+   "position": [
+    -45.244,
+    8.417,
+    42.637
+   ],
+   "rotation": [
+    0,
+    262.6,
+    0
+   ],
+   "scale": [
+    1.082,
+    1.082,
+    1.082
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_100",
+   "position": [
+    -46.761,
+    11.273,
+    -27.842
+   ],
+   "rotation": [
+    0,
+    159.4,
+    0
+   ],
+   "scale": [
+    1.356,
+    1.356,
+    1.356
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_101",
+   "position": [
+    43.124,
+    5.746,
+    -30.568
+   ],
+   "rotation": [
+    0,
+    271.7,
+    0
+   ],
+   "scale": [
+    0.968,
+    0.968,
+    0.968
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_102",
+   "position": [
+    52.0,
+    17.351,
+    -5.172
+   ],
+   "rotation": [
+    0,
+    174.1,
+    0
+   ],
+   "scale": [
+    0.936,
+    0.936,
+    0.936
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_103",
+   "position": [
+    -52.0,
+    18.768,
+    24.51
+   ],
+   "rotation": [
+    0,
+    96.1,
+    0
+   ],
+   "scale": [
+    1.066,
+    1.066,
+    1.066
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_104",
+   "position": [
+    -10.209,
+    16.646,
+    -50.611
+   ],
+   "rotation": [
+    0,
+    278.6,
+    0
+   ],
+   "scale": [
+    1.186,
+    1.186,
+    1.186
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_105",
+   "position": [
+    -22.537,
+    18.138,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    20.4,
+    0
+   ],
+   "scale": [
+    1.099,
+    1.099,
+    1.099
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_106",
+   "position": [
+    -3.156,
+    17.709,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    79.3,
+    0
+   ],
+   "scale": [
+    1.27,
+    1.27,
+    1.27
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_107",
+   "position": [
+    52.0,
+    18.014,
+    1.676
+   ],
+   "rotation": [
+    0,
+    131.7,
+    0
+   ],
+   "scale": [
+    1.137,
+    1.137,
+    1.137
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_108",
+   "position": [
+    48.05,
+    14.032,
+    36.052
+   ],
+   "rotation": [
+    0,
+    89.3,
+    0
+   ],
+   "scale": [
+    1.331,
+    1.331,
+    1.331
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_109",
+   "position": [
+    -52.0,
+    19.127,
+    1.824
+   ],
+   "rotation": [
+    0,
+    18.7,
+    0
+   ],
+   "scale": [
+    1.148,
+    1.148,
+    1.148
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_110",
+   "position": [
+    49.389,
+    14.773,
+    -27.343
+   ],
+   "rotation": [
+    0,
+    204.0,
+    0
+   ],
+   "scale": [
+    1.275,
+    1.275,
+    1.275
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_111",
+   "position": [
+    -18.822,
+    18.79,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    312.3,
+    0
+   ],
+   "scale": [
+    0.989,
+    0.989,
+    0.989
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_112",
+   "position": [
+    -19.025,
+    18.739,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    306.1,
+    0
+   ],
+   "scale": [
+    1.727,
+    1.727,
+    1.727
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_113",
+   "position": [
+    -44.748,
+    15.061,
+    -49.253
+   ],
+   "rotation": [
+    0,
+    356.1,
+    0
+   ],
+   "scale": [
+    1.186,
+    1.186,
+    1.186
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_114",
+   "position": [
+    -6.625,
+    19.006,
+    52.0
+   ],
+   "rotation": [
+    0,
+    51.7,
+    0
+   ],
+   "scale": [
+    0.964,
+    0.964,
+    0.964
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_115",
+   "position": [
+    -37.742,
+    8.529,
+    44.561
+   ],
+   "rotation": [
+    0,
+    306.9,
+    0
+   ],
+   "scale": [
+    1.094,
+    1.094,
+    1.094
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_116",
+   "position": [
+    52.0,
+    17.919,
+    -12.381
+   ],
+   "rotation": [
+    0,
+    29.3,
+    0
+   ],
+   "scale": [
+    1.512,
+    1.512,
+    1.512
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_117",
+   "position": [
+    -28.191,
+    6.512,
+    -43.788
+   ],
+   "rotation": [
+    0,
+    129.9,
+    0
+   ],
+   "scale": [
+    0.962,
+    0.962,
+    0.962
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_118",
+   "position": [
+    -35.004,
+    3.888,
+    39.897
+   ],
+   "rotation": [
+    0,
+    294.1,
+    0
+   ],
+   "scale": [
+    1.09,
+    1.09,
+    1.09
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_119",
+   "position": [
+    40.217,
+    12.141,
+    -47.079
+   ],
+   "rotation": [
+    0,
+    296.4,
+    0
+   ],
+   "scale": [
+    1.279,
+    1.279,
+    1.279
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_120",
+   "position": [
+    -0.026,
+    17.309,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    145.8,
+    0
+   ],
+   "scale": [
+    1.042,
+    1.042,
+    1.042
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_121",
+   "position": [
+    34.887,
+    18.944,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    271.2,
+    0
+   ],
+   "scale": [
+    0.956,
+    0.956,
+    0.956
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_122",
+   "position": [
+    52.0,
+    18.777,
+    -31.93
+   ],
+   "rotation": [
+    0,
+    81.9,
+    0
+   ],
+   "scale": [
+    0.997,
+    0.997,
+    0.997
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_123",
+   "position": [
+    39.054,
+    20.035,
+    52.0
+   ],
+   "rotation": [
+    0,
+    58.3,
+    0
+   ],
+   "scale": [
+    1.159,
+    1.159,
+    1.159
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_1_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_124",
+   "position": [
+    52.0,
+    17.982,
+    1.094
+   ],
+   "rotation": [
+    0,
+    143.6,
+    0
+   ],
+   "scale": [
+    1.063,
+    1.063,
+    1.063
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_125",
+   "position": [
+    52.0,
+    17.962,
+    10.102
+   ],
+   "rotation": [
+    0,
+    114.1,
+    0
+   ],
+   "scale": [
+    1.19,
+    1.19,
+    1.19
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_B.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_126",
+   "position": [
+    -52.0,
+    18.681,
+    -3.706
+   ],
+   "rotation": [
+    0,
+    325.1,
+    0
+   ],
+   "scale": [
+    0.965,
+    0.965,
+    0.965
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_127",
+   "position": [
+    49.696,
+    15.214,
+    -26.922
+   ],
+   "rotation": [
+    0,
+    352.1,
+    0
+   ],
+   "scale": [
+    1.019,
+    1.019,
+    1.019
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_3_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_rock_128",
+   "position": [
+    21.402,
+    20.152,
+    -52.0
+   ],
+   "rotation": [
+    0,
+    195.9,
+    0
+   ],
+   "scale": [
+    1.697,
+    1.697,
+    1.697
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Rock_2_D.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_129",
+   "position": [
+    -40.91,
+    4.702,
+    -38.137
+   ],
+   "rotation": [
+    0,
+    97.7,
+    0
+   ],
+   "scale": [
+    0.981,
+    0.981,
+    0.981
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_2_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "hill_tree_130",
+   "position": [
+    49.751,
+    16.512,
+    -41.286
+   ],
+   "rotation": [
+    0,
+    15.7,
+    0
+   ],
+   "scale": [
+    0.987,
+    0.987,
+    0.987
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/forest/Tree_4_A.gltf"
+    }
+   }
+  },
+  {
+   "name": "site_market",
+   "position": [
+    -6.0,
+    0,
+    4.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_bridge",
+   "position": [
+    13.2,
+    0,
+    2.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_lumbermill",
+   "position": [
+    7.0,
+    0,
+    6.5
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_workshop",
+   "position": [
+    0.0,
+    0,
+    11.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_hut",
+   "position": [
+    -11.5,
+    0,
+    12.5
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_board",
+   "position": [
+    4.5,
+    0,
+    -3.5
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_farm",
+   "position": [
+    -9.0,
+    0,
+    23.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_mill",
+   "position": [
+    7.0,
+    0,
+    22.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_gate",
+   "position": [
+    0.0,
+    0,
+    -13.8
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_mine",
+   "position": [
+    26.0,
+    0,
+    -6.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "site_castle",
+   "position": [
+    0.0,
+    0,
+    30.0
+   ],
+   "components": {}
+  },
+  {
+   "name": "guide_marker",
+   "position": [
+    0,
+    0,
+    0
+   ],
+   "components": {}
+  },
+  {
+   "name": "player",
+   "position": [
+    0.0,
+    0,
+    -2.0
+   ],
+   "scale": [
+    0.65,
+    0.65,
+    0.65
+   ],
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/chars/Barbarian.glb"
+    },
+    "Animator": {
+     "sources": [
+      "models/kaykit/anim/Rig_Medium_General.glb",
+      "models/kaykit/anim/Rig_Medium_MovementBasic.glb",
+      "models/kaykit/anim/Rig_Medium_CombatMelee.glb"
+     ],
+     "initial": "idle",
+     "states": [
+      {
+       "name": "idle",
+       "clip": "Idle_A"
+      },
+      {
+       "name": "run",
+       "clip": "Running_A"
+      },
+      {
+       "name": "chop",
+       "clip": "Melee_1H_Attack_Chop",
+       "loop": false,
+       "speed": 1.6
+      },
+      {
+       "name": "cheer",
+       "clip": "Interact",
+       "loop": false
+      }
+     ],
+     "transitions": [
+      {
+       "from": "*",
+       "to": "chop",
+       "param": "chop",
+       "op": "trigger",
+       "fade": 0.08
+      },
+      {
+       "from": "*",
+       "to": "cheer",
+       "param": "cheer",
+       "op": "trigger",
+       "fade": 0.1
+      },
+      {
+       "from": "idle",
+       "to": "run",
+       "param": "speed",
+       "op": ">",
+       "value": 0.1
+      },
+      {
+       "from": "run",
+       "to": "idle",
+       "param": "speed",
+       "op": "<",
+       "value": 0.1
+      },
+      {
+       "from": "chop",
+       "to": "run",
+       "param": "speed",
+       "op": ">",
+       "value": 0.5,
+       "fade": 0.1
+      },
+      {
+       "from": "chop",
+       "to": "idle",
+       "op": "end",
+       "fade": 0.15
+      },
+      {
+       "from": "cheer",
+       "to": "idle",
+       "op": "end",
+       "fade": 0.2
+      }
+     ]
+    },
+    "CharacterController": {
+     "radius": 0.3,
+     "height": 1.6,
+     "avoidance": "obstacle"
+    },
+    "PlayerController": {
+     "speed": 4.5
+    }
+   }
+  },
+  {
+   "name": "player_axe",
+   "parent": "player",
+   "components": {
+    "MeshRenderer": {
+     "model": "models/kaykit/tools/axe_1handed.gltf"
+    },
+    "BoneAttachment": {
+     "target": "player",
+     "bone": "handslot.r"
+    }
+   }
+  }
+ ],
+ "light": {
+  "direction": [
+   -0.5,
+   -0.8,
+   0.4
+  ],
+  "color": [
+   1,
+   0.92,
+   0.78
+  ],
+  "intensity": 3.4,
+  "environment": {
+   "map": "env/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+   "intensity": 0.45
+  },
+  "shadow": {
+   "enabled": true,
+   "size": 2048,
+   "extent": 22
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+  "coin_burst": {
+    "file": "effects/coin_burst.efkefc",
+    "scale": 1.0
+  },
+  "chest_open": {
+    "file": "effects/chest_open.efkefc",
+    "scale": 1.8
+  },
+  "fireball_trail": {
+    "file": "effects/bolt_apprentice_trail.efkefc",
+    "scale": 0.5
+  },
+  "fireball_impact": {
+    "file": "effects/bolt_apprentice_impact.efkefc",
+    "scale": 1.1
+  },
+  "hit_spark": {
+    "file": "effects/hit_spark.efkefc",
+    "scale": 1.0
+  },
+  "bolt_apprentice_trail": {
+    "file": "effects/bolt_apprentice_trail.efkefc",
+    "scale": 0.5
+  },
+  "bolt_apprentice_impact": {
+    "file": "effects/bolt_apprentice_impact.efkefc",
+    "scale": 1.1
+  },
+  "bolt_ember_trail": {
+    "file": "effects/bolt_ember_trail.efkefc",
+    "scale": 0.7
+  },
+  "bolt_ember_impact": {
+    "file": "effects/bolt_ember_impact.efkefc",
+    "scale": 1.4
+  },
+  "bolt_storm_trail": {
+    "file": "effects/bolt_storm_trail.efkefc",
+    "scale": 1.4
+  },
+  "bolt_storm_impact": {
+    "file": "effects/bolt_storm_impact.efkefc",
+    "scale": 1.5
+  },
+  "bolt_inferno_trail": {
+    "file": "effects/bolt_inferno_trail.efkefc",
+    "scale": 0.9
+  },
+  "explosion": {
+    "file": "effects/explosion.efkefc",
+    "scale": 1.0
+  },
+  "enemy_bolt_trail": {
+    "file": "effects/enemy_bolt_trail.efkefc",
+    "scale": 0.45
+  },
+  "enemy_bolt_impact": {
+    "file": "effects/enemy_bolt_impact.efkefc",
+    "scale": 1.1
+  },
+  "death_puff": {
+    "file": "effects/death_puff.efkefc",
+    "scale": 1.0
+  },
+  "potion_heal": {
+    "file": "effects/potion_heal.efkefc",
+    "scale": 2.2
+  },
+  "potion_mana": {
+    "file": "effects/potion_mana.efkefc",
+    "scale": 2.2
+  },
+  "staff_glint": {
+    "file": "effects/staff_glint.efkefc",
+    "scale": 2.0
+  },
+  "level_up": {
+    "file": "effects/level_up.efkefc",
+    "scale": 1.5
+  },
+  "respawn": {
+    "file": "effects/respawn.efkefc",
+    "scale": 1.6
+  },
+  "campfire": {
+    "file": "effects/campfire.efkefc",
+    "scale": 1.5
+  }
+}

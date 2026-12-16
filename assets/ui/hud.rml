@@ -1,0 +1,47 @@
+<rml>
+<head>
+<link type="text/rcss" href="hud.rcss"/>
+</head>
+<body>
+<div id="wallet">
+    <div class="stat"><span class="icon gold"></span><span id="gold" class="num">0</span></div>
+    <div class="stat"><span class="icon gem"></span><span id="gems" class="num">0</span></div>
+    <div class="stat bagrow"><span class="label">Bag</span><progress id="bag_bar" value="0.000"/><span id="bag_text" class="small">0/20</span></div>
+    <div id="bag_items" class="small"></div>
+</div>
+
+<div id="quest">
+    <div id="quest_title">Goal</div>
+    <div id="quest_text">Chop 10 wood</div>
+    <div class="qrow"><progress id="quest_bar" value="0.000"/><span id="quest_count">0/10</span></div>
+    <div id="guide_hint"></div>
+</div>
+
+<img id="guide_arrow" src="arrow.png"/>
+
+<div id="pop_0" class="pop"></div><div id="pop_1" class="pop"></div><div id="pop_2" class="pop"></div>
+<div id="pop_3" class="pop"></div><div id="pop_4" class="pop"></div><div id="pop_5" class="pop"></div>
+<div id="pop_6" class="pop"></div><div id="pop_7" class="pop"></div><div id="pop_8" class="pop"></div>
+<div id="pop_9" class="pop"></div><div id="pop_10" class="pop"></div><div id="pop_11" class="pop"></div>
+
+<div id="panel">
+    <div id="panel_title">Market</div>
+    <div id="panel_sub"></div>
+    <div id="row_0" class="row"><span id="row_0_label" class="rl"></span><span id="row_0_value" class="rv"></span><div id="row_0_btn" class="btn"></div></div>
+    <div id="row_1" class="row"><span id="row_1_label" class="rl"></span><span id="row_1_value" class="rv"></span><div id="row_1_btn" class="btn"></div></div>
+    <div id="row_2" class="row"><span id="row_2_label" class="rl"></span><span id="row_2_value" class="rv"></span><div id="row_2_btn" class="btn"></div></div>
+    <div id="row_3" class="row"><span id="row_3_label" class="rl"></span><span id="row_3_value" class="rv"></span><div id="row_3_btn" class="btn"></div></div>
+    <div id="row_4" class="row"><span id="row_4_label" class="rl"></span><span id="row_4_value" class="rv"></span><div id="row_4_btn" class="btn"></div></div>
+    <div id="row_5" class="row"><span id="row_5_label" class="rl"></span><span id="row_5_value" class="rv"></span><div id="row_5_btn" class="btn"></div></div>
+</div>
+
+<div id="toast"></div>
+<div id="banner"></div>
+
+<div id="away">
+    <div id="away_title">Welcome back!</div>
+    <div id="away_text"></div>
+    <div id="away_ok" class="btn big">Collect</div>
+</div>
+</body>
+</rml>
