@@ -48,6 +48,8 @@ FunctionType functionType(const std::string& s) {
     if (s == "orders") return FunctionType::Orders;
     if (s == "nodes") return FunctionType::Nodes;
     if (s == "milestone") return FunctionType::Milestone;
+    if (s == "boost") return FunctionType::Boost;
+    if (s == "fishing") return FunctionType::Fishing;
     return FunctionType::None;
 }
 
@@ -60,6 +62,7 @@ std::optional<QuestType> questType(const std::string& s) {
     if (s == "order") return QuestType::Order;
     if (s == "have") return QuestType::Have;
     if (s == "chest") return QuestType::Chest;
+    if (s == "use") return QuestType::Use;
     return std::nullopt;
 }
 
@@ -94,10 +97,16 @@ std::string validate(const Content& c) {
             return "building " + b.id + ": bad worker";
         }
         if (b.function == FunctionType::None) return "building " + b.id + ": unknown function";
+        if (b.function == FunctionType::Boost && (b.boost.seconds <= 0.f || b.boost.speed < 1.f || b.boost.cooldown < 0.f)) {
+            return "building " + b.id + ": bad boost";
+        }
+        if (b.function == FunctionType::Fishing && (!itemOk(b.fishing.item) || b.fishing.amount < 1 || b.fishing.difficulty <= 0.f)) {
+            return "building " + b.id + ": bad fishing";
+        }
     }
     for (const auto& q : c.quests) {
         if (q.count < 1) return "quest " + q.id + ": count must be positive";
-        if (q.type == QuestType::Build && !c.building(q.key)) return "quest " + q.id + ": unknown building";
+        if ((q.type == QuestType::Build || q.type == QuestType::Use) && !c.building(q.key)) return "quest " + q.id + ": unknown building";
         if ((q.type == QuestType::Gather || q.type == QuestType::Craft || q.type == QuestType::Have) && !itemOk(q.key)) {
             return "quest " + q.id + ": unknown item";
         }
@@ -115,6 +124,12 @@ std::string validate(const Content& c) {
         if (!p.needs.empty() && !c.building(p.needs)) return "order pool: unknown requirement '" + p.needs + "'";
     }
     if (c.startBag < 1) return "start: bag must be positive";
+    for (size_t i = 0; i < c.levels.xp.size(); ++i) {
+        if (c.levels.xp[i] <= (i ? c.levels.xp[i - 1] : 0)) return "levels: xp totals must rise";
+    }
+    for (const auto& q : c.quests) {
+        if (q.type == QuestType::Upgrade && !q.key.empty() && !c.upgrade(q.key)) return "quest " + q.id + ": unknown upgrade";
+    }
     return {};
 }
 
@@ -175,6 +190,8 @@ std::optional<Content> parseContent(std::string_view text, std::string* error) {
             b.function = functionType(fn.value("type", ""));
             b.recipe = fn.value("recipe", "");
             b.worker = WorkerDef{fn.value("item", ""), fn.value("amount", 1), fn.value("interval", 10.f), fn.value("capacity", 10)};
+            b.boost = BoostDef{fn.value("seconds", 60.f), fn.value("speed", 1.8f), fn.value("cooldown", 90.f)};
+            b.fishing = FishingDef{fn.value("item", ""), fn.value("amount", 1), fn.value("difficulty", 1.f)};
             c.buildings.push_back(std::move(b));
         }
         for (const auto& v : j.value("quests", json::array())) {
@@ -215,6 +232,19 @@ std::optional<Content> parseContent(std::string_view text, std::string* error) {
         c.chests = ChestDef{chests.value("goldMin", 10), chests.value("goldMax", 20), chests.value("gemChance", 0.f),
                             chests.value("respawn", 60.f)};
         c.offlineMaxSeconds = j.value("offline", json::object()).value("maxSeconds", 8 * 3600.0);
+        const json& lv = j.value("levels", json::object());
+        c.levels.xp = lv.value("xp", std::vector<int>{});
+        const json& gain = lv.value("gain", json::object());
+        c.levels.harvest = gain.value("harvest", c.levels.harvest);
+        c.levels.craft = gain.value("craft", c.levels.craft);
+        c.levels.build = gain.value("build", c.levels.build);
+        c.levels.quest = gain.value("quest", c.levels.quest);
+        c.levels.upgrade = gain.value("upgrade", c.levels.upgrade);
+        c.levels.order = gain.value("order", c.levels.order);
+        c.levels.chest = gain.value("chest", c.levels.chest);
+        c.levels.fish = gain.value("fish", c.levels.fish);
+        c.levels.use = gain.value("use", c.levels.use);
+        c.levels.goldPerLevel = lv.value("goldPerLevel", c.levels.goldPerLevel);
     } catch (const json::exception& e) {
         // Content loads once at start-up, never per frame: exceptions stay out of the frame loop.
         return fail(std::string("content: ") + e.what());

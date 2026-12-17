@@ -1,7 +1,7 @@
 """Hearthvale world generator: one layout -> terrain mesh + colour map, water strip, the scene file and the
 building visuals the game spawns when a site is built.
 
-Run from the repo root:  py -3 -I -X utf8 tools/gen_world.py
+Run from the repo root:  py -3 -I -X utf8 tools/gen_world.py   (BM_ENGINE_DIR overrides ../bm-engine)
 Writes (all derived, never edit by hand):
   assets/models/terrain/terrain.gltf|.bin|.png   visual ground (hills fence the play area)
   assets/models/terrain/water.gltf|.bin          blended river surface
@@ -28,7 +28,8 @@ from noisegen import Rand, fbm, fbm01, smoothstep  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
-ENGINE_KAYKIT = os.path.join(ROOT, "..", "bm-engine", "assets", "models", "kaykit")
+ENGINE_DIR = os.environ.get("BM_ENGINE_DIR") or os.path.join(ROOT, "..", "bm-engine")
+ENGINE_KAYKIT = os.path.join(ENGINE_DIR, "assets", "models", "kaykit")
 SEED = 20261216
 
 # ------------------------------------------------------------------ layout ----
@@ -40,6 +41,31 @@ RIVER_DEPTH = 0.8
 BRIDGE_Z = 2.0
 WALL_Z = -16.0          # ruins wall (south of the village, west of the river)
 
+# The valley opens in stages: the player starts in a small clearing (river to the east, ruins wall to the south,
+# hedges west and north) and pays at a plot in a hedge to open the next area, the way the bridge and gate work.
+WEST_X = -14.0          # west hedge: clearing | west woods          (opens with west_woods)
+NORTH_Z = 9.0           # north hedge: clearing | north path         (opens with north_path)
+FIELDS_Z = 20.0         # fields hedge, full width                   (opens with fields)
+EAST_N_Z = 16.0         # quarry bank, north hedge                   (opens with fields)
+EAST_S_Z = -22.0        # quarry bank, south hedge                   (opens with gate)
+HEDGES = {              # hedge id -> line (x0, z0, x1, z1)
+    "north": (WEST_X + 0.6, NORTH_Z, RIVER_X0 - 0.6, NORTH_Z),
+    "west": (WEST_X, WALL_Z + 0.6, WEST_X, FIELDS_Z - 0.6),
+    "fields": (-BORDER, FIELDS_Z, RIVER_X0 - 0.6, FIELDS_Z),
+    "east_n": (RIVER_X1 + 0.6, EAST_N_Z, BORDER, EAST_N_Z),
+    "east_s": (RIVER_X1 + 0.6, EAST_S_Z, BORDER, EAST_S_Z),
+}
+# Locked areas: until its building is built, the game keeps the guide off the nodes and chests inside the rect.
+REGIONS = [
+    ("bridge", (RIVER_X1, EAST_S_Z, BORDER, EAST_N_Z)),
+    ("north_path", (WEST_X, NORTH_Z, RIVER_X0, FIELDS_Z)),
+    ("west_woods", (-BORDER, WALL_Z, WEST_X, FIELDS_Z)),
+    ("fields", (-BORDER, FIELDS_Z, RIVER_X0, BORDER)),
+    ("fields", (RIVER_X1, EAST_N_Z, BORDER, BORDER)),
+    ("gate", (-BORDER, -BORDER, RIVER_X0, WALL_Z)),
+    ("gate", (RIVER_X1, -BORDER, BORDER, EAST_S_Z)),
+]
+
 SITES = {               # building id -> anchor (x, z)
     "market": (-6.0, 4.0),
     "bridge": (13.2, BRIDGE_Z),
@@ -47,11 +73,17 @@ SITES = {               # building id -> anchor (x, z)
     "workshop": (0.0, 11.0),
     "hut": (-11.5, 12.5),
     "board": (4.5, -3.5),
+    "well": (3.5, -9.5),                    # Wishing Well: speed boost, on the south road
+    "pier": (12.6, -4.5),                   # Fishing Pier: on the west bank, reaching into the river
     "farm": (-9.0, 23.0),
     "mill": (7.0, 22.0),
     "gate": (0.0, WALL_Z + 2.2),
     "mine": (26.0, -6.0),
     "castle": (0.0, 30.0),
+    "hall_base": (0.0, 30.0),               # the Town Hall's first stage, same spot
+    "north_path": (0.0, NORTH_Z - 2.0),     # plots: just inside the hedge they open
+    "west_woods": (WEST_X + 2.0, 7.0),
+    "fields": (0.0, FIELDS_Z - 2.0),
 }
 PLAYER_START = (0.0, -2.0)
 
@@ -60,7 +92,8 @@ PATHS = [
     [(0, 0), (-6, 3)], [(0, 0), (7, 5)], [(0, 0), (0, 10)], [(0, 0), (4.5, -3)],
     [(0, 0), (8, 1.5), (13, BRIDGE_Z), (21, BRIDGE_Z), (26, -5)],
     [(0, 10), (-11, 12)], [(0, 10), (0, 20), (-8, 22)], [(0, 20), (7, 21)], [(0, 20), (0, 29)],
-    [(0, 0), (0, WALL_Z - 4)],
+    [(0, 0), (0, WALL_Z - 4)], [(-6, 3), (WEST_X + 2, 7), (WEST_X - 6, 8)],
+    [(0, -9), (3.5, -9.5)], [(4.5, -3), (12, -4.5)],
 ]
 
 
@@ -164,6 +197,10 @@ def dist_segment(px, pz, a, b):
     t = 0.0 if L == 0 else max(0.0, min(1.0, ((px - ax) * dx + (pz - az) * dz) / L))
     cx, cz = ax + t * dx, az + t * dz
     return math.hypot(px - cx, pz - cz)
+
+
+def hedge_dist(x, z):
+    return min(dist_segment(x, z, (x0, z0), (x1, z1)) for x0, z0, x1, z1 in HEDGES.values())
 
 
 def path_dist(x, z):
@@ -329,6 +366,78 @@ def near_site(x, z, r=7.0):
         or path_dist(x, z) < 1.4
 
 
+HEDGE_BUSHES = [("Bush_1_A", 2.4, 3.0), ("Bush_2_A", 2.2, 2.8), ("Bush_3_A", 2.2, 2.8), ("Bush_4_A", 2.2, 2.8)]
+HEDGE_STEP = 1.25  # metres between bushes: close enough to read as a wall
+
+
+def hedge_names(hid, line):
+    x0, z0, x1, z1 = line
+    count = max(2, int(math.hypot(x1 - x0, z1 - z0) / HEDGE_STEP) + 1)
+    return ["hedge_%s_wall" % hid] + ["hedge_%s_%d" % (hid, k) for k in range(count)]
+
+
+CLOUD_STEP = 5.0      # metres between cloud puffs over a locked area
+CLOUD_Y = 2.6         # puff base height: above trees' trunks, under the camera
+
+
+def cloud_puffs(bid):
+    """Flattened white spheres covering every locked rect of one building, as (name, pos, scale).
+
+    Locked land is hidden under cloud until it is bought (less to read at the start; the reveal is the reward).
+    Uses its own seeded generator so adding clouds never moves the trees and rocks placed by the main one.
+    """
+    import random
+    r = random.Random("clouds-" + bid)
+    out = []
+    k = 0
+    for b, (x0, z0, x1, z1) in REGIONS:
+        if b != bid:
+            continue
+        # Clouds spill a little past the hedge so the edge reads as cloud, not as a cut.
+        x0, z0, x1, z1 = x0 - 1.0, z0 - 1.0, x1 + 1.0, z1 + 1.0
+        nx = max(1, round((x1 - x0) / CLOUD_STEP))
+        nz = max(1, round((z1 - z0) / CLOUD_STEP))
+        for i in range(nx):
+            for j in range(nz):
+                x = x0 + (i + 0.5) * (x1 - x0) / nx + r.uniform(-1.0, 1.0)
+                z = z0 + (j + 0.5) * (z1 - z0) / nz + r.uniform(-1.0, 1.0)
+                w = r.uniform(6.8, 8.2)
+                out.append(("cloud_%s_%d" % (bid, k), (x, CLOUD_Y + r.uniform(-0.3, 0.5), z), [w, r.uniform(2.2, 3.0), w * r.uniform(0.85, 1.1)]))
+                k += 1
+                if r.random() < 0.55:  # a smaller puff on top breaks up the flat layer
+                    v = r.uniform(3.5, 4.8)
+                    out.append(("cloud_%s_%d" % (bid, k), (x + r.uniform(-1.5, 1.5), CLOUD_Y + 1.2, z + r.uniform(-1.5, 1.5)), [v, r.uniform(2.0, 2.6), v]))
+                    k += 1
+    return out
+
+
+CLOUD_AREAS = ["bridge", "north_path", "west_woods", "fields", "gate"]
+
+
+def add_clouds(objs):
+    for bid in CLOUD_AREAS:
+        for name, pos, scale in cloud_puffs(bid):
+            objs.append(obj(name, pos, "models/shapes/sphere_white.gltf", scale))
+
+
+def add_hedge(objs, taken, hid, line, rnd):
+    """A row of bushes with one box collider along it. Names come from hedge_names (the opening plot removes them)."""
+    x0, z0, x1, z1 = line
+    length = math.hypot(x1 - x0, z1 - z0)
+    names = hedge_names(hid, line)
+    horizontal = abs(z1 - z0) < abs(x1 - x0)
+    size = [length + 1.0, 3.0, 1.3] if horizontal else [1.3, 3.0, length + 1.0]
+    objs.append(obj(names[0], ((x0 + x1) / 2, 0, (z0 + z1) / 2), collider={"shape": "box", "size": size, "offset": [0, 1.5, 0]}))
+    bushes = names[1:]
+    for k, name in enumerate(bushes):
+        t = k / (len(bushes) - 1)
+        x = x0 + (x1 - x0) * t + rnd.uniform(-0.25, 0.25)
+        z = z0 + (z1 - z0) * t + rnd.uniform(-0.25, 0.25)
+        m, lo, hi = rnd.choice(HEDGE_BUSHES)
+        objs.append(obj(name, (x, 0, z), forest(m, name), rnd.uniform(lo, hi), rnd.uniform(0, 360), shadows=False))
+        taken.append((x, z, 1.8))
+
+
 def build_scene():
     rnd = Rand(SEED)
     objs = []
@@ -375,20 +484,35 @@ def build_scene():
         taken.append((sx, sz, 5.5))
 
     def blocked(x, z):
-        return near_site(x, z) or (RIVER_X0 - 2.5 < x < RIVER_X1 + 2.5) or abs(z - WALL_Z) < 2.5
+        return near_site(x, z) or (RIVER_X0 - 2.5 < x < RIVER_X1 + 2.5) or abs(z - WALL_Z) < 2.5 or hedge_dist(x, z) < 2.2
 
-    # Forest (west), plus a starter grove close to the plaza for the first quest.
+    # Hedges close the areas that are not open yet; each is removed by the plot that opens it.
+    for hid, line in HEDGES.items():
+        add_hedge(objs, taken, hid, line, rnd)
+    add_clouds(objs)
+    # Trees by stage: a starter grove next to the plaza and a few more in the clearing, a handful on the north path,
+    # the west woods, and the far forest beyond the fields hedge.
+    def close(x, z):  # the clearing is small: let its trees stand closer to the sites than elsewhere
+        return near_site(x, z, 4.5) or abs(z - WALL_Z) < 2.5 or hedge_dist(x, z) < 2.2
+
     n = 0
     for (x, z) in scatter(rnd, 6, -11.0, -5.0, -7.0, 1.0, 3.0, taken, blocked):
         objs.append(tree("tree_%d" % n, x, z, rnd)); n += 1
-    for (x, z) in scatter(rnd, 70, -BORDER + 2, -13.0, WALL_Z + 3, BORDER - 2, 3.4, taken, blocked):
+    for (x, z) in scatter(rnd, 8, WEST_X + 2, -3.0, WALL_Z + 3, -1.0, 2.8, taken, close):
         objs.append(tree("tree_%d" % n, x, z, rnd)); n += 1
-    # Quarry (east of the river).
+    for count, x0, x1, z0, z1, gap in [
+                                       (4, WEST_X + 2, RIVER_X0 - 3, NORTH_Z + 2, FIELDS_Z - 2, 3.4),
+                                       (46, -BORDER + 2, WEST_X - 2, WALL_Z + 3, FIELDS_Z - 2, 3.4),
+                                       (20, -BORDER + 2, -15.0, FIELDS_Z + 2, BORDER - 2, 3.4)]:
+        for (x, z) in scatter(rnd, count, x0, x1, z0, z1, gap, taken, blocked):
+            objs.append(tree("tree_%d" % n, x, z, rnd)); n += 1
+    # Quarry (east of the river): most rocks near the bridge, the rest beyond the bank hedges.
     r = 0
-    for (x, z) in scatter(rnd, 30, RIVER_X1 + 4, BORDER - 2, -BORDER + 3, BORDER - 3, 3.0, taken, blocked):
-        model = rnd.choice(["Rock_1_E", "Rock_2_D", "Rock_1_E"])
-        objs.append(rock("rock_%d" % r, x, z, rnd, "rock", model, (1.2, 1.5) if model == "Rock_1_E" else (0.75, 0.9)))
-        r += 1
+    for count, z0, z1 in [(24, EAST_S_Z + 2.5, EAST_N_Z - 2.5), (6, EAST_N_Z + 2.5, BORDER - 3), (4, -BORDER + 3, EAST_S_Z - 2.5)]:
+        for (x, z) in scatter(rnd, count, RIVER_X1 + 4, BORDER - 2, z0, z1, 3.0, taken, blocked):
+            model = rnd.choice(["Rock_1_E", "Rock_2_D", "Rock_1_E"])
+            objs.append(rock("rock_%d" % r, x, z, rnd, "rock", model, (1.2, 1.5) if model == "Rock_1_E" else (0.75, 0.9)))
+            r += 1
     # Ruins (south of the wall): old stone nodes, columns, treasure chests, torches.
     for (x, z) in scatter(rnd, 12, -BORDER + 3, RIVER_X0 - 4, -BORDER + 3, WALL_Z - 4, 3.6, taken):
         objs.append(rock("oldstone_%d" % r, x, z, rnd, "oldstone", "Rock_3_E", (1.3, 1.6))); r += 1
@@ -440,6 +564,8 @@ def build_scene():
     for bid, (x, z) in SITES.items():
         objs.append({"name": "site_" + bid, "position": [x, 0, z], "components": {}})
     objs.append({"name": "guide_marker", "position": [0, 0, 0], "components": {}})
+    # The fishing bobber: parked under the ground until a cast places it on the water.
+    objs.append(obj("fish_bobber", (0, -50, 0), "models/shapes/sphere_red.gltf", 0.32, shadows=False))
     # The player: a KayKit Barbarian with a one-handed axe on the right hand slot.
     objs.append({"name": "player", "position": [PLAYER_START[0], 0, PLAYER_START[1]], "scale": [0.65, 0.65, 0.65],
                  "components": {
@@ -513,8 +639,21 @@ def build_visuals():
     B["hut"] = {"radius": 4.2, "parts": [part("house", 0, 0.6, "medieval/house.glb", 3.6, 150),
                                            part("woodpile", 2.6, -1.4, "dungeon/trunk_large_A.gltf", 1.0, 30, collide=False),
                                            worker_npc(-2.6, -1.0, -6.5, 0.0, "chars/Rogue_Hooded.glb")]}
-    B["board"] = {"radius": 3.4, "parts": [part("well", 0, 0.6, "medieval/well.glb", 2.6, 0),
+    B["board"] = {"radius": 3.4, "parts": [part("table", 0, 0.6, "dungeon/table_small.gltf", 1.6, 0, collide=False),
+                                             part("crates", 1.8, 1.2, "dungeon/crates_stacked.gltf", 1.0, 20, collide=False),
                                              part("banner", 0, -0.4, "dungeon/banner_red.gltf", 0.7, 0, collide=False, dy=-0.4)]}
+    B["well"] = {"radius": 3.0, "parts": [part("well", 0, 0.6, "medieval/well.glb", 2.6, 0),
+                                          part("candle_a", -1.6, -0.6, "dungeon/candle_lit.gltf", 1.2, collide=False),
+                                          part("candle_b", 1.6, -0.6, "dungeon/candle_lit.gltf", 1.2, collide=False),
+                                          part("potion", 1.3, 1.6, "dungeon/bottle_blue.gltf", 1.2, collide=False)]}
+    # The pier: a plank deck on posts from the bank out over the river (+x); the bobber lands past its end.
+    shapes = "models/shapes/"
+    pier = [part("deck", 2.3, 0, "", [3.8, 0.22, 1.7], collide=False, model_path=shapes + "cube_brown.gltf", dy=0.05)]
+    pier += [part("post_%d" % k, dx, dz, "", [0.22, 1.1, 0.22], collide=False, model_path=shapes + "cylinder_brown.gltf", dy=-0.8)
+             for k, (dx, dz) in enumerate([(1.0, -0.8), (1.0, 0.8), (3.9, -0.8), (3.9, 0.8)])]
+    pier += [part("barrel", -0.6, 1.4, "dungeon/barrel_small.gltf", 0.7, collide=False),
+             part("crate", -0.9, -1.3, "dungeon/box_small.gltf", 0.8, 25, collide=False)]
+    B["pier"] = {"radius": 2.6, "parts": pier}
     plots = []
     for k, (dx, dz) in enumerate([(-3.2, -2.4), (0, -2.4), (3.2, -2.4), (-3.2, 0.4), (0, 0.4), (3.2, 0.4), (-1.6, 3.2), (1.6, 3.2)]):
         p = part("plot_%d" % k, dx, dz, "medieval/farm_plot.glb", 2.0, 0, collide=False)
@@ -525,17 +664,51 @@ def build_visuals():
     B["mill"] = {"radius": 4.6, "parts": [part("windmill", 0, 0.5, "medieval/mill.glb", 3.8, 190)]}
     B["gate"] = {"radius": 3.6, "parts": [part("banner_l", -3.4, -1.9, "dungeon/banner_blue.gltf", 0.7, 0, collide=False),
                                             part("banner_r", 3.4, -1.9, "dungeon/banner_blue.gltf", 0.7, 0, collide=False)],
-                 "removes": ["block_gate", "block_gate_pile_0", "block_gate_pile_1", "block_gate_pile_2"]}
+                 "removes": ["block_gate", "block_gate_pile_0", "block_gate_pile_1", "block_gate_pile_2"]
+                 + hedge_names("east_s", HEDGES["east_s"])}
     B["mine"] = {"radius": 4.4, "parts": [part("camp", 0, 0.8, "mine.glb", 3.4, 170, model_path="models/kaykit/mine.glb"),
                                             worker_npc(-2.4, -1.4, 3.5, -4.0, "chars/Knight.glb")]}
-    B["castle"] = {"radius": 5.2, "parts": [part("hall", 0, 1.0, "medieval/castle.glb", 3.6, 180),
+    # The Town Hall is built in two goals: stone footings first, then the hall replaces them.
+    base = [part("pillar_%d" % k, dx, dz, "dungeon/column.gltf", 1.4, 0, collide=False)
+            for k, (dx, dz) in enumerate([(-4.0, -1.0), (4.0, -1.0), (-4.0, 3.0), (4.0, 3.0)])]
+    base += [part("blocks", -1.5, 1.0, "dungeon/box_large.gltf", 0.9, 10, collide=False),
+             part("rubble", 1.8, 2.0, "dungeon/rubble_large.gltf", 0.35, 40, collide=False)]
+    B["hall_base"] = {"radius": 5.2, "parts": base}
+    B["castle"] = {"removes": ["b_hall_base_built_" + p["name"] for p in base], "radius": 5.2, "parts": [part("hall", 0, 1.0, "medieval/castle.glb", 3.6, 180),
                                               part("tower_l", -6.0, 1.0, "medieval/watchtower.glb", 3.0, 180),
                                               part("tower_r", 6.0, 1.0, "medieval/watchtower.glb", 3.0, 180)]}
+    # Plots in the hedges: a scaffold while open for payment, a cut-log pile once the hedge is cleared.
+    def plot(*hedges):
+        removes = []
+        for h in hedges:
+            removes += hedge_names(h, HEDGES[h])
+        return {"radius": 2.6, "parts": [part("logs", 2.2, 0.6, "dungeon/trunk_medium_A.gltf", 1.0, 80, collide=False),
+                                         part("logs2", 2.6, -0.4, "dungeon/trunk_medium_A.gltf", 0.9, 95, collide=False)],
+                "removes": removes}
+    B["north_path"] = plot("north")
+    B["west_woods"] = plot("west")
+    B["fields"] = plot("fields", "east_n")
+    # Where the camera glances when a building opens a new area (world x, z).
+    for bid, look in {"bridge": (27.0, -2.0), "north_path": (0.0, 14.0), "west_woods": (-24.0, 3.0),
+                      "fields": (-3.0, 27.0), "gate": (-4.0, -24.0)}.items():
+        B[bid]["look"] = list(look)
+    for bid in CLOUD_AREAS:
+        B[bid].setdefault("removes", [])
+        B[bid]["removes"] += [name for name, _, _ in cloud_puffs(bid)]
+    regions = [{"building": b, "rect": list(r)} for b, r in REGIONS]
     # Walls with one gap, for the --autoplay bot's routing: [x0, z0, x1, z1] and the gap point.
     rx = (RIVER_X0 + RIVER_X1) / 2
     barriers = [{"line": [rx, -BORDER, rx, BORDER], "gap": [rx, BRIDGE_Z]},
                 {"line": [-BORDER, WALL_Z, RIVER_X0, WALL_Z], "gap": [0.0, WALL_Z]}]
-    return {"scaffold": scaffold, "buildings": B, "barriers": barriers}
+    return {"scaffold": scaffold, "buildings": B, "barriers": barriers, "regions": regions}
+
+
+def crlf(path):
+    """Writes the file with CRLF line ends, as committed, so a run on macOS or Linux leaves no line-end-only diff."""
+    with open(path, "rb") as f:
+        data = f.read()
+    with open(path, "wb") as f:
+        f.write(data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
 
 
 def main():
@@ -554,6 +727,8 @@ def main():
         json.dump(scene, f, indent=1)
     with open(os.path.join(ASSETS, "data", "visuals.json"), "w", encoding="utf-8") as f:
         json.dump(build_visuals(), f, indent=1)
+    for rel in ("scenes/world.json", "data/visuals.json", "models/terrain/terrain.gltf", "models/terrain/water.gltf"):
+        crlf(os.path.join(ASSETS, rel))
     names = [o["name"] for o in scene["objects"]]
     assert len(names) == len(set(names)), "duplicate object names"
     print("world: %d objects, %d trees, %d rock nodes" % (

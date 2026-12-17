@@ -10,10 +10,13 @@ namespace hv {
 
 // What a save holds beyond the economy: where the player stood and when the save was written (for offline catch-up).
 struct SaveFile {
-    int version = 1;
+    // 2: the staged valley (north path, west woods and north fields plots). A version 1 save still loads: its quest
+    // index is mapped onto the longer chain and the new plots before that quest count as built.
+    int version = 2;
     GameState state;
     float playerX = 0.f, playerZ = 0.f;
     double savedAt = 0.0;  // unix seconds
+    std::string questId;   // written by the game: the current goal's id, or "done"; read back by parseSave
 };
 
 std::string serializeSave(const SaveFile& save);

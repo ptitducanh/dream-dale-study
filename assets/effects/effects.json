@@ -75,6 +75,18 @@
     "file": "effects/staff_glint.efkefc",
     "scale": 2.0
   },
+  "dust_puff": {
+    "file": "effects/death_puff.efkefc",
+    "scale": 0.45
+  },
+  "splash": {
+    "file": "effects/potion_mana.efkefc",
+    "scale": 0.9
+  },
+  "hedge_poof": {
+    "file": "effects/death_puff.efkefc",
+    "scale": 2.2
+  },
   "level_up": {
     "file": "effects/level_up.efkefc",
     "scale": 1.5

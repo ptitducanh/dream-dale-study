@@ -8,7 +8,8 @@
     "stone": { "name": "Stone", "price": 2 },
     "plank": { "name": "Plank", "price": 5 },
     "wheat": { "name": "Wheat", "price": 1 },
-    "flour": { "name": "Flour", "price": 9 }
+    "flour": { "name": "Flour", "price": 9 },
+    "fish":  { "name": "Fish",  "price": 8 }
   },
 
   "nodes": {
@@ -20,8 +21,8 @@
   "golden": { "yieldMultiplier": 3, "gems": 1 },
 
   "recipes": {
-    "plank": { "in": { "wood": 2 },  "out": { "plank": 1 }, "seconds": 3.0, "inputCap": 30, "outputCap": 12 },
-    "flour": { "in": { "wheat": 3 }, "out": { "flour": 1 }, "seconds": 5.0, "inputCap": 30, "outputCap": 8 }
+    "plank": { "in": { "wood": 2 },  "out": { "plank": 1 }, "seconds": 2.5, "inputCap": 40, "outputCap": 30 },
+    "flour": { "in": { "wheat": 3 }, "out": { "flour": 1 }, "seconds": 4.0, "inputCap": 30, "outputCap": 15 }
   },
 
   "buildings": [
@@ -34,29 +35,47 @@
     { "id": "lumbermill", "name": "Lumber Mill",    "cost": { "wood": 30, "stone": 12 },
       "requires": ["bridge"], "function": { "type": "processor", "recipe": "plank" },
       "desc": "2 wood make 1 plank." },
+    { "id": "north_path", "name": "North Path",     "cost": { "gold": 40, "wood": 10 },
+      "requires": ["lumbermill"], "function": { "type": "unlock" },
+      "desc": "Clear the brambles: opens the path north to the workshop grounds." },
     { "id": "workshop",   "name": "Workshop",       "cost": { "plank": 8, "stone": 15 },
-      "requires": ["lumbermill"], "function": { "type": "workshop" },
+      "requires": ["north_path"], "function": { "type": "workshop" },
       "desc": "Buy upgrades." },
+    { "id": "west_woods", "name": "West Woods",     "cost": { "gold": 70 },
+      "requires": ["workshop"], "function": { "type": "unlock" },
+      "desc": "Cut through the hedge: opens the deep forest to the west." },
     { "id": "hut",        "name": "Woodcutter Hut", "cost": { "plank": 10, "gold": 30 },
-      "requires": ["workshop"], "function": { "type": "worker", "item": "wood", "amount": 3, "interval": 12, "capacity": 30 },
+      "requires": ["west_woods"], "function": { "type": "worker", "item": "wood", "amount": 3, "interval": 12, "capacity": 30 },
       "desc": "A woodcutter stacks wood here while you work elsewhere." },
+    { "id": "well",       "name": "Wishing Well",   "cost": { "stone": 12, "gold": 25 },
+      "requires": ["west_woods"], "function": { "type": "boost", "seconds": 60, "speed": 1.8, "cooldown": 90 },
+      "desc": "Drink for a minute of running like the wind." },
     { "id": "board",      "name": "Order Board",    "cost": { "wood": 20, "plank": 5 },
       "requires": ["workshop"], "function": { "type": "orders" },
       "desc": "Villagers post orders that pay well." },
-    { "id": "farm",       "name": "Farm",           "cost": { "plank": 15, "stone": 20, "gold": 40 },
-      "requires": ["hut"], "function": { "type": "nodes" },
+    { "id": "fields",     "name": "North Fields",   "cost": { "gold": 120, "plank": 4 },
+      "requires": ["board"], "function": { "type": "unlock" },
+      "desc": "Open the fence: farmland, the hill and the north quarry." },
+    { "id": "pier",       "name": "Fishing Pier",   "cost": { "plank": 8, "wood": 10 },
+      "requires": ["fields"], "function": { "type": "fishing", "item": "fish", "amount": 1, "difficulty": 1.0 },
+      "desc": "Cast a line, then hold to keep the fish in the green zone." },
+    { "id": "farm",       "name": "Farm",           "cost": { "plank": 12, "stone": 15, "gold": 30 },
+      "requires": ["hut", "fields"], "function": { "type": "nodes" },
       "desc": "Wheat fields." },
-    { "id": "mill",       "name": "Windmill",       "cost": { "plank": 18, "stone": 25 },
+    { "id": "mill",       "name": "Windmill",       "cost": { "plank": 12, "stone": 20 },
       "requires": ["farm"], "function": { "type": "processor", "recipe": "flour" },
       "desc": "3 wheat make 1 flour." },
-    { "id": "gate",       "name": "Old Gate",       "cost": { "plank": 20, "gems": 3 },
+    { "id": "gate",       "name": "Old Gate",       "cost": { "plank": 15, "gems": 3 },
       "requires": ["farm"], "function": { "type": "unlock" },
       "desc": "Opens the ruins to the south: old stone and treasure." },
-    { "id": "mine",       "name": "Quarry Camp",    "cost": { "plank": 20, "gold": 80 },
+    { "id": "mine",       "name": "Quarry Camp",    "cost": { "plank": 15, "gold": 60 },
       "requires": ["mill"], "function": { "type": "worker", "item": "stone", "amount": 2, "interval": 15, "capacity": 24 },
       "desc": "A miner stacks stone here." },
-    { "id": "castle",     "name": "Town Hall",      "cost": { "plank": 40, "flour": 15, "stone": 40, "gems": 5, "gold": 150 },
+    { "id": "hall_base",  "name": "Town Hall Foundation", "cost": { "stone": 30, "plank": 10 },
       "requires": ["gate", "mill"], "function": { "type": "milestone" },
+      "desc": "Stone footings for the Town Hall." },
+    { "id": "castle",     "name": "Town Hall",      "cost": { "plank": 15, "flour": 10, "gems": 4, "gold": 100 },
+      "requires": ["hall_base"], "function": { "type": "milestone" },
       "desc": "The heart of a restored village." }
   ],
 
@@ -68,19 +87,29 @@
     { "id": "q_stone",    "type": "gather",  "key": "stone",      "count": 10, "text": "Mine 10 stone",             "target": "node:rock",          "reward": { "gold": 10 } },
     { "id": "q_mill",     "type": "build",   "key": "lumbermill", "count": 1,  "text": "Build the Lumber Mill",     "target": "site:lumbermill" },
     { "id": "q_planks",   "type": "craft",   "key": "plank",      "count": 6,  "text": "Collect 6 planks",          "target": "site:lumbermill",    "reward": { "gold": 15 } },
+    { "id": "q_north",    "type": "build",   "key": "north_path", "count": 1,  "text": "Clear the North Path",      "target": "site:north_path" },
     { "id": "q_workshop", "type": "build",   "key": "workshop",   "count": 1,  "text": "Build the Workshop",        "target": "site:workshop" },
     { "id": "q_upgrade",  "type": "upgrade", "key": "",           "count": 1,  "text": "Buy an upgrade",            "target": "site:workshop",      "reward": { "gems": 1 } },
+    { "id": "q_west",     "type": "build",   "key": "west_woods", "count": 1,  "text": "Open the way to the West Woods", "target": "site:west_woods" },
     { "id": "q_hut",      "type": "build",   "key": "hut",        "count": 1,  "text": "Build the Woodcutter Hut",  "target": "site:hut" },
+    { "id": "q_well",     "type": "build",   "key": "well",       "count": 1,  "text": "Build the Wishing Well",    "target": "site:well" },
+    { "id": "q_drink",    "type": "use",     "key": "well",       "count": 1,  "text": "Drink from the Wishing Well", "target": "site:well",    "reward": { "gold": 10 } },
     { "id": "q_board",    "type": "build",   "key": "board",      "count": 1,  "text": "Build the Order Board",     "target": "site:board" },
     { "id": "q_order",    "type": "order",   "key": "",           "count": 1,  "text": "Fill a villager order",     "target": "site:board",         "reward": { "gold": 20 } },
+    { "id": "q_bag",      "type": "upgrade", "key": "bag",        "count": 1,  "text": "Get a Bigger Bag at the Workshop", "target": "site:workshop", "reward": { "gold": 10 } },
+    { "id": "q_fields",   "type": "build",   "key": "fields",     "count": 1,  "text": "Open the North Fields",     "target": "site:fields" },
+    { "id": "q_pier",     "type": "build",   "key": "pier",       "count": 1,  "text": "Build the Fishing Pier",    "target": "site:pier" },
+    { "id": "q_fish",     "type": "gather",  "key": "fish",       "count": 3,  "text": "Catch 3 fish",              "target": "site:pier",          "reward": { "gold": 25 } },
     { "id": "q_farm",     "type": "build",   "key": "farm",       "count": 1,  "text": "Build the Farm",            "target": "site:farm" },
     { "id": "q_wheat",    "type": "gather",  "key": "wheat",      "count": 12, "text": "Harvest 12 wheat",          "target": "node:wheat",         "reward": { "gold": 20 } },
     { "id": "q_windmill", "type": "build",   "key": "mill",       "count": 1,  "text": "Build the Windmill",        "target": "site:mill" },
+    { "id": "q_tools",    "type": "upgrade", "key": "axe",        "count": 1,  "text": "Sharpen your tools at the Workshop", "target": "site:workshop", "reward": { "gold": 15 } },
     { "id": "q_gems",     "type": "have",    "key": "gems",       "count": 3,  "text": "Hold 3 gems (golden trees and rocks, orders)", "target": "golden" },
     { "id": "q_gate",     "type": "build",   "key": "gate",       "count": 1,  "text": "Open the Old Gate",         "target": "site:gate" },
     { "id": "q_chests",   "type": "chest",   "key": "",           "count": 2,  "text": "Open 2 treasure chests in the ruins", "target": "chest", "reward": { "gems": 1 } },
     { "id": "q_mine",     "type": "build",   "key": "mine",       "count": 1,  "text": "Build the Quarry Camp",     "target": "site:mine" },
-    { "id": "q_castle",   "type": "build",   "key": "castle",     "count": 1,  "text": "Build the Town Hall",       "target": "site:castle",        "reward": { "gems": 3, "gold": 100 } }
+    { "id": "q_hall_base", "type": "build",  "key": "hall_base",  "count": 1,  "text": "Lay the Town Hall foundation", "target": "site:hall_base", "reward": { "gold": 30 } },
+    { "id": "q_castle",   "type": "build",   "key": "castle",     "count": 1,  "text": "Raise the Town Hall",       "target": "site:castle",        "reward": { "gems": 3, "gold": 100 } }
   ],
 
   "upgrades": [
@@ -91,7 +120,9 @@
     { "id": "boots", "name": "Swift Boots", "stat": "moveSpeed",   "base": 4.5, "values": [5.0, 5.5, 6.0, 6.6],
       "costs": [ { "gold": 15 }, { "gold": 40 }, { "gold": 90 }, { "gold": 180 } ] },
     { "id": "crew",  "name": "Crew Training", "stat": "workerSpeed", "base": 1.0, "values": [1.3, 1.7, 2.2],
-      "requires": "hut", "costs": [ { "gold": 50 }, { "gold": 120 }, { "gold": 250, "gems": 1 } ] }
+      "requires": "hut", "costs": [ { "gold": 50 }, { "gold": 120 }, { "gold": 250, "gems": 1 } ] },
+    { "id": "rod",   "name": "Strong Rod",  "stat": "rodZone",     "base": 0.3, "values": [0.36, 0.42, 0.5],
+      "requires": "pier", "costs": [ { "gold": 30 }, { "gold": 80 }, { "gold": 160, "gems": 1 } ] }
   ],
 
   "orders": {
@@ -101,10 +132,17 @@
       { "item": "stone", "min": 6, "max": 14, "requires": "bridge" },
       { "item": "plank", "min": 4, "max": 10, "requires": "lumbermill" },
       { "item": "wheat", "min": 8, "max": 16, "requires": "farm" },
-      { "item": "flour", "min": 3, "max": 8,  "requires": "mill" }
+      { "item": "flour", "min": 3, "max": 8,  "requires": "mill" },
+      { "item": "fish",  "min": 2, "max": 4,  "requires": "pier" }
     ]
   },
 
   "chests": { "goldMin": 20, "goldMax": 50, "gemChance": 0.35, "respawn": 90 },
-  "offline": { "maxSeconds": 28800 }
+  "offline": { "maxSeconds": 28800 },
+
+  "levels": {
+    "xp": [40, 100, 180, 280, 400, 540, 700, 880, 1080, 1300, 1550, 1830, 2150, 2500, 2900],
+    "gain": { "harvest": 1, "craft": 1, "build": 20, "quest": 10, "upgrade": 10, "order": 15, "chest": 10, "fish": 5, "use": 5 },
+    "goldPerLevel": 10
+  }
 }

@@ -14,6 +14,8 @@ namespace {
 
 constexpr int kRows = 6;
 constexpr int kPopups = 12;
+constexpr int kSiteLabels = 4;
+constexpr float kSiteLabelRange = 24.f;  // metres: about a portrait screen
 
 std::string fmt(const char* f, double a) {
     char buf[64];
@@ -92,13 +94,49 @@ void Hud::setRow(int i, const std::string& label, const std::string& value, cons
     m_rowEnabled[static_cast<size_t>(i)] = enabled && !button.empty();
 }
 
+namespace {
+int firstGemGoal(const Content& c) {
+    for (size_t i = 0; i < c.quests.size(); ++i) {
+        const QuestDef& q = c.quests[i];
+        if (q.key == "gems") return static_cast<int>(i);
+        if (q.type == QuestType::Build) {
+            const BuildingDef* b = c.building(q.key);
+            if (b && b->cost.count("gems")) return static_cast<int>(i);
+        }
+    }
+    return static_cast<int>(c.quests.size());
+}
+}  // namespace
+
+void Hud::updateFishing(const Director& d, const Economy& e) {
+    const bool reeling = d.fishPhase() == FishPhase::Reeling;
+    m_ui->setVisible("fishing", reeling);
+    if (reeling) {
+        const FishingGame& g = d.fishingGame();
+        m_ui->setAttribute("fish_zone", "style", fmt("bottom: %.1f%%;", g.zoneBottom() * 100.f) + fmt(" height: %.1f%%;", g.zoneSize() * 100.f));
+        m_ui->setClass("fish_zone", "on", g.fishInZone());
+        m_ui->setAttribute("fish_icon", "style", fmt("bottom: %.1f%%;", g.fish() * 100.f));
+        m_ui->setAttribute("fish_fill", "style", fmt("height: %.1f%%;", g.progress() * 100.f));
+    }
+    const float left = e.state().boostLeft;
+    m_ui->setVisible("boost", left > 0.f);
+    if (left > 0.f) m_ui->setText("boost", fmt("Swift %.0fs", left));
+}
+
 void Hud::updateWallet(const Economy& e) {
     m_ui->setText("gold", std::to_string(e.count("gold")));
     m_ui->setText("gems", std::to_string(e.count("gems")));
+    // Show a counter only once it matters (fewer things to read in the first minutes): gems appear with the first
+    // gem or the first goal that needs them.
+    m_ui->setVisible("gem_stat", e.count("gems") > 0 || e.state().quest >= firstGemGoal(e.content()));
     const int used = e.bagUsed(), cap = e.bagCapacity();
     m_ui->setAttribute("bag_bar", "value", fmt("%.3f", cap > 0 ? static_cast<double>(used) / cap : 0.0));
     m_ui->setClass("bag_bar", "full", used >= cap);
     m_ui->setText("bag_text", std::to_string(used) + "/" + std::to_string(cap));
+    const int xp = e.state().xp, start = e.levelXpStart(), next = e.levelXpNext();
+    m_ui->setText("level", "Lv " + std::to_string(e.level()));
+    m_ui->setAttribute("xp_bar", "value", fmt("%.3f", next > start ? static_cast<double>(xp - start) / (next - start) : 1.0));
+    m_ui->setText("xp_text", next > start ? std::to_string(xp - start) + "/" + std::to_string(next - start) : "max");
     std::string items;
     for (const auto& [id, n] : e.state().bag) {
         if (!items.empty()) items += "  ";
@@ -198,6 +236,32 @@ void Hud::updatePanel(const Director& d, const Economy& e) {
             }
             break;
         }
+        case ZoneKind::Well: {
+            m_ui->setText("panel_title", b->name);
+            m_ui->setText("panel_sub", b->desc);
+            const GameState& s = e.state();
+            if (s.boostLeft > 0.f) {
+                setRow(row++, "Swift as the wind", fmt("%.0fs left", s.boostLeft), "", false, "", true);
+            } else if (s.boostCooldown > 0.f) {
+                setRow(row++, "The well is refilling", fmt("%.0fs", s.boostCooldown), "", false, "");
+            } else {
+                setRow(row++, fmt("Run x%.1f for ", b->boost.speed) + fmt("%.0fs", b->boost.seconds), "", "Drink", true, bid);
+            }
+            break;
+        }
+        case ZoneKind::Pier: {
+            m_ui->setText("panel_title", b->name);
+            if (d.fishPhase() == FishPhase::Waiting) {
+                m_ui->setText("panel_sub", "Wait for a bite...");
+            } else if (d.fishPhase() == FishPhase::Reeling) {
+                m_ui->setText("panel_sub", "HOLD anywhere (or Space) to lift the green zone. Keep the fish inside!");
+            } else {
+                m_ui->setText("panel_sub", b->desc);
+            }
+            const bool idle = d.fishPhase() == FishPhase::Idle;
+            setRow(row++, "Fish caught", std::to_string(e.state().fishCaught), idle ? "Cast" : "", idle && e.bagFree() > 0, bid);
+            break;
+        }
         case ZoneKind::Orders: {
             m_ui->setText("panel_title", b->name);
             m_ui->setText("panel_sub", "Villagers pay more than the market.");
@@ -282,6 +346,29 @@ void Hud::updatePopups(const Director& d, const bm::Mat4& vp, int w, int h) {
     }
 }
 
+void Hud::updateSiteLabels(const Director& d, const Economy& e, const bm::Mat4& vp, int w, int h) {
+    const std::vector<OpenSite> sites = d.openSites(kSiteLabelRange);
+    int shown = 0;
+    for (const OpenSite& s : sites) {
+        if (shown >= kSiteLabels) break;
+        if (s.id == d.zoneBuilding()) continue;  // the panel already lists the cost
+        const BuildingDef* b = e.content().building(s.id);
+        float x = 0.f, y = 0.f;
+        if (!b || !project(vp, s.anchor + bm::Vec3{0, 3.6f, 0}, w, h, x, y)) continue;
+        // Off screen, or up under the wallet and goal panels: skip (the guide arrow covers far targets).
+        if (x < 0.f || y < static_cast<float>(h) * 0.22f || x > static_cast<float>(w) || y > static_cast<float>(h)) continue;
+        const std::string id = "lbl_" + std::to_string(shown++);
+        char buf[96];
+        std::snprintf(buf, sizeof buf, "left: %.0fpx; top: %.0fpx;", static_cast<double>(x), static_cast<double>(y));
+        m_ui->setAttribute(id, "style", buf);
+        m_ui->setText(id + "_name", b->name);
+        m_ui->setText(id + "_cost", costText(e.remaining(s.id)));
+        m_ui->setClass(id, "goal", s.id == d.guideSite());
+        m_ui->setVisible(id, true);
+    }
+    for (int i = shown; i < kSiteLabels; ++i) m_ui->setVisible("lbl_" + std::to_string(i), false);
+}
+
 void Hud::updateMessages(Director& d, float dt) {
     for (std::string& t : d.takeToasts()) {
         m_toast = std::move(t);
@@ -313,6 +400,8 @@ void Hud::act(Director& d, const std::string& clicked) {
             case ZoneKind::Market: d.sell(key); break;
             case ZoneKind::Workshop: d.buyUpgrade(key); break;
             case ZoneKind::Orders: d.deliverOrder(static_cast<size_t>(std::stoul(key))); break;
+            case ZoneKind::Well: d.useWell(); break;
+            case ZoneKind::Pier: d.castLine(); break;
             default: break;
         }
     }
@@ -324,8 +413,10 @@ void Hud::frame(Director& director, Economy& economy, const bm::Mat4& viewProj, 
     updateQuest(director, economy);
     updatePanel(director, economy);
     updateArrow(director, viewProj, width, height, dpRatio);
+    updateSiteLabels(director, economy, viewProj, width, height);
     updatePopups(director, viewProj, width, height);
     updateMessages(director, dt);
+    updateFishing(director, economy);
     m_ui->processPointer(pointer.x * static_cast<float>(width), pointer.y * static_cast<float>(height), pointer.down && !pointerTaken);
     m_ui->update(width, height, dpRatio);
     const auto clicks = m_ui->clicks();

@@ -110,8 +110,42 @@ HarvestResult Economy::harvest(const std::string& nodeKind, bool golden, bool sp
         m_events.push_back({EconomyEvent::Kind::Gem, "gems", "+" + std::to_string(r.gems) + " gem from a golden node!"});
     }
     questEvent(QuestType::Gather, r.item, r.amount);
+    addXp(r.amount * m_content.levels.harvest);
     checkQuest();
     return r;
+}
+
+// ---------------------------------------------------------------- boost and fishing
+
+bool Economy::boostReady(const std::string& building) const {
+    const BuildingDef* b = m_content.building(building);
+    return b && b->function == FunctionType::Boost && isBuilt(building) && m_state.boostLeft <= 0.f &&
+           m_state.boostCooldown <= 0.f;
+}
+
+bool Economy::useBoost(const std::string& building) {
+    if (!boostReady(building)) return false;
+    const BoostDef& d = m_content.building(building)->boost;
+    m_state.boostLeft = d.seconds;
+    m_state.boostSpeed = d.speed;
+    m_state.boostCooldown = d.seconds + d.cooldown;  // counts down through the boost and then the cooldown
+    questEvent(QuestType::Use, building, 1);
+    addXp(m_content.levels.use);
+    checkQuest();
+    return true;
+}
+
+int Economy::catchFish(const std::string& building) {
+    const BuildingDef* b = m_content.building(building);
+    if (!b || b->function != FunctionType::Fishing || !isBuilt(building)) return 0;
+    const int n = std::min(b->fishing.amount, std::max(0, bagFree()));
+    if (n <= 0) return 0;
+    addToBag(b->fishing.item, n);
+    m_state.fishCaught += n;
+    questEvent(QuestType::Gather, b->fishing.item, n);
+    addXp(m_content.levels.fish);
+    checkQuest();
+    return n;
 }
 
 bool Economy::rollGolden(const std::string& nodeKind) {
@@ -182,6 +216,7 @@ void Economy::completeBuilding(const BuildingDef& b) {
     m_events.push_back({EconomyEvent::Kind::Built, b.id, b.name + " built!"});
     if (b.function == FunctionType::Orders) refillOrders();
     questEvent(QuestType::Build, b.id, 1);
+    addXp(m_content.levels.build);
     checkQuest();
 }
 
@@ -228,6 +263,7 @@ bool Economy::collectOne(const std::string& building) {
     for (const auto& [id, n] : r->out) {
         addToBag(id, n);
         questEvent(QuestType::Craft, id, n);
+        addXp(n * m_content.levels.craft);
     }
     advanceProcessor(*r, it->second, 0.0);  // a stalled station restarts once there is room
     checkQuest();
@@ -305,7 +341,8 @@ bool Economy::buyUpgrade(const std::string& id) {
     }
     const int level = ++m_state.upgrades[id];
     m_events.push_back({EconomyEvent::Kind::Upgraded, id, m_content.upgrade(id)->name + " level " + std::to_string(level)});
-    questEvent(QuestType::Upgrade, "", 1);
+    questEvent(QuestType::Upgrade, id, 1);
+    addXp(m_content.levels.upgrade);
     checkQuest();
     return true;
 }
@@ -358,6 +395,7 @@ bool Economy::deliverOrder(size_t slot) {
     m_state.ordersFilled += 1;
     if (m_state.orderCooldown <= 0.f) m_state.orderCooldown = m_content.orders.cooldown;
     questEvent(QuestType::Order, "", 1);
+    addXp(m_content.levels.order);
     checkQuest();
     return true;
 }
@@ -372,8 +410,39 @@ ChestResult Economy::openChest() {
     if (r.gems > 0) m_state.wallet["gems"] += r.gems;
     m_state.chestsOpened += 1;
     questEvent(QuestType::Chest, "", 1);
+    addXp(m_content.levels.chest);
     checkQuest();
     return r;
+}
+
+// ---------------------------------------------------------------- player level
+
+int Economy::level() const {
+    const auto& t = m_content.levels.xp;
+    return 1 + static_cast<int>(std::upper_bound(t.begin(), t.end(), m_state.xp) - t.begin());
+}
+
+int Economy::levelXpStart() const {
+    const int lv = level();
+    return lv >= 2 ? m_content.levels.xp[static_cast<size_t>(lv - 2)] : 0;
+}
+
+int Economy::levelXpNext() const {
+    const auto& t = m_content.levels.xp;
+    const size_t i = static_cast<size_t>(level() - 1);
+    return i < t.size() ? t[i] : levelXpStart();
+}
+
+void Economy::addXp(int amount) {
+    if (amount <= 0 || m_content.levels.xp.empty()) return;
+    const int before = level();
+    m_state.xp += amount;
+    for (int lv = before + 1; lv <= level(); ++lv) {
+        const int gold = lv * m_content.levels.goldPerLevel;
+        m_state.wallet["gold"] += gold;
+        m_events.push_back({EconomyEvent::Kind::LevelUp, std::to_string(lv),
+                            "Level " + std::to_string(lv) + "!  +" + std::to_string(gold) + " gold"});
+    }
 }
 
 // ---------------------------------------------------------------- quests
@@ -404,6 +473,7 @@ void Economy::checkQuest() {
         m_state.quest += 1;
         m_state.questProgress = 0;
         addReward(q->reward);
+        addXp(m_content.levels.quest);
         if (const QuestDef* next = currentQuest()) {
             m_events.push_back({EconomyEvent::Kind::QuestStarted, next->id, next->text});
         } else {
@@ -416,6 +486,8 @@ void Economy::checkQuest() {
 
 void Economy::advance(double dt) {
     if (!(dt > 0.0)) return;  // also rejects NaN; a clock that ran backwards produces nothing
+    m_state.boostLeft = static_cast<float>(std::max(0.0, m_state.boostLeft - dt));
+    m_state.boostCooldown = static_cast<float>(std::max(0.0, m_state.boostCooldown - dt));
     for (auto& [id, p] : m_state.processors) {
         const BuildingDef* b = m_content.building(id);
         if (const RecipeDef* r = b ? m_content.recipe(b->recipe) : nullptr) advanceProcessor(*r, p, dt);

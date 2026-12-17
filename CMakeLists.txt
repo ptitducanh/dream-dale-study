@@ -15,7 +15,7 @@ enable_testing()
 # The economy simulation: plain C++, no engine, so it runs headless (tests, offline catch-up).
 # nlohmann/json is the engine's vendored copy (header only).
 set(HV_JSON_INCLUDE "${BM_ENGINE_DIR}/third_party/DiligentTools/ThirdParty/json/single_include")
-add_library(hv_sim STATIC sim/content.cpp sim/economy.cpp sim/save.cpp)
+add_library(hv_sim STATIC sim/content.cpp sim/economy.cpp sim/save.cpp sim/fishing.cpp)
 target_include_directories(hv_sim PUBLIC sim)
 target_include_directories(hv_sim SYSTEM PRIVATE "${HV_JSON_INCLUDE}")
 bm_set_warnings(hv_sim)

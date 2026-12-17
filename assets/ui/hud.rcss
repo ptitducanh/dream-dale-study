@@ -26,6 +26,10 @@ body {
 .label { display: inline-block; width: 36dp; color: #c8d0d8; }
 .small { font-size: 13dp; color: #dfe6ec; }
 .bagrow { height: 22dp; }
+.lvrow { height: 22dp; }
+.lv { font-weight: bold; color: #ffd75a; }
+#xp_bar { display: inline-block; width: 110dp; height: 12dp; margin-top: 4dp; background-color: #00000080; border-radius: 4dp; }
+#xp_bar fill { background-color: #b07cff; border-radius: 4dp; }
 #bag_bar { display: inline-block; width: 110dp; height: 12dp; margin-top: 4dp; background-color: #00000080; border-radius: 4dp; }
 #bag_bar fill { background-color: #7cc85a; border-radius: 4dp; }
 #bag_bar.full fill { background-color: #e05040; }
@@ -53,6 +57,21 @@ body {
 #guide_hint { display: block; font-size: 13dp; color: #ffb070; }
 
 #guide_arrow { display: none; position: absolute; width: 34dp; height: 34dp; }
+
+/* Price labels over sites waiting for payment: placed in pixels by the game. */
+.sitelbl {
+    display: none;
+    position: absolute;
+    width: 180dp;
+    margin-left: -90dp;
+    padding: 3dp 6dp;
+    text-align: center;
+    background-color: #1c2a3ab0;
+    border-radius: 6dp;
+}
+.sitelbl.goal { background-color: #6b4a10d0; }
+.sitelbl .ln { display: block; font-size: 14dp; font-weight: bold; color: #ffffff; }
+.sitelbl .lc { display: block; font-size: 12dp; color: #ffe9a8; }
 
 /* World popups: placed in pixels by the game. */
 .pop {
@@ -148,6 +167,18 @@ body {
 #away_text { display: block; margin: 10dp 0; font-size: 15dp; }
 .btn.big { width: 160dp; height: 36dp; font-size: 18dp; }
 
+/* Fishing: a track with the catch zone (rises while held) and the fish; the meter fills while the fish is inside. */
+#fishing { display: none; position: absolute; right: 18dp; top: 32%; width: 90dp; height: 300dp; }
+#fish_tip { position: absolute; left: -60dp; right: 0; top: -30dp; text-align: center; font-size: 16dp; font-weight: bold; color: #ffffff; }
+#fish_track { position: absolute; left: 0; top: 0; width: 58dp; height: 300dp; background-color: #1b4a6bd0; border-radius: 10dp; border: 2dp #ffffffa0; }
+#fish_zone { position: absolute; left: 4dp; right: 4dp; bottom: 30%; height: 30%; background-color: #7cd85acc; border-radius: 8dp; }
+#fish_zone.on { background-color: #c8ff8acc; }
+#fish_icon { position: absolute; left: 12dp; width: 34dp; height: 20dp; bottom: 50%; margin-bottom: -10dp; background-color: #ff9a3c; border-radius: 10dp; }
+#fish_meter { position: absolute; left: 68dp; top: 0; width: 16dp; height: 300dp; background-color: #00000090; border-radius: 6dp; }
+#fish_fill { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background-color: #ffd75a; border-radius: 6dp; }
+#boost { display: none; position: absolute; right: 12dp; top: 150dp; padding: 6dp 12dp; background-color: #3a6fd8d0;
+         border-radius: 12dp; color: #ffffff; font-size: 16dp; font-weight: bold; }
+
 /* Portrait phones (about 360 to 430dp wide): the goal spans the top, the wallet sits under it, wide boxes fit the width. */
 @media (orientation: portrait) {
     #quest { left: 12dp; right: 12dp; width: auto; margin-left: 0; }
@@ -155,8 +186,12 @@ body {
     #wallet { top: 112dp; width: 170dp; }
     .stat { display: inline-block; margin-right: 16dp; }
     .stat.bagrow { display: block; margin-right: 0; }
+    .stat.lvrow { display: block; margin-right: 0; }
     #bag_bar { width: 80dp; }
+    #xp_bar { width: 80dp; }
     #panel { left: 8dp; right: 8dp; width: auto; margin-left: 0; }
     #banner { left: 12dp; right: 12dp; width: auto; margin-left: 0; font-size: 22dp; }
     #toast { bottom: 230dp; }
+    #boost { top: 250dp; }
+    #fishing { top: 36%; }
 }

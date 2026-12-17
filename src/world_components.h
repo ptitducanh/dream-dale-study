@@ -76,6 +76,8 @@ public:
         m_overrideMove = move;
     }
     float speed() const { return m_speed; }
+    // Holds the player still (fishing): movement input is ignored while set.
+    void setFrozen(bool frozen) { m_frozen = frozen; }
 
 private:
     const bm::Input& m_input;
@@ -83,6 +85,7 @@ private:
     float m_speed;
     bool m_override = false;
     bm::Vec2 m_overrideMove{};
+    bool m_frozen = false;
 };
 
 void registerHearthvaleComponents(bm::ComponentRegistry& registry, const bm::Input& input);

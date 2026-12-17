@@ -22,8 +22,22 @@ using json = nlohmann::json;
 constexpr float kTransferInterval = 0.07f;  // seconds per unit moved into a site or station: fast, but readable
 constexpr float kPopupLife = 1.3f;
 constexpr size_t kMaxPopups = 12;
+constexpr float kGuideStickiness = 2.0f;  // metres another node must beat the current guide target by
+constexpr float kLookHold = 2.6f;      // seconds the camera rests on a newly opened area
+constexpr float kLookMaxReach = 16.f;  // metres: the glance never leaves the player far off screen
 
 float flatDistance(bm::Vec3 a, bm::Vec3 b) { return std::hypot(a.x - b.x, a.z - b.z); }
+
+float cross2(float ax, float az, float bx, float bz) { return ax * bz - az * bx; }
+
+// True when the straight walk a->b crosses the barrier line.
+bool crossesBarrier(bm::Vec3 a, bm::Vec3 b, const Barrier& w) {
+    const float d1 = cross2(w.x1 - w.x0, w.z1 - w.z0, a.x - w.x0, a.z - w.z0);
+    const float d2 = cross2(w.x1 - w.x0, w.z1 - w.z0, b.x - w.x0, b.z - w.z0);
+    const float d3 = cross2(b.x - a.x, b.z - a.z, w.x0 - a.x, w.z0 - a.z);
+    const float d4 = cross2(b.x - a.x, b.z - a.z, w.x1 - a.x, w.z1 - a.z);
+    return d1 * d2 < 0.f && d3 * d4 < 0.f;
+}
 
 void faceToward(bm::World& world, bm::ObjectHandle h, bm::Vec3 from, bm::Vec3 to) {
     bm::GameObject* o = world.get(h);
@@ -56,6 +70,16 @@ bool Director::loadVisuals(const std::string& relPath) {
         m_barriers.push_back({line[0].get<float>(), line[1].get<float>(), line[2].get<float>(), line[3].get<float>(),
                               gap[0].get<float>(), gap[1].get<float>()});
     }
+    for (const json& r : j.value("regions", json::array())) {
+        const json rect = r.value("rect", json::array());
+        const std::string b = r.value("building", "");
+        if (rect.size() != 4 || !m_econ.content().building(b)) {
+            BM_LOG_WARN("director: region for '%s' ignored", b.c_str());
+            continue;
+        }
+        m_regions.push_back({b, std::min(rect[0].get<float>(), rect[2].get<float>()), std::min(rect[1].get<float>(), rect[3].get<float>()),
+                             std::max(rect[0].get<float>(), rect[2].get<float>()), std::max(rect[1].get<float>(), rect[3].get<float>())});
+    }
     for (const auto& [id, v] : j["buildings"].items()) {
         if (!m_econ.content().building(id)) {
             BM_LOG_WARN("director: visuals for unknown building '%s' ignored", id.c_str());
@@ -65,6 +89,11 @@ bool Director::loadVisuals(const std::string& relPath) {
         bv.radius = v.value("radius", 4.f);
         bv.partsJson = v.value("parts", json::array()).dump();
         bv.removes = v.value("removes", std::vector<std::string>{});
+        const json look = v.value("look", json::array());
+        if (look.size() == 2) {
+            bv.hasLook = true;
+            bv.look = {look[0].get<float>(), 0.f, look[1].get<float>()};
+        }
         m_visuals[id] = std::move(bv);
     }
     return true;
@@ -73,6 +102,7 @@ bool Director::loadVisuals(const std::string& relPath) {
 void Director::start() {
     m_player = m_world.findObject("player");
     m_marker = m_world.findObject("guide_marker");
+    m_bobber = m_world.findObject("fish_bobber");
     for (const BuildingDef& b : m_econ.content().buildings) {
         const bm::ObjectHandle h = m_world.findObject("site_" + b.id);
         const bm::GameObject* o = m_world.get(h);
@@ -81,9 +111,12 @@ void Director::start() {
             continue;
         }
         m_sites.push_back(Site{b.id, m_world.transforms().localPosition(o->transform()), Shown::Nothing, {}});
-        if (m_econ.isBuilt(b.id)) removeUnlocked(b.id);
     }
     syncSites(false);
+    // After the parts exist: a later stage may remove an earlier stage's parts (the Town Hall its foundation).
+    for (const Site& s : m_sites) {
+        if (m_econ.isBuilt(s.id)) removeUnlocked(s.id, false);
+    }
     collectNodes();
 }
 
@@ -113,13 +146,22 @@ void Director::spawnParts(Site& site, const std::string& partsJson, const char* 
     m_nodesDirty = true;
 }
 
-void Director::removeUnlocked(const std::string& building) {
+void Director::removeUnlocked(const std::string& building, bool poof) {
     const auto it = m_visuals.find(building);
     if (it == m_visuals.end()) return;
+    // An opened hedge and the clouds over the new land burst into puffs instead of blinking out (capped so a big
+    // area does not start dozens of effects in one frame).
+    constexpr size_t kMaxPuffs = 28;
+    const size_t stride = std::max<size_t>(2, (it->second.removes.size() + kMaxPuffs - 1) / kMaxPuffs);
+    size_t n = 0;
     for (const std::string& name : it->second.removes) {
         const bm::ObjectHandle h = m_world.findObject(name);
-        if (m_world.get(h)) m_world.destroyObject(h);
+        bm::GameObject* o = m_world.get(h);
+        if (!o) continue;
+        if (poof && n++ % stride == 0) m_vfx.spawnOneShot("hedge_poof", m_world.transforms().worldPosition(o->transform()));
+        m_world.destroyObject(h);
     }
+    if (poof && n > 0) sound("chop");
 }
 
 void Director::syncSites(bool celebrate) {
@@ -135,7 +177,11 @@ void Director::syncSites(bool celebrate) {
             spawnParts(site, vis->second.partsJson, "built");
         }
         if (want == Shown::Built && celebrate) {
-            removeUnlocked(site.id);
+            removeUnlocked(site.id, true);
+            if (vis != m_visuals.end() && vis->second.hasLook) {
+                m_lookAt = vis->second.look;
+                m_lookTime = kLookHold;
+            }
             m_vfx.spawnOneShot("level_up", site.anchor);
             m_vfx.spawnOneShot("coin_burst", site.anchor + bm::Vec3{0, 1.5f, 0});
             sound("build", &site.anchor);
@@ -264,6 +310,12 @@ void Director::updateZone(float dt) {
     const Site* in = nullptr;
     for (const Site& s : m_sites) {
         if (s.shown == Shown::Nothing) continue;
+        if (m_econ.isBuilt(s.id)) {
+            // A built unlock or milestone has no counter; it must not hide a site that shares its spot (the
+            // Town Hall stands on its foundation).
+            const FunctionType f = m_econ.content().building(s.id)->function;
+            if (f == FunctionType::Unlock || f == FunctionType::Milestone) continue;
+        }
         const auto vis = m_visuals.find(s.id);
         const float radius = vis != m_visuals.end() ? vis->second.radius : 4.f;
         const float d = flatDistance(m_playerPos, s.anchor);
@@ -283,6 +335,8 @@ void Director::updateZone(float dt) {
             case FunctionType::Worker: m_zoneKind = ZoneKind::Worker; break;
             case FunctionType::Workshop: m_zoneKind = ZoneKind::Workshop; break;
             case FunctionType::Orders: m_zoneKind = ZoneKind::Orders; break;
+            case FunctionType::Boost: m_zoneKind = ZoneKind::Well; break;
+            case FunctionType::Fishing: m_zoneKind = ZoneKind::Pier; break;
             default: return;  // unlocks, fields and milestones have no counter to stand at
         }
     }
@@ -357,6 +411,116 @@ void Director::updateChests(float dt) {
     }
 }
 
+// ---------------------------------------------------------------- well and fishing
+
+void Director::useWell() {
+    if (m_zoneKind != ZoneKind::Well || !m_econ.useBoost(m_zone)) return;
+    const BoostDef& d = m_econ.content().building(m_zone)->boost;
+    m_vfx.spawnOneShot("potion_mana", m_playerPos);
+    m_vfx.spawnOneShot("level_up", m_playerPos);
+    popup(m_playerPos + bm::Vec3{0, 2.6f, 0}, "Swift as the wind! " + std::to_string(static_cast<int>(d.seconds)) + "s", "gem");
+    sound("upgrade");
+    if (bm::GameObject* p = m_world.get(m_player)) {
+        if (auto* anim = p->getComponent<bm::AnimatorComponent>()) anim->setTrigger("cheer");
+    }
+    BM_LOG_INFO("well: boost x%.1f for %.0fs", d.speed, d.seconds);
+}
+
+void Director::updateBoost(float dt) {
+    const bool on = m_econ.speedMultiplier() > 1.f;
+    if (on) {
+        // Dust kicked up behind the running player: the boost reads without a HUD timer.
+        m_trailTimer -= dt;
+        bm::GameObject* p = m_world.get(m_player);
+        auto* cc = p ? p->getComponent<bm::CharacterControllerComponent>() : nullptr;
+        if (m_trailTimer <= 0.f && cc && cc->horizontalSpeed() > 1.f) {
+            m_trailTimer = 0.18f;
+            m_vfx.spawnOneShot("dust_puff", m_playerPos + bm::Vec3{0, 0.1f, 0});
+        }
+    } else if (m_boostWasOn) {
+        toast("The wind settles. The well refills soon.");
+    }
+    m_boostWasOn = on;
+}
+
+void Director::castLine() {
+    if (m_zoneKind != ZoneKind::Pier || m_fishPhase != FishPhase::Idle) return;
+    if (m_econ.bagFree() <= 0) {
+        popup(m_playerPos + bm::Vec3{0, 2.4f, 0}, "Bag full", "spend");
+        sound("error");
+        return;
+    }
+    m_fishSite = m_zone;
+    m_fishPhase = FishPhase::Waiting;
+    // A bite comes after a short, varying wait: anticipation, not a timer the player can count.
+    m_fishSeed = m_fishSeed * 6364136223846793005ull + 1442695040888963407ull;
+    m_fishTimer = 1.0f + static_cast<float>((m_fishSeed >> 33) % 1000) / 1000.f * 1.6f;
+    for (const Site& s : m_sites) {
+        if (s.id == m_fishSite) m_bobberPos = s.anchor + bm::Vec3{3.4f, -0.05f, 0.f};  // piers face the river (+x)
+    }
+    m_vfx.spawnOneShot("splash", m_bobberPos);
+    sound("drop", &m_bobberPos);
+    if (bm::GameObject* p = m_world.get(m_player)) {
+        if (auto* anim = p->getComponent<bm::AnimatorComponent>()) anim->setTrigger("cheer");
+    }
+}
+
+void Director::endFishing() {
+    m_fishPhase = FishPhase::Idle;
+    if (bm::GameObject* b = m_world.get(m_bobber)) m_world.transforms().setLocalPosition(b->transform(), {0, -50, 0});
+}
+
+void Director::updateFishing(float dt) {
+    if (m_fishPhase == FishPhase::Idle) return;
+    bm::GameObject* bob = m_world.get(m_bobber);
+    m_fishTimer -= dt;
+    if (m_fishPhase == FishPhase::Waiting) {
+        if (bob) {
+            const float t = m_fishTimer * 6.f;
+            m_world.transforms().setLocalPosition(bob->transform(), m_bobberPos + bm::Vec3{0, 0.05f * std::sin(t), 0});
+        }
+        if (m_fishTimer > 0.f) return;
+        // A bite: the bobber dips, a "!" pops, and the catch starts.
+        const BuildingDef* b = m_econ.content().building(m_fishSite);
+        m_fishSeed = m_fishSeed * 6364136223846793005ull + 1442695040888963407ull;
+        m_fishGame.start(m_econ.stat("rodZone") > 0.f ? m_econ.stat("rodZone") : 0.3f, b ? b->fishing.difficulty : 1.f, m_fishSeed);
+        m_fishPhase = FishPhase::Reeling;
+        popup(m_bobberPos + bm::Vec3{0, 1.6f, 0}, "!", "gem");
+        m_vfx.spawnOneShot("splash", m_bobberPos);
+        sound("pick", &m_bobberPos);
+        return;
+    }
+    // Reeling: the bobber tugs with the fish.
+    if (bob) {
+        const float tug = (m_fishGame.fish() - 0.5f) * 0.6f;
+        m_world.transforms().setLocalPosition(bob->transform(), m_bobberPos + bm::Vec3{-0.1f * std::sin(m_fishTimer * 23.f), -0.08f, tug});
+    }
+    switch (m_fishGame.update(dt, m_reelHeld)) {
+        case FishingGame::Result::Playing: break;
+        case FishingGame::Result::Caught: {
+            const BuildingDef* b = m_econ.content().building(m_fishSite);
+            const int n = m_econ.catchFish(m_fishSite);
+            m_vfx.spawnOneShot("splash", m_bobberPos);
+            m_vfx.spawnOneShot("coin_burst", m_playerPos + bm::Vec3{0, 1.2f, 0});
+            popup(m_playerPos + bm::Vec3{0, 2.4f, 0}, "+" + std::to_string(n) + " " + itemName(b ? b->fishing.item : "fish"));
+            sound("gem");
+            if (bm::GameObject* p = m_world.get(m_player)) {
+                if (auto* anim = p->getComponent<bm::AnimatorComponent>()) anim->setTrigger("cheer");
+            }
+            BM_LOG_INFO("fishing: caught %d", n);
+            endFishing();
+            break;
+        }
+        case FishingGame::Result::Lost:
+            m_vfx.spawnOneShot("splash", m_bobberPos);
+            popup(m_playerPos + bm::Vec3{0, 2.4f, 0}, "It got away!", "spend");
+            sound("error");
+            BM_LOG_INFO("fishing: lost one");
+            endFishing();
+            break;
+    }
+}
+
 // ---------------------------------------------------------------- actions from the HUD
 
 void Director::sell(const std::string& item) {
@@ -404,8 +568,30 @@ void Director::handleEvents() {
             case EconomyEvent::Kind::Gem: sound("gem"); break;
             case EconomyEvent::Kind::OrderFilled:
             case EconomyEvent::Kind::Upgraded: toast(e.text); break;
+            case EconomyEvent::Kind::LevelUp:
+                // A rest beat: banner, burst and a cheer; the gold is already in the wallet.
+                m_banners.push_back(e.text);
+                m_vfx.spawnOneShot("level_up", m_playerPos);
+                m_vfx.spawnOneShot("coin_burst", m_playerPos + bm::Vec3{0, 1.2f, 0});
+                popup(m_playerPos + bm::Vec3{0, 2.6f, 0}, "LEVEL " + e.id, "gem");
+                sound("upgrade");
+                if (bm::GameObject* p = m_world.get(m_player)) {
+                    if (auto* anim = p->getComponent<bm::AnimatorComponent>()) anim->setTrigger("cheer");
+                }
+                break;
         }
     }
+}
+
+float Director::walkDistance(bm::Vec3 from, bm::Vec3 to) const {
+    // Through the gap of each wall (river, ruins wall) the straight line would cross: a target across the river is
+    // as far as the walk over the bridge, not as the crow flies.
+    for (const Barrier& w : m_barriers) {
+        if (!crossesBarrier(from, to, w)) continue;
+        const bm::Vec3 gap{w.gapX, 0.f, w.gapZ};
+        return flatDistance(from, gap) + flatDistance(gap, to);
+    }
+    return flatDistance(from, to);
 }
 
 void Director::updateGuide() {
@@ -428,19 +614,53 @@ void Director::updateGuide() {
     };
     auto toNode = [&](const std::string& kind, bool goldenOnly) {
         float best = 1e9f;
+        bm::ObjectHandle pick;
+        float keepD = 1e9f;  // the node picked last frame, if it still qualifies
+        bm::Vec3 keepP{};
         for (const bm::ObjectHandle h : m_nodes) {
             bm::GameObject* o = m_world.get(h);
             auto* n = o ? o->getComponent<ResourceNodeComponent>() : nullptr;
             if (!n || n->charges <= 0 || (goldenOnly && !n->golden) || (!kind.empty() && n->kind() != kind)) continue;
             const bm::Vec3 p = m_world.transforms().worldPosition(o->transform());
-            if (flatDistance(p, m_playerPos) < best) {
-                best = flatDistance(p, m_playerPos);
+            if (locked(p)) continue;
+            const float d = walkDistance(m_playerPos, p);
+            if (h == m_guideNode) {
+                keepD = d;
+                keepP = p;
+            }
+            if (d < best) {
+                best = d;
                 m_guide = p;
+                pick = h;
             }
         }
+        // Stick with last frame's node unless another is clearly closer: two nodes at the same distance would
+        // otherwise swap every frame (the arrow flickers and a player heading for one is told to turn back).
+        if (keepD < best + kGuideStickiness) {
+            m_guide = keepP;
+            pick = m_guideNode;
+            best = keepD;
+        }
+        m_guideNode = pick;
         m_hasGuide = best < 1e9f;
         gathering = m_hasGuide;
         return m_hasGuide;
+    };
+    auto toChest = [&] {
+        float best = 1e9f;
+        for (const bm::ObjectHandle h : m_chests) {
+            bm::GameObject* o = m_world.get(h);
+            auto* ch = o ? o->getComponent<ChestComponent>() : nullptr;
+            if (!ch || ch->open) continue;
+            const bm::Vec3 p = m_world.transforms().worldPosition(o->transform());
+            if (locked(p)) continue;
+            if (flatDistance(p, m_playerPos) < best) {
+                best = flatDistance(p, m_playerPos);
+                m_guide = p;
+                m_hasGuide = true;
+            }
+        }
+        return best < 1e9f;
     };
     auto sellable = [&] {
         for (const auto& [item, n] : m_econ.state().bag)
@@ -460,8 +680,33 @@ void Director::updateGuide() {
         if (item == "gems") {
             m_guideHint = "Find golden trees and rocks";
             if (toNode("", true)) return true;
-            if (m_econ.ordersOpen() && toSite("board")) return true;
-            return toNode("tree", false);  // regrown nodes can come back golden
+            // An order that pays a gem: deliver it, or fetch what it asks for (never wait at the board idle).
+            for (const Order& o : m_econ.state().orders) {
+                if (o.item.empty() || o.gems <= 0) continue;
+                m_keep.insert(o.item);
+                if (m_econ.count(o.item) >= o.count) {
+                    m_guideHint = "Deliver the gem order";
+                    return toSite("board");
+                }
+                if (depth < 3 && self(self, o.item, depth + 1)) {
+                    m_guideHint = "Gem order: " + itemName(o.item) + " " + std::to_string(m_econ.count(o.item)) + "/" +
+                                  std::to_string(o.count);
+                    return true;
+                }
+            }
+            if (toChest()) {
+                m_guideHint = "Open treasure chests for gems";
+                return true;
+            }
+            m_guideHint = "Chop trees: they can regrow golden";
+            return toNode("tree", false);
+        }
+        // Fish come from a pier, one cast at a time.
+        for (const BuildingDef& b : c.buildings) {
+            if (b.function == FunctionType::Fishing && b.fishing.item == item && m_econ.isBuilt(b.id) && m_econ.bagFree() > 0) {
+                m_guideHint = "Cast a line at the " + b.name;
+                return toSite(b.id);
+            }
         }
         for (const auto& [kind, def] : c.nodes) {
             if (def.item == item && kind != "oldstone" && m_econ.bagFree() > 0 && toNode(kind, false)) {
@@ -518,6 +763,7 @@ void Director::updateGuide() {
             case QuestType::Upgrade: {
                 bool affordable = false;
                 for (const UpgradeDef& u : c.upgrades) {
+                    if (!q->key.empty() && u.id != q->key) continue;  // the goal names one upgrade
                     const auto cost = m_econ.upgradeVisible(u.id) ? m_econ.upgradeCost(u.id) : std::nullopt;
                     affordable = affordable || (cost && m_econ.canAfford(*cost));
                 }
@@ -542,22 +788,15 @@ void Director::updateGuide() {
             case QuestType::Gather:
                 m_keep.insert(q->key);
                 if (q->target.rfind("node:", 0) == 0) toNode(q->target.substr(5), false);
+                else supply(supply, q->key, 0);
                 break;
-            case QuestType::Chest: {
-                float best = 1e9f;
-                for (const bm::ObjectHandle h : m_chests) {
-                    bm::GameObject* o = m_world.get(h);
-                    auto* ch = o ? o->getComponent<ChestComponent>() : nullptr;
-                    if (!ch || ch->open) continue;
-                    const bm::Vec3 p = m_world.transforms().worldPosition(o->transform());
-                    if (flatDistance(p, m_playerPos) < best) {
-                        best = flatDistance(p, m_playerPos);
-                        m_guide = p;
-                        m_hasGuide = true;
-                    }
-                }
+            case QuestType::Chest:
+                toChest();
                 break;
-            }
+            case QuestType::Use:
+                if (const BuildingDef* ub = c.building(q->key)) m_guideHint = "Use the " + ub->name;
+                toSite(q->key);
+                break;
         }
         if (!m_hasGuide && q->target.rfind("site:", 0) == 0) toSite(q->target.substr(5));
     }
@@ -572,6 +811,32 @@ void Director::updateGuide() {
         m_world.transforms().setLocalPosition(mk->transform(), m_hasGuide ? m_guide : bm::Vec3{0, -50, 0});
         if (!m_vfx.isAlive(m_markerFx)) m_markerFx = m_vfx.spawnAttached("staff_glint", m_marker, {0, 2.6f, 0}, true);
     }
+}
+
+bool Director::locked(bm::Vec3 p) const {
+    for (const Region& r : m_regions) {
+        if (p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1 && !m_econ.isBuilt(r.building)) return true;
+    }
+    return false;
+}
+
+std::vector<OpenSite> Director::openSites(float range) const {
+    std::vector<OpenSite> out;
+    for (const Site& s : m_sites) {
+        if (s.shown == Shown::Scaffold && flatDistance(s.anchor, m_playerPos) < range) out.push_back({s.id, s.anchor});
+    }
+    std::sort(out.begin(), out.end(), [&](const OpenSite& a, const OpenSite& b) {
+        return flatDistance(a.anchor, m_playerPos) < flatDistance(b.anchor, m_playerPos);
+    });
+    return out;
+}
+
+bm::Vec3 Director::cameraOffset() const {
+    if (m_lookTime <= 0.f) return {};
+    bm::Vec3 d = m_lookAt - m_playerPos;
+    d.y = 0.f;
+    const float len = std::hypot(d.x, d.z);
+    return len > kLookMaxReach ? d * (kLookMaxReach / len) : d;
 }
 
 bool Director::guide(bm::Vec3& target) const {
@@ -618,7 +883,10 @@ void Director::update(float dt) {
     bm::GameObject* p = m_world.get(m_player);
     if (!p) return;
     m_playerPos = m_world.transforms().worldPosition(p->transform());
-    if (auto* pc = p->getComponent<PlayerControllerComponent>()) pc->setSpeed(m_econ.stat("moveSpeed"));
+    if (auto* pc = p->getComponent<PlayerControllerComponent>()) {
+        pc->setSpeed(m_econ.stat("moveSpeed") * m_econ.speedMultiplier());
+        pc->setFrozen(m_fishPhase != FishPhase::Idle);
+    }
     m_econ.advance(dt);
     if (m_nodesDirty) collectNodes();
     syncSites(true);
@@ -626,8 +894,11 @@ void Director::update(float dt) {
     updateZone(dt);
     updateHarvest(dt);
     updateChests(dt);
+    updateFishing(dt);
+    updateBoost(dt);
     handleEvents();
     updateGuide();
+    m_lookTime = std::max(0.f, m_lookTime - dt);
     for (Popup& pp : m_popups) pp.age += dt;
     std::erase_if(m_popups, [](const Popup& pp) { return pp.age > kPopupLife; });
 }

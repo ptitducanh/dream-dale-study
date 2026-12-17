@@ -4,8 +4,9 @@
 </head>
 <body>
 <div id="wallet">
+    <div class="stat lvrow"><span id="level" class="label lv">Lv 1</span><progress id="xp_bar" value="0.000"/><span id="xp_text" class="small">0/60</span></div>
     <div class="stat"><span class="icon gold"></span><span id="gold" class="num">0</span></div>
-    <div class="stat"><span class="icon gem"></span><span id="gems" class="num">0</span></div>
+    <div id="gem_stat" class="stat"><span class="icon gem"></span><span id="gems" class="num">0</span></div>
     <div class="stat bagrow"><span class="label">Bag</span><progress id="bag_bar" value="0.000"/><span id="bag_text" class="small">0/20</span></div>
     <div id="bag_items" class="small"></div>
 </div>
@@ -18,6 +19,11 @@
 </div>
 
 <img id="guide_arrow" src="arrow.png"/>
+
+<div id="lbl_0" class="sitelbl"><div id="lbl_0_name" class="ln"></div><div id="lbl_0_cost" class="lc"></div></div>
+<div id="lbl_1" class="sitelbl"><div id="lbl_1_name" class="ln"></div><div id="lbl_1_cost" class="lc"></div></div>
+<div id="lbl_2" class="sitelbl"><div id="lbl_2_name" class="ln"></div><div id="lbl_2_cost" class="lc"></div></div>
+<div id="lbl_3" class="sitelbl"><div id="lbl_3_name" class="ln"></div><div id="lbl_3_cost" class="lc"></div></div>
 
 <div id="pop_0" class="pop"></div><div id="pop_1" class="pop"></div><div id="pop_2" class="pop"></div>
 <div id="pop_3" class="pop"></div><div id="pop_4" class="pop"></div><div id="pop_5" class="pop"></div>
@@ -34,6 +40,13 @@
     <div id="row_4" class="row"><span id="row_4_label" class="rl"></span><span id="row_4_value" class="rv"></span><div id="row_4_btn" class="btn"></div></div>
     <div id="row_5" class="row"><span id="row_5_label" class="rl"></span><span id="row_5_value" class="rv"></span><div id="row_5_btn" class="btn"></div></div>
 </div>
+
+<div id="fishing">
+    <div id="fish_tip">HOLD to reel</div>
+    <div id="fish_track"><div id="fish_zone"></div><div id="fish_icon"></div></div>
+    <div id="fish_meter"><div id="fish_fill"></div></div>
+</div>
+<div id="boost">Swift 60s</div>
 
 <div id="toast"></div>
 <div id="banner"></div>

@@ -50,7 +50,7 @@ namespace {
 constexpr float kAutosaveSeconds = 20.f;
 constexpr float kAutoplayStep = 1.f / 30.f;
 // A portrait screen sees far less ground across: pull the camera back so the village still reads.
-constexpr float kPortraitCameraPullback = 1.6f;
+constexpr float kPortraitCameraPullback = 2.4f;
 
 double nowSeconds() {
     return std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
@@ -184,6 +184,8 @@ public:
         const float dt = m_autopilot ? kAutoplayStep : frameDt;
         input().setKeyboardBlocked(m_ui->wantsKeyboard());
         input().setPointerBlocked(m_ui->wantsPointer() || (m_hud && m_hud->wantsPointer()));
+        // The catch mini-game reels while a finger is down anywhere or Space/E/Enter is held.
+        m_director->setReelHeld(input().isDown(m_confirm) || input().pointer().down);
         if (m_autopilot) m_autopilot->update(dt);
         fitCameraToScreen();
         m_director->update(dt);
@@ -280,9 +282,15 @@ private:
         bm::GameObject* o = m_world->get(m_world->findObject("camera"));
         auto* follow = o ? o->getComponent<bm::FollowCameraComponent>() : nullptr;
         if (!follow) return;
-        if (m_baseCameraDistance <= 0.f) m_baseCameraDistance = follow->distance;
+        if (m_baseCameraDistance <= 0.f) {
+            m_baseCameraDistance = follow->distance;
+            m_baseCameraOffset = follow->targetOffset;
+        }
         const bm::Extent px = window().pixelSize();
         follow->distance = m_baseCameraDistance * (px.width < px.height ? kPortraitCameraPullback : 1.f);
+        // A newly opened area gets a short glance; the follow camera's easing makes it a pan.
+        const bm::Vec3 look = m_director ? m_director->cameraOffset() : bm::Vec3{};
+        follow->targetOffset = {m_baseCameraOffset.x + look.x, m_baseCameraOffset.y, m_baseCameraOffset.z + look.z};
     }
 
     // Runs the economy for the time the game was closed and describes what piled up.
@@ -310,6 +318,8 @@ private:
         const bm::Vec3 p = m_director ? m_director->playerPos() : bm::Vec3{};
         m_save.playerX = p.x;
         m_save.playerZ = p.z;
+        const hv::QuestDef* q = m_econ->currentQuest();
+        m_save.questId = q ? q->id : "done";
         const std::string text = hv::serializeSave(m_save);
         std::error_code ec;
         std::filesystem::create_directories(m_savePath.parent_path(), ec);
@@ -344,6 +354,7 @@ private:
     std::string m_awayText;
     float m_dpOverride = 0.f;  // --dp
     float m_baseCameraDistance = 0.f;  // the scene's FollowCamera distance (landscape)
+    bm::Vec3 m_baseCameraOffset{};      // the scene's FollowCamera target offset
     bm::ComponentRegistry m_registry;
     std::unique_ptr<bm::World> m_world;
     std::unique_ptr<bm::SceneRenderer> m_sceneRenderer;

@@ -38,13 +38,27 @@ struct RecipeDef {
     int outputCap = 10;  // finished units it holds before it stalls
 };
 
-enum class FunctionType { None, Market, Unlock, Processor, Workshop, Worker, Orders, Nodes, Milestone };
+enum class FunctionType { None, Market, Unlock, Processor, Workshop, Worker, Orders, Nodes, Milestone, Boost, Fishing };
 
 struct WorkerDef {
     std::string item;
     int amount = 1;
     float interval = 10.f;
     int capacity = 10;
+};
+
+// A building the player uses for a timed boost (the Wishing Well): faster walking for a while, then a cooldown.
+struct BoostDef {
+    float seconds = 60.f;   // how long the boost lasts
+    float speed = 1.8f;     // walk speed multiplier while it lasts
+    float cooldown = 90.f;  // seconds from the end of one boost until the next can start
+};
+
+// A fishing spot: a cast starts the catch mini-game (sim/fishing.h); a win puts `amount` of `item` in the bag.
+struct FishingDef {
+    std::string item;
+    int amount = 1;
+    float difficulty = 1.f;  // fish speed and how often it darts
 };
 
 struct BuildingDef {
@@ -54,9 +68,11 @@ struct BuildingDef {
     FunctionType function = FunctionType::None;
     std::string recipe;  // Processor
     WorkerDef worker;    // Worker
+    BoostDef boost;      // Boost
+    FishingDef fishing;  // Fishing
 };
 
-enum class QuestType { Gather, Build, Sell, Craft, Upgrade, Order, Have, Chest };
+enum class QuestType { Gather, Build, Sell, Craft, Upgrade, Order, Have, Chest, Use };  // Use: key = building
 
 struct QuestDef {
     std::string id, text;
@@ -94,6 +110,22 @@ struct ChestDef {
     float respawn = 60.f;
 };
 
+// Player level: every action pays XP, and the level rises at fixed totals. A level-up pays gold (per level reached)
+// so the meter always has a reward ahead. Dreamdale levels every 2-5 min early, 10+ min later (docs/pacing-study.md).
+struct LevelsDef {
+    std::vector<int> xp;  // total XP that reaches level 2, 3, ...; empty = no levels
+    int harvest = 1;      // per unit gathered
+    int craft = 1;        // per unit collected from a station
+    int build = 20;       // per building finished
+    int quest = 10;       // per goal completed
+    int upgrade = 10;     // per upgrade bought
+    int order = 15;       // per order filled
+    int chest = 10;       // per chest opened
+    int fish = 5;         // per fish caught (on top of nothing: a catch takes skill, not walking)
+    int use = 5;          // per boost used
+    int goldPerLevel = 10;  // a level-up to level N pays N * goldPerLevel
+};
+
 struct Content {
     int startBag = 20;
     Bag startWallet;
@@ -108,6 +140,7 @@ struct Content {
     OrdersDef orders;
     ChestDef chests;
     double offlineMaxSeconds = 8 * 3600.0;
+    LevelsDef levels;
 
     const ItemDef* item(std::string_view id) const;
     const NodeDef* node(std::string_view id) const;

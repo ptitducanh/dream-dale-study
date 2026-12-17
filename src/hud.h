@@ -42,7 +42,9 @@ private:
     void updatePanel(const Director& d, const Economy& e);
     void updateArrow(const Director& d, const bm::Mat4& viewProj, int w, int h, float dp);
     void updatePopups(const Director& d, const bm::Mat4& viewProj, int w, int h);
+    void updateSiteLabels(const Director& d, const Economy& e, const bm::Mat4& viewProj, int w, int h);
     void updateMessages(Director& d, float dt);
+    void updateFishing(const Director& d, const Economy& e);
     void act(Director& d, const std::string& clicked);
     void setRow(int i, const std::string& label, const std::string& value, const std::string& button, bool enabled,
                 const std::string& key, bool done = false);

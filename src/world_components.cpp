@@ -100,7 +100,7 @@ void WorkerNpcComponent::onUpdate(float dt) {
 void PlayerControllerComponent::onUpdate(float /*dt*/) {
     bm::GameObject* self = world()->get(owner());
     if (!self) return;
-    const bm::Vec2 move = m_override ? m_overrideMove : m_input.axis2(m_move);
+    const bm::Vec2 move = m_frozen ? bm::Vec2{} : (m_override ? m_overrideMove : m_input.axis2(m_move));
     const bm::Vec3 velocity{move.x * m_speed, 0.f, move.y * m_speed};
     auto* controller = self->getComponent<bm::CharacterControllerComponent>();
     if (controller) controller->setVelocity(velocity);

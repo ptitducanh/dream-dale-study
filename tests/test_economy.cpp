@@ -3,6 +3,7 @@
 
 #include "doctest/doctest.h"
 #include "economy.h"
+#include "fishing.h"
 #include "save.h"
 
 using namespace hv;
@@ -240,6 +241,80 @@ TEST_CASE("save round trip keeps the economy and rejects bad files") {
     CHECK_FALSE(parseSave(R"({"format":"hearthvale-save","version":1,"player":[0,0],"quest":"x"})", c));
 }
 
+TEST_CASE("a version 1 save moves onto the staged chain and opens the plots it already passed") {
+    std::ifstream file(HV_CONTENT_FILE);
+    REQUIRE(file.good());
+    std::stringstream ss;
+    ss << file.rdbuf();
+    const auto c = parseContent(ss.str());
+    REQUIRE(c.has_value());
+    auto indexOf = [&](const char* id) {
+        for (size_t i = 0; i < c->quests.size(); ++i)
+            if (c->quests[i].id == id) return static_cast<int>(i);
+        return -1;
+    };
+    // Version 1 goal 8 (index 7) was the workshop; the lumber mill and bridge were built.
+    std::string why;
+    const auto old = parseSave(R"({"format":"hearthvale-save","version":1,"player":[0,0],"quest":7,
+                                   "built":["market","bridge","lumbermill"]})", *c, &why);
+    REQUIRE_MESSAGE(old.has_value(), why);
+    CHECK(old->state.quest == indexOf("q_workshop"));
+    CHECK(old->state.built.count("north_path") == 1);
+    CHECK(old->state.built.count("west_woods") == 0);
+    // Further on: the hut was built, so its west woods plot is open too, and the next goal keeps its meaning.
+    const auto later = parseSave(R"({"format":"hearthvale-save","version":1,"player":[0,0],"quest":10,
+                                     "built":["market","bridge","lumbermill","workshop","hut"]})", *c, &why);
+    REQUIRE_MESSAGE(later.has_value(), why);
+    CHECK(later->state.quest == indexOf("q_board"));
+    CHECK(later->state.built.count("west_woods") == 1);
+    CHECK(later->state.built.count("fields") == 0);
+    // A finished version 1 chain stays finished.
+    const auto done = parseSave(R"({"format":"hearthvale-save","version":1,"player":[0,0],"quest":20})", *c, &why);
+    REQUIRE_MESSAGE(done.has_value(), why);
+    CHECK(done->state.quest == static_cast<int>(c->quests.size()));
+}
+
+TEST_CASE("XP from actions raises the level and pays gold per level reached") {
+    std::string json = kContent;
+    json.insert(json.rfind('}'), R"(, "levels": {"xp": [6, 30], "gain": {"harvest": 1, "build": 20, "quest": 0}, "goldPerLevel": 10})");
+    std::string err;
+    const auto c = parseContent(json, &err);
+    REQUIRE_MESSAGE(c.has_value(), err);
+    GameState s = Economy::newGame(*c);
+    Economy e(*c, s);
+    CHECK(e.level() == 1);
+    CHECK(e.levelXpNext() == 6);
+    e.harvest("tree", false, false);  // 2 wood: 2 XP
+    e.harvest("tree", false, false);
+    e.harvest("tree", false, false);  // 6 XP: level 2, +20 gold (2 x 10) on top of the q1 reward
+    CHECK(s.xp == 6);
+    CHECK(e.level() == 2);
+    CHECK(e.levelXpStart() == 6);
+    CHECK(e.levelXpNext() == 30);
+    bool levelEvent = false;
+    for (const auto& ev : e.takeEvents()) levelEvent = levelEvent || ev.kind == EconomyEvent::Kind::LevelUp;
+    CHECK(levelEvent);
+    CHECK(e.count("gold") == 3 + 20);
+    // Past the last total the level stops and the bar reads full.
+    s.xp = 1000;
+    CHECK(e.level() == 3);
+    CHECK(e.levelXpNext() == e.levelXpStart());
+}
+
+TEST_CASE("a save restores the goal by id even when goals were added before it") {
+    const Content c = content();
+    SaveFile f;
+    f.state = Economy::newGame(c);
+    f.state.quest = 0;          // a stale index...
+    f.questId = "q3";           // ...but the id names the third goal
+    f.state.xp = 42;
+    std::string why;
+    const auto back = parseSave(serializeSave(f), c, &why);
+    REQUIRE_MESSAGE(back.has_value(), why);
+    CHECK(back->state.quest == 2);
+    CHECK(back->state.xp == 42);
+}
+
 TEST_CASE("offline time is capped and ignores a clock that went backwards") {
     CHECK(offlineSeconds(1000.0, 1600.0, 3600.0) == doctest::Approx(600.0));
     CHECK(offlineSeconds(1000.0, 900.0, 3600.0) == 0.0);
@@ -255,4 +330,90 @@ TEST_CASE("a chest pays gold and counts toward a chest quest") {
     CHECK(r.gold == 10);
     CHECK(e.count("gold") == 10);
     CHECK(s.chestsOpened == 1);
+}
+
+namespace {
+Content shipped() {
+    std::ifstream f(HV_CONTENT_FILE);
+    std::stringstream ss;
+    ss << f.rdbuf();
+    std::string err;
+    auto c = parseContent(ss.str(), &err);
+    REQUIRE_MESSAGE(c.has_value(), err);
+    return *c;
+}
+}  // namespace
+
+TEST_CASE("the catch mini-game: tracking the fish catches it, never holding loses it") {
+    int caught = 0;
+    for (uint64_t seed = 1; seed <= 40; ++seed) {
+        FishingGame g;
+        g.start(0.3f, 1.f, seed);
+        float t = 0.f;
+        while (g.result() == FishingGame::Result::Playing && t < 60.f) {
+            g.update(1.f / 30.f, g.fish() > g.zoneBottom() + g.zoneSize() * 0.45f);
+            t += 1.f / 30.f;
+        }
+        if (g.result() == FishingGame::Result::Caught) {
+            ++caught;
+            CHECK(t >= 2.5f);  // never instant: (1 - start) / fill rate is the floor
+        }
+        CHECK(t < 60.f);  // every round ends
+    }
+    CHECK(caught >= 30);  // a simple strategy wins most rounds: the game is a rest beat, not a wall
+
+    FishingGame idle;
+    idle.start(0.3f, 1.f, 7);
+    float t = 0.f;
+    while (idle.result() == FishingGame::Result::Playing && t < 60.f) {
+        idle.update(1.f / 30.f, false);
+        t += 1.f / 30.f;
+    }
+    CHECK(idle.result() != FishingGame::Result::Playing);
+    CHECK(idle.zoneBottom() == 0.f);  // the zone sank and stopped at the bottom
+}
+
+TEST_CASE("the wishing well boosts speed for a while, then needs to refill") {
+    const Content c = shipped();
+    GameState s = Economy::newGame(c);
+    Economy e(c, s);
+    CHECK_FALSE(e.useBoost("well"));  // not built
+    s.built.insert("well");
+    CHECK(e.boostReady("well"));
+    CHECK(e.useBoost("well"));
+    const BoostDef& d = c.building("well")->boost;
+    CHECK(e.speedMultiplier() == doctest::Approx(d.speed));
+    CHECK_FALSE(e.useBoost("well"));  // already running
+    e.advance(d.seconds + 1.0);
+    CHECK(e.speedMultiplier() == 1.f);
+    CHECK_FALSE(e.boostReady("well"));  // refilling
+    e.advance(d.cooldown);
+    CHECK(e.boostReady("well"));
+}
+
+TEST_CASE("a caught fish fills the bag, counts for the goal and survives a save") {
+    const Content c = shipped();
+    GameState s = Economy::newGame(c);
+    Economy e(c, s);
+    CHECK(e.catchFish("pier") == 0);  // no pier yet
+    s.built.insert("pier");
+    int fishGoal = -1;
+    for (size_t i = 0; i < c.quests.size(); ++i) {
+        if (c.quests[i].id == "q_fish") fishGoal = static_cast<int>(i);
+    }
+    REQUIRE(fishGoal >= 0);
+    s.quest = fishGoal;
+    s.questProgress = 0;
+    CHECK(e.catchFish("pier") == 1);
+    CHECK(e.count("fish") == 1);
+    CHECK(e.questProgress() == 1);
+    s.boostLeft = 12.f;
+    s.boostSpeed = 1.8f;
+    SaveFile f;
+    f.state = s;
+    std::string why;
+    const auto back = parseSave(serializeSave(f), c, &why);
+    REQUIRE_MESSAGE(back.has_value(), why);
+    CHECK(back->state.fishCaught == 1);
+    CHECK(back->state.boostLeft == doctest::Approx(12.f));
 }

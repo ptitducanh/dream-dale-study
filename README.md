@@ -4,7 +4,7 @@ A village-restoration idle-adventure built on `bm-engine` with KayKit art. You a
 trees, mine rocks and harvest wheat, carry them in a bag, sell at the market and pay building sites piece by piece.
 Built buildings work for you (lumber mill and windmill turn raw goods into planks and flour, the hut and quarry camp
 gather on their own, the order board asks for deliveries), which earns gold for upgrades and the next building.
-Twenty goals lead from an empty clearing to the Town Hall. It follows the genre loop from the research paper
+Thirty goals lead from an empty clearing to the Town Hall (about 27 minutes for the autoplay bot). Locked land sits under cloud and is bought with gold; the Wishing Well gives a minute of speed, and the Fishing Pier has a hold-to-reel catch mini-game. Every action earns XP; the player level and XP bar sit under the wallet, and each level pays gold. The pacing reasons are in `docs/pacing-study.md`. It follows the genre loop from the research paper
 (`Dreamdale Research.html`, ch. 20-24) as an original game, not a copy of Dreamdale.
 
 ## Core loop
@@ -13,6 +13,15 @@ gather (bag fills) -> sell or pay a site -> building appears and starts producin
 crew) -> next goal. Kept tight by: one clear goal at a time with a guide arrow and a glint on the target, constant
 feedback (popups, sounds, effects), golden nodes with gems, timed orders, chests in the ruins, stations that keep
 working while you are away (offline catch-up, up to 8 h, shown on return), and autosave.
+
+## World stages
+
+The valley opens in stages so a new player is never lost (`docs/world-size-study.md`). The first clearing is about
+two phone screens: the river to the east, the ruins wall to the south, hedges west and north, with the starter trees
+a few seconds from the market. Paying a plot in a hedge opens the next area, the same way the bridge and gate do:
+bridge (quarry) -> North Path (workshop, hut grounds) -> West Woods (deep forest) -> North Fields (farm, windmill,
+hill, north quarry) -> Old Gate (ruins). Sites waiting for payment show a price label, the camera glances at each
+newly opened area, and the guide never points into an area that is still closed.
 
 ## Controls
 
@@ -80,7 +89,10 @@ offline catch-up when it comes back. Back quits (after saving).
 - New item, node, recipe, building, quest or upgrade: edit `assets/data/content.json`. The parser rejects unknown
   references at startup with a clear error, and `hv_tests` checks the shipped file.
 - New building: add it to `content.json` (cost, `requires`, `function`), place its site in `SITES` and its parts in
-  `build_visuals()` in `tools/gen_world.py`, then regenerate: `py -3 -I -X utf8 tools/gen_world.py`.
+  `build_visuals()` in `tools/gen_world.py`, then regenerate: `py -3 -I -X utf8 tools/gen_world.py` (on macOS:
+  `BM_ENGINE_DIR=<engine checkout> python3 -I -X utf8 tools/gen_world.py`).
+- New stage: add a hedge line to `HEDGES`, its area to `REGIONS` and an `unlock` building whose visuals remove the
+  hedge (`plot()` in `build_visuals()`).
 - New mechanic: add the rule to `Economy` (with a test), show it in `Director`, and add a quest type if the chain
   should teach it.
 

@@ -50,11 +50,16 @@ struct GameState {
     int ordersFilled = 0;
     int chestsOpened = 0;
     int goldEarned = 0;
+    int xp = 0;  // total player XP; the level follows from Content::levels
+    float boostLeft = 0.f;      // seconds of Wishing Well speed left
+    float boostCooldown = 0.f;  // seconds until the well can be used again
+    float boostSpeed = 1.f;     // multiplier of the running boost
+    int fishCaught = 0;
 };
 
 // Things the game layer may want to celebrate; drained with Economy::takeEvents().
 struct EconomyEvent {
-    enum class Kind { QuestDone, QuestStarted, Built, Gem, OrderFilled, Upgraded, ChainDone } kind;
+    enum class Kind { QuestDone, QuestStarted, Built, Gem, OrderFilled, Upgraded, ChainDone, LevelUp } kind;
     std::string id;    // quest, building, upgrade or item id
     std::string text;  // ready-to-show line
 };
@@ -127,6 +132,21 @@ public:
     // ---- treasure ----
     ChestResult openChest();
 
+    // ---- boost (Wishing Well) ----
+    bool boostReady(const std::string& building) const;  // built, a Boost building, cooldown over
+    bool useBoost(const std::string& building);           // starts the boost; false when not ready
+    float speedMultiplier() const { return m_state.boostLeft > 0.f ? m_state.boostSpeed : 1.f; }
+
+    // ---- fishing ----
+    // A won catch at `building` (a Fishing building): its fish go in the bag (as far as it has room). Returns the
+    // units added; 0 when the bag is full.
+    int catchFish(const std::string& building);
+
+    // ---- player level ----
+    int level() const;          // 1 + the number of XP totals reached
+    int levelXpStart() const;   // total XP where the current level began
+    int levelXpNext() const;    // total XP for the next level; levelXpStart() at the top level
+
     // ---- quests ----
     const QuestDef* currentQuest() const;
     int questProgress() const;  // live count for Have and Build, stored count for the rest
@@ -145,6 +165,7 @@ private:
 
     void addToBag(const std::string& item, int amount);
     void addReward(const Bag& reward);
+    void addXp(int amount);  // raises the level (with its gold and event) as totals are crossed
     void completeBuilding(const BuildingDef& b);
     void questEvent(QuestType type, const std::string& key, int amount);
     void checkQuest();  // completes the current quest (and any that are already satisfied) and starts the next

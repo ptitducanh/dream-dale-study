@@ -186,7 +186,61 @@
    "removes": [
     "block_bridge",
     "block_bridge_post_a",
-    "block_bridge_post_b"
+    "block_bridge_post_b",
+    "cloud_bridge_0",
+    "cloud_bridge_1",
+    "cloud_bridge_2",
+    "cloud_bridge_3",
+    "cloud_bridge_4",
+    "cloud_bridge_5",
+    "cloud_bridge_6",
+    "cloud_bridge_7",
+    "cloud_bridge_8",
+    "cloud_bridge_9",
+    "cloud_bridge_10",
+    "cloud_bridge_11",
+    "cloud_bridge_12",
+    "cloud_bridge_13",
+    "cloud_bridge_14",
+    "cloud_bridge_15",
+    "cloud_bridge_16",
+    "cloud_bridge_17",
+    "cloud_bridge_18",
+    "cloud_bridge_19",
+    "cloud_bridge_20",
+    "cloud_bridge_21",
+    "cloud_bridge_22",
+    "cloud_bridge_23",
+    "cloud_bridge_24",
+    "cloud_bridge_25",
+    "cloud_bridge_26",
+    "cloud_bridge_27",
+    "cloud_bridge_28",
+    "cloud_bridge_29",
+    "cloud_bridge_30",
+    "cloud_bridge_31",
+    "cloud_bridge_32",
+    "cloud_bridge_33",
+    "cloud_bridge_34",
+    "cloud_bridge_35",
+    "cloud_bridge_36",
+    "cloud_bridge_37",
+    "cloud_bridge_38",
+    "cloud_bridge_39",
+    "cloud_bridge_40",
+    "cloud_bridge_41",
+    "cloud_bridge_42",
+    "cloud_bridge_43",
+    "cloud_bridge_44",
+    "cloud_bridge_45",
+    "cloud_bridge_46",
+    "cloud_bridge_47",
+    "cloud_bridge_48",
+    "cloud_bridge_49"
+   ],
+   "look": [
+    27.0,
+    -2.0
    ]
   },
   "lumbermill": {
@@ -432,6 +486,65 @@
    "radius": 3.4,
    "parts": [
     {
+     "name": "table",
+     "position": [
+      0,
+      0.0,
+      0.6
+     ],
+     "scale": [
+      1.6,
+      1.6,
+      1.6
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/table_small.gltf"
+      }
+     }
+    },
+    {
+     "name": "crates",
+     "position": [
+      1.8,
+      0.0,
+      1.2
+     ],
+     "rotation": [
+      0,
+      20,
+      0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/crates_stacked.gltf"
+      }
+     }
+    },
+    {
+     "name": "banner",
+     "position": [
+      0,
+      -0.4,
+      -0.4
+     ],
+     "scale": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/banner_red.gltf"
+      }
+     }
+    }
+   ]
+  },
+  "well": {
+   "radius": 3.0,
+   "parts": [
+    {
      "name": "well",
      "position": [
       0,
@@ -463,11 +576,160 @@
      }
     },
     {
-     "name": "banner",
+     "name": "candle_a",
      "position": [
-      0,
-      -0.4,
-      -0.4
+      -1.6,
+      0.0,
+      -0.6
+     ],
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/candle_lit.gltf"
+      }
+     }
+    },
+    {
+     "name": "candle_b",
+     "position": [
+      1.6,
+      0.0,
+      -0.6
+     ],
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/candle_lit.gltf"
+      }
+     }
+    },
+    {
+     "name": "potion",
+     "position": [
+      1.3,
+      0.0,
+      1.6
+     ],
+     "scale": [
+      1.2,
+      1.2,
+      1.2
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/bottle_blue.gltf"
+      }
+     }
+    }
+   ]
+  },
+  "pier": {
+   "radius": 2.6,
+   "parts": [
+    {
+     "name": "deck",
+     "position": [
+      2.3,
+      0.05,
+      0
+     ],
+     "scale": [
+      3.8,
+      0.22,
+      1.7
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/shapes/cube_brown.gltf"
+      }
+     }
+    },
+    {
+     "name": "post_0",
+     "position": [
+      1.0,
+      -0.8,
+      -0.8
+     ],
+     "scale": [
+      0.22,
+      1.1,
+      0.22
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/shapes/cylinder_brown.gltf"
+      }
+     }
+    },
+    {
+     "name": "post_1",
+     "position": [
+      1.0,
+      -0.8,
+      0.8
+     ],
+     "scale": [
+      0.22,
+      1.1,
+      0.22
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/shapes/cylinder_brown.gltf"
+      }
+     }
+    },
+    {
+     "name": "post_2",
+     "position": [
+      3.9,
+      -0.8,
+      -0.8
+     ],
+     "scale": [
+      0.22,
+      1.1,
+      0.22
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/shapes/cylinder_brown.gltf"
+      }
+     }
+    },
+    {
+     "name": "post_3",
+     "position": [
+      3.9,
+      -0.8,
+      0.8
+     ],
+     "scale": [
+      0.22,
+      1.1,
+      0.22
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/shapes/cylinder_brown.gltf"
+      }
+     }
+    },
+    {
+     "name": "barrel",
+     "position": [
+      -0.6,
+      0.0,
+      1.4
      ],
      "scale": [
       0.7,
@@ -476,7 +738,30 @@
      ],
      "components": {
       "MeshRenderer": {
-       "model": "models/kaykit/dungeon/banner_red.gltf"
+       "model": "models/kaykit/dungeon/barrel_small.gltf"
+      }
+     }
+    },
+    {
+     "name": "crate",
+     "position": [
+      -0.9,
+      0.0,
+      -1.3
+     ],
+     "rotation": [
+      0,
+      25,
+      0
+     ],
+     "scale": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/box_small.gltf"
       }
      }
     }
@@ -788,7 +1073,129 @@
     "block_gate",
     "block_gate_pile_0",
     "block_gate_pile_1",
-    "block_gate_pile_2"
+    "block_gate_pile_2",
+    "hedge_east_s_wall",
+    "hedge_east_s_0",
+    "hedge_east_s_1",
+    "hedge_east_s_2",
+    "hedge_east_s_3",
+    "hedge_east_s_4",
+    "hedge_east_s_5",
+    "hedge_east_s_6",
+    "hedge_east_s_7",
+    "hedge_east_s_8",
+    "hedge_east_s_9",
+    "hedge_east_s_10",
+    "hedge_east_s_11",
+    "hedge_east_s_12",
+    "hedge_east_s_13",
+    "cloud_gate_0",
+    "cloud_gate_1",
+    "cloud_gate_2",
+    "cloud_gate_3",
+    "cloud_gate_4",
+    "cloud_gate_5",
+    "cloud_gate_6",
+    "cloud_gate_7",
+    "cloud_gate_8",
+    "cloud_gate_9",
+    "cloud_gate_10",
+    "cloud_gate_11",
+    "cloud_gate_12",
+    "cloud_gate_13",
+    "cloud_gate_14",
+    "cloud_gate_15",
+    "cloud_gate_16",
+    "cloud_gate_17",
+    "cloud_gate_18",
+    "cloud_gate_19",
+    "cloud_gate_20",
+    "cloud_gate_21",
+    "cloud_gate_22",
+    "cloud_gate_23",
+    "cloud_gate_24",
+    "cloud_gate_25",
+    "cloud_gate_26",
+    "cloud_gate_27",
+    "cloud_gate_28",
+    "cloud_gate_29",
+    "cloud_gate_30",
+    "cloud_gate_31",
+    "cloud_gate_32",
+    "cloud_gate_33",
+    "cloud_gate_34",
+    "cloud_gate_35",
+    "cloud_gate_36",
+    "cloud_gate_37",
+    "cloud_gate_38",
+    "cloud_gate_39",
+    "cloud_gate_40",
+    "cloud_gate_41",
+    "cloud_gate_42",
+    "cloud_gate_43",
+    "cloud_gate_44",
+    "cloud_gate_45",
+    "cloud_gate_46",
+    "cloud_gate_47",
+    "cloud_gate_48",
+    "cloud_gate_49",
+    "cloud_gate_50",
+    "cloud_gate_51",
+    "cloud_gate_52",
+    "cloud_gate_53",
+    "cloud_gate_54",
+    "cloud_gate_55",
+    "cloud_gate_56",
+    "cloud_gate_57",
+    "cloud_gate_58",
+    "cloud_gate_59",
+    "cloud_gate_60",
+    "cloud_gate_61",
+    "cloud_gate_62",
+    "cloud_gate_63",
+    "cloud_gate_64",
+    "cloud_gate_65",
+    "cloud_gate_66",
+    "cloud_gate_67",
+    "cloud_gate_68",
+    "cloud_gate_69",
+    "cloud_gate_70",
+    "cloud_gate_71",
+    "cloud_gate_72",
+    "cloud_gate_73",
+    "cloud_gate_74",
+    "cloud_gate_75",
+    "cloud_gate_76",
+    "cloud_gate_77",
+    "cloud_gate_78",
+    "cloud_gate_79",
+    "cloud_gate_80",
+    "cloud_gate_81",
+    "cloud_gate_82",
+    "cloud_gate_83",
+    "cloud_gate_84",
+    "cloud_gate_85",
+    "cloud_gate_86",
+    "cloud_gate_87",
+    "cloud_gate_88",
+    "cloud_gate_89",
+    "cloud_gate_90",
+    "cloud_gate_91",
+    "cloud_gate_92",
+    "cloud_gate_93",
+    "cloud_gate_94",
+    "cloud_gate_95",
+    "cloud_gate_96",
+    "cloud_gate_97",
+    "cloud_gate_98",
+    "cloud_gate_99",
+    "cloud_gate_100",
+    "cloud_gate_101",
+    "cloud_gate_102"
+   ],
+   "look": [
+    -4.0,
+    -24.0
    ]
   },
   "mine": {
@@ -912,7 +1319,138 @@
     }
    ]
   },
+  "hall_base": {
+   "radius": 5.2,
+   "parts": [
+    {
+     "name": "pillar_0",
+     "position": [
+      -4.0,
+      0.0,
+      -1.0
+     ],
+     "scale": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/column.gltf"
+      }
+     }
+    },
+    {
+     "name": "pillar_1",
+     "position": [
+      4.0,
+      0.0,
+      -1.0
+     ],
+     "scale": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/column.gltf"
+      }
+     }
+    },
+    {
+     "name": "pillar_2",
+     "position": [
+      -4.0,
+      0.0,
+      3.0
+     ],
+     "scale": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/column.gltf"
+      }
+     }
+    },
+    {
+     "name": "pillar_3",
+     "position": [
+      4.0,
+      0.0,
+      3.0
+     ],
+     "scale": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/column.gltf"
+      }
+     }
+    },
+    {
+     "name": "blocks",
+     "position": [
+      -1.5,
+      0.0,
+      1.0
+     ],
+     "rotation": [
+      0,
+      10,
+      0
+     ],
+     "scale": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/box_large.gltf"
+      }
+     }
+    },
+    {
+     "name": "rubble",
+     "position": [
+      1.8,
+      0.0,
+      2.0
+     ],
+     "rotation": [
+      0,
+      40,
+      0
+     ],
+     "scale": [
+      0.35,
+      0.35,
+      0.35
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/rubble_large.gltf"
+      }
+     }
+    }
+   ]
+  },
   "castle": {
+   "removes": [
+    "b_hall_base_built_pillar_0",
+    "b_hall_base_built_pillar_1",
+    "b_hall_base_built_pillar_2",
+    "b_hall_base_built_pillar_3",
+    "b_hall_base_built_blocks",
+    "b_hall_base_built_rubble"
+   ],
    "radius": 5.2,
    "parts": [
     {
@@ -1024,6 +1562,470 @@
      }
     }
    ]
+  },
+  "north_path": {
+   "radius": 2.6,
+   "parts": [
+    {
+     "name": "logs",
+     "position": [
+      2.2,
+      0.0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      80,
+      0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+      }
+     }
+    },
+    {
+     "name": "logs2",
+     "position": [
+      2.6,
+      0.0,
+      -0.4
+     ],
+     "rotation": [
+      0,
+      95,
+      0
+     ],
+     "scale": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+      }
+     }
+    }
+   ],
+   "removes": [
+    "hedge_north_wall",
+    "hedge_north_0",
+    "hedge_north_1",
+    "hedge_north_2",
+    "hedge_north_3",
+    "hedge_north_4",
+    "hedge_north_5",
+    "hedge_north_6",
+    "hedge_north_7",
+    "hedge_north_8",
+    "hedge_north_9",
+    "hedge_north_10",
+    "hedge_north_11",
+    "hedge_north_12",
+    "hedge_north_13",
+    "hedge_north_14",
+    "hedge_north_15",
+    "hedge_north_16",
+    "hedge_north_17",
+    "hedge_north_18",
+    "hedge_north_19",
+    "hedge_north_20",
+    "hedge_north_21",
+    "hedge_north_22",
+    "cloud_north_path_0",
+    "cloud_north_path_1",
+    "cloud_north_path_2",
+    "cloud_north_path_3",
+    "cloud_north_path_4",
+    "cloud_north_path_5",
+    "cloud_north_path_6",
+    "cloud_north_path_7",
+    "cloud_north_path_8",
+    "cloud_north_path_9",
+    "cloud_north_path_10",
+    "cloud_north_path_11",
+    "cloud_north_path_12",
+    "cloud_north_path_13",
+    "cloud_north_path_14",
+    "cloud_north_path_15",
+    "cloud_north_path_16",
+    "cloud_north_path_17",
+    "cloud_north_path_18",
+    "cloud_north_path_19",
+    "cloud_north_path_20",
+    "cloud_north_path_21",
+    "cloud_north_path_22",
+    "cloud_north_path_23",
+    "cloud_north_path_24",
+    "cloud_north_path_25",
+    "cloud_north_path_26",
+    "cloud_north_path_27",
+    "cloud_north_path_28",
+    "cloud_north_path_29",
+    "cloud_north_path_30",
+    "cloud_north_path_31"
+   ],
+   "look": [
+    0.0,
+    14.0
+   ]
+  },
+  "west_woods": {
+   "radius": 2.6,
+   "parts": [
+    {
+     "name": "logs",
+     "position": [
+      2.2,
+      0.0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      80,
+      0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+      }
+     }
+    },
+    {
+     "name": "logs2",
+     "position": [
+      2.6,
+      0.0,
+      -0.4
+     ],
+     "rotation": [
+      0,
+      95,
+      0
+     ],
+     "scale": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+      }
+     }
+    }
+   ],
+   "removes": [
+    "hedge_west_wall",
+    "hedge_west_0",
+    "hedge_west_1",
+    "hedge_west_2",
+    "hedge_west_3",
+    "hedge_west_4",
+    "hedge_west_5",
+    "hedge_west_6",
+    "hedge_west_7",
+    "hedge_west_8",
+    "hedge_west_9",
+    "hedge_west_10",
+    "hedge_west_11",
+    "hedge_west_12",
+    "hedge_west_13",
+    "hedge_west_14",
+    "hedge_west_15",
+    "hedge_west_16",
+    "hedge_west_17",
+    "hedge_west_18",
+    "hedge_west_19",
+    "hedge_west_20",
+    "hedge_west_21",
+    "hedge_west_22",
+    "hedge_west_23",
+    "hedge_west_24",
+    "hedge_west_25",
+    "hedge_west_26",
+    "hedge_west_27",
+    "cloud_west_woods_0",
+    "cloud_west_woods_1",
+    "cloud_west_woods_2",
+    "cloud_west_woods_3",
+    "cloud_west_woods_4",
+    "cloud_west_woods_5",
+    "cloud_west_woods_6",
+    "cloud_west_woods_7",
+    "cloud_west_woods_8",
+    "cloud_west_woods_9",
+    "cloud_west_woods_10",
+    "cloud_west_woods_11",
+    "cloud_west_woods_12",
+    "cloud_west_woods_13",
+    "cloud_west_woods_14",
+    "cloud_west_woods_15",
+    "cloud_west_woods_16",
+    "cloud_west_woods_17",
+    "cloud_west_woods_18",
+    "cloud_west_woods_19",
+    "cloud_west_woods_20",
+    "cloud_west_woods_21",
+    "cloud_west_woods_22",
+    "cloud_west_woods_23",
+    "cloud_west_woods_24",
+    "cloud_west_woods_25",
+    "cloud_west_woods_26",
+    "cloud_west_woods_27",
+    "cloud_west_woods_28",
+    "cloud_west_woods_29",
+    "cloud_west_woods_30",
+    "cloud_west_woods_31",
+    "cloud_west_woods_32",
+    "cloud_west_woods_33",
+    "cloud_west_woods_34",
+    "cloud_west_woods_35",
+    "cloud_west_woods_36",
+    "cloud_west_woods_37",
+    "cloud_west_woods_38",
+    "cloud_west_woods_39",
+    "cloud_west_woods_40",
+    "cloud_west_woods_41",
+    "cloud_west_woods_42",
+    "cloud_west_woods_43",
+    "cloud_west_woods_44",
+    "cloud_west_woods_45",
+    "cloud_west_woods_46",
+    "cloud_west_woods_47",
+    "cloud_west_woods_48",
+    "cloud_west_woods_49",
+    "cloud_west_woods_50",
+    "cloud_west_woods_51",
+    "cloud_west_woods_52",
+    "cloud_west_woods_53",
+    "cloud_west_woods_54",
+    "cloud_west_woods_55",
+    "cloud_west_woods_56",
+    "cloud_west_woods_57",
+    "cloud_west_woods_58"
+   ],
+   "look": [
+    -24.0,
+    3.0
+   ]
+  },
+  "fields": {
+   "radius": 2.6,
+   "parts": [
+    {
+     "name": "logs",
+     "position": [
+      2.2,
+      0.0,
+      0.6
+     ],
+     "rotation": [
+      0,
+      80,
+      0
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+      }
+     }
+    },
+    {
+     "name": "logs2",
+     "position": [
+      2.6,
+      0.0,
+      -0.4
+     ],
+     "rotation": [
+      0,
+      95,
+      0
+     ],
+     "scale": [
+      0.9,
+      0.9,
+      0.9
+     ],
+     "components": {
+      "MeshRenderer": {
+       "model": "models/kaykit/dungeon/trunk_medium_A.gltf"
+      }
+     }
+    }
+   ],
+   "removes": [
+    "hedge_fields_wall",
+    "hedge_fields_0",
+    "hedge_fields_1",
+    "hedge_fields_2",
+    "hedge_fields_3",
+    "hedge_fields_4",
+    "hedge_fields_5",
+    "hedge_fields_6",
+    "hedge_fields_7",
+    "hedge_fields_8",
+    "hedge_fields_9",
+    "hedge_fields_10",
+    "hedge_fields_11",
+    "hedge_fields_12",
+    "hedge_fields_13",
+    "hedge_fields_14",
+    "hedge_fields_15",
+    "hedge_fields_16",
+    "hedge_fields_17",
+    "hedge_fields_18",
+    "hedge_fields_19",
+    "hedge_fields_20",
+    "hedge_fields_21",
+    "hedge_fields_22",
+    "hedge_fields_23",
+    "hedge_fields_24",
+    "hedge_fields_25",
+    "hedge_fields_26",
+    "hedge_fields_27",
+    "hedge_fields_28",
+    "hedge_fields_29",
+    "hedge_fields_30",
+    "hedge_fields_31",
+    "hedge_fields_32",
+    "hedge_fields_33",
+    "hedge_fields_34",
+    "hedge_fields_35",
+    "hedge_fields_36",
+    "hedge_fields_37",
+    "hedge_fields_38",
+    "hedge_fields_39",
+    "hedge_fields_40",
+    "hedge_fields_41",
+    "hedge_east_n_wall",
+    "hedge_east_n_0",
+    "hedge_east_n_1",
+    "hedge_east_n_2",
+    "hedge_east_n_3",
+    "hedge_east_n_4",
+    "hedge_east_n_5",
+    "hedge_east_n_6",
+    "hedge_east_n_7",
+    "hedge_east_n_8",
+    "hedge_east_n_9",
+    "hedge_east_n_10",
+    "hedge_east_n_11",
+    "hedge_east_n_12",
+    "hedge_east_n_13",
+    "cloud_fields_0",
+    "cloud_fields_1",
+    "cloud_fields_2",
+    "cloud_fields_3",
+    "cloud_fields_4",
+    "cloud_fields_5",
+    "cloud_fields_6",
+    "cloud_fields_7",
+    "cloud_fields_8",
+    "cloud_fields_9",
+    "cloud_fields_10",
+    "cloud_fields_11",
+    "cloud_fields_12",
+    "cloud_fields_13",
+    "cloud_fields_14",
+    "cloud_fields_15",
+    "cloud_fields_16",
+    "cloud_fields_17",
+    "cloud_fields_18",
+    "cloud_fields_19",
+    "cloud_fields_20",
+    "cloud_fields_21",
+    "cloud_fields_22",
+    "cloud_fields_23",
+    "cloud_fields_24",
+    "cloud_fields_25",
+    "cloud_fields_26",
+    "cloud_fields_27",
+    "cloud_fields_28",
+    "cloud_fields_29",
+    "cloud_fields_30",
+    "cloud_fields_31",
+    "cloud_fields_32",
+    "cloud_fields_33",
+    "cloud_fields_34",
+    "cloud_fields_35",
+    "cloud_fields_36",
+    "cloud_fields_37",
+    "cloud_fields_38",
+    "cloud_fields_39",
+    "cloud_fields_40",
+    "cloud_fields_41",
+    "cloud_fields_42",
+    "cloud_fields_43",
+    "cloud_fields_44",
+    "cloud_fields_45",
+    "cloud_fields_46",
+    "cloud_fields_47",
+    "cloud_fields_48",
+    "cloud_fields_49",
+    "cloud_fields_50",
+    "cloud_fields_51",
+    "cloud_fields_52",
+    "cloud_fields_53",
+    "cloud_fields_54",
+    "cloud_fields_55",
+    "cloud_fields_56",
+    "cloud_fields_57",
+    "cloud_fields_58",
+    "cloud_fields_59",
+    "cloud_fields_60",
+    "cloud_fields_61",
+    "cloud_fields_62",
+    "cloud_fields_63",
+    "cloud_fields_64",
+    "cloud_fields_65",
+    "cloud_fields_66",
+    "cloud_fields_67",
+    "cloud_fields_68",
+    "cloud_fields_69",
+    "cloud_fields_70",
+    "cloud_fields_71",
+    "cloud_fields_72",
+    "cloud_fields_73",
+    "cloud_fields_74",
+    "cloud_fields_75",
+    "cloud_fields_76",
+    "cloud_fields_77",
+    "cloud_fields_78",
+    "cloud_fields_79",
+    "cloud_fields_80",
+    "cloud_fields_81",
+    "cloud_fields_82",
+    "cloud_fields_83",
+    "cloud_fields_84",
+    "cloud_fields_85",
+    "cloud_fields_86",
+    "cloud_fields_87",
+    "cloud_fields_88",
+    "cloud_fields_89",
+    "cloud_fields_90",
+    "cloud_fields_91",
+    "cloud_fields_92",
+    "cloud_fields_93",
+    "cloud_fields_94",
+    "cloud_fields_95",
+    "cloud_fields_96",
+    "cloud_fields_97",
+    "cloud_fields_98",
+    "cloud_fields_99",
+    "cloud_fields_100",
+    "cloud_fields_101",
+    "cloud_fields_102",
+    "cloud_fields_103",
+    "cloud_fields_104",
+    "cloud_fields_105"
+   ],
+   "look": [
+    -3.0,
+    27.0
+   ]
   }
  },
  "barriers": [
@@ -1049,6 +2051,71 @@
    "gap": [
     0.0,
     -16.0
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "building": "bridge",
+   "rect": [
+    19.0,
+    -22.0,
+    37.0,
+    16.0
+   ]
+  },
+  {
+   "building": "north_path",
+   "rect": [
+    -14.0,
+    9.0,
+    15.0,
+    20.0
+   ]
+  },
+  {
+   "building": "west_woods",
+   "rect": [
+    -37.0,
+    -16.0,
+    -14.0,
+    20.0
+   ]
+  },
+  {
+   "building": "fields",
+   "rect": [
+    -37.0,
+    20.0,
+    15.0,
+    37.0
+   ]
+  },
+  {
+   "building": "fields",
+   "rect": [
+    19.0,
+    16.0,
+    37.0,
+    37.0
+   ]
+  },
+  {
+   "building": "gate",
+   "rect": [
+    -37.0,
+    -37.0,
+    15.0,
+    -16.0
+   ]
+  },
+  {
+   "building": "gate",
+   "rect": [
+    19.0,
+    -37.0,
+    37.0,
+    -22.0
    ]
   }
  ]

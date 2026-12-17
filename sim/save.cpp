@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <iterator>
+#include <set>
 
 #include <nlohmann/json.hpp>
 
@@ -34,6 +36,21 @@ bool readBag(const json& j, const Content& c, Bag& out) {
     return true;
 }
 
+// Goals added by save version 2 (the staged valley); a version 1 quest index counts the chain without them.
+const char* const kQuestsAddedInV2[] = {"q_north", "q_west", "q_fields", "q_bag", "q_tools", "q_hall_base", "q_well", "q_drink", "q_pier", "q_fish"};
+
+int questFromV1(const Content& c, int oldIndex) {
+    int seen = 0;
+    for (size_t i = 0; i < c.quests.size(); ++i) {
+        const bool added = std::any_of(std::begin(kQuestsAddedInV2), std::end(kQuestsAddedInV2),
+                                       [&](const char* id) { return c.quests[i].id == id; });
+        if (added) continue;
+        if (seen == oldIndex) return static_cast<int>(i);
+        ++seen;
+    }
+    return seen == oldIndex ? static_cast<int>(c.quests.size()) : -1;  // past the last goal: chain done
+}
+
 }  // namespace
 
 std::string serializeSave(const SaveFile& save) {
@@ -58,6 +75,8 @@ std::string serializeSave(const SaveFile& save) {
     for (const auto& [id, w] : s.workers) workers[id] = {{"stock", w.stock}, {"timer", w.timer}};
     j["workers"] = workers;
     j["quest"] = s.quest;
+    j["questId"] = save.questId;  // the goal by id: survives goals being added or reordered
+    j["xp"] = s.xp;
     j["questProgress"] = s.questProgress;
     j["upgrades"] = s.upgrades;
     json orders = json::array();
@@ -65,7 +84,9 @@ std::string serializeSave(const SaveFile& save) {
     j["orders"] = orders;
     j["orderCooldown"] = s.orderCooldown;
     j["rng"] = std::to_string(s.rng);  // as text: JSON readers may round 64-bit integers
-    j["stats"] = {{"ordersFilled", s.ordersFilled}, {"chestsOpened", s.chestsOpened}, {"goldEarned", s.goldEarned}};
+    j["stats"] = {{"ordersFilled", s.ordersFilled}, {"chestsOpened", s.chestsOpened}, {"goldEarned", s.goldEarned},
+                  {"fishCaught", s.fishCaught}};
+    j["boost"] = {{"left", s.boostLeft}, {"cooldown", s.boostCooldown}, {"speed", s.boostSpeed}};
     return j.dump(1);
 }
 
@@ -78,8 +99,8 @@ std::optional<SaveFile> parseSaveBody(const json& j, const Content& c, std::stri
     };
     if (j.value("format", "") != "hearthvale-save") return fail("not a save");
     SaveFile out;
-    out.version = j.value("version", 0);
-    if (out.version != 1) return fail("unsupported version");
+    const int version = j.value("version", 0);
+    if (version != 1 && version != 2) return fail("unsupported version");
     GameState& s = out.state;
     s = Economy::newGame(c);
     s.wallet.clear();
@@ -115,6 +136,13 @@ std::optional<SaveFile> parseSaveBody(const json& j, const Content& c, std::stri
         s.workers[id] = WorkerState{std::clamp(w.value("stock", 0), 0, b->worker.capacity), std::max(0.f, w.value("timer", 0.f))};
     }
     s.quest = j.value("quest", 0);
+    if (version == 1) s.quest = questFromV1(c, s.quest);
+    // A known goal id wins over the index (goals may have been added since the save was written).
+    const std::string questId = j.value("questId", std::string());
+    for (size_t i = 0; i < c.quests.size(); ++i) {
+        if (!questId.empty() && c.quests[i].id == questId) s.quest = static_cast<int>(i);
+    }
+    if (questId == "done") s.quest = static_cast<int>(c.quests.size());
     if (s.quest < 0 || s.quest > static_cast<int>(c.quests.size())) return fail("bad quest");
     s.questProgress = std::max(0, j.value("questProgress", 0));
     for (const auto& [id, lv] : objAt(j, "upgrades").items()) {
@@ -134,7 +162,27 @@ std::optional<SaveFile> parseSaveBody(const json& j, const Content& c, std::stri
     const json& stats = j.value("stats", json::object());
     s.ordersFilled = stats.value("ordersFilled", 0);
     s.chestsOpened = stats.value("chestsOpened", 0);
+    s.fishCaught = stats.value("fishCaught", 0);
+    const json& boost = j.value("boost", json::object());
+    s.boostLeft = std::max(0.f, boost.value("left", 0.f));
+    s.boostCooldown = std::max(0.f, boost.value("cooldown", 0.f));
+    s.boostSpeed = std::max(1.f, boost.value("speed", 1.f));
     s.goldEarned = stats.value("goldEarned", 0);
+    s.xp = std::max(0, j.value("xp", 0));
+    // A version 1 save past a new plot's goal had no such plot: open it, or the next site would never appear.
+    if (version == 1 || !questId.empty()) {  // every build goal before the current one is done
+        for (int i = 0; i < s.quest && i < static_cast<int>(c.quests.size()); ++i) {
+            const QuestDef& q = c.quests[static_cast<size_t>(i)];
+            if (q.type == QuestType::Build && c.building(q.key)) s.built.insert(q.key);
+        }
+    }
+    // Whatever a built building requires is built too (an older chain may have required less).
+    for (bool grew = true; grew;) {
+        grew = false;
+        for (const std::string& id : std::set<std::string>(s.built)) {
+            for (const std::string& need : c.building(id)->needs) grew = s.built.insert(need).second || grew;
+        }
+    }
     // A building saved as built gets its station even when an older save had none.
     for (const std::string& id : s.built) {
         const BuildingDef* b = c.building(id);

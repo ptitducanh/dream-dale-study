@@ -57,6 +57,12 @@ void Autopilot::update(float dt) {
     auto* pc = p ? p->getComponent<PlayerControllerComponent>() : nullptr;
     if (!pc) return;
 
+    // Reeling: hold while the fish is above the middle of the catch zone (a player's simple strategy).
+    if (m_director.fishPhase() == FishPhase::Reeling) {
+        const FishingGame& g = m_director.fishingGame();
+        m_director.setReelHeld(g.fish() > g.zoneBottom() + g.zoneSize() * 0.45f);
+    }
+
     m_actTimer += dt;
     if (m_actTimer >= kActInterval) {
         m_actTimer = 0.f;
@@ -125,6 +131,7 @@ void Autopilot::act() {
             const UpgradeDef* cheapest = nullptr;
             int best = 1 << 30;
             for (const UpgradeDef& u : m_econ.content().upgrades) {
+                if (!q->key.empty() && u.id != q->key) continue;
                 const auto cost = m_econ.upgradeVisible(u.id) ? m_econ.upgradeCost(u.id) : std::nullopt;
                 if (!cost || !m_econ.canAfford(*cost)) continue;
                 const int gold = cost->count("gold") ? cost->at("gold") : 0;
@@ -146,6 +153,8 @@ void Autopilot::act() {
             }
             break;
         }
+        case ZoneKind::Well: m_director.useWell(); break;
+        case ZoneKind::Pier: m_director.castLine(); break;
         default: break;
     }
 }
